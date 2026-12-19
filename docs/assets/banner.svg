@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="FL-EHR">
+<title>FL-EHR</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#101c33"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8ba0bd"/></marker>
+<marker id="aht" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+</defs>
+<style>
+text{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#e6edf7}
+.m{fill:#8ba0bd} .t{fill:#2dd4bf} .a{fill:#fbbf24} .r{fill:#f87171} .g{fill:#4ade80} .b{fill:#60a5fa} .v{fill:#a78bfa}
+.h{font-weight:700}
+.flow{stroke-dasharray:6 8;animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.blink{animation:blink 1.6s steps(2,end) infinite}
+@keyframes blink{50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}.spin{transform-origin:1010px 150px;animation:spin 9s linear infinite}
+</style>
+<rect width="1200" height="300" rx="14" fill="url(#bg)"/>
+<circle cx="1010" cy="150" r="120" fill="none" stroke="#24344f" stroke-width="1"/><circle cx="1010" cy="150" r="170" fill="none" stroke="#24344f" stroke-width="1" stroke-dasharray="2 7"/>
+<g class="spin"><circle cx="1010" cy="30" r="5" fill="#2dd4bf"/><circle cx="1010" cy="150" r="120" fill="none" stroke="#2dd4bf" stroke-opacity=".0"/></g>
+<g transform="translate(1010 150) scale(2.4)" class="pulse">
+<path d="M0 -34 L28 -24 V-2 C28 18 14 30 0 36 C-14 30 -28 18 -28 -2 V-24 Z" fill="#2dd4bf" fill-opacity=".14" stroke="#2dd4bf" stroke-width="3" filter="url(#glow)"/>
+<path d="M-11 0 L-3 9 L13 -10" fill="none" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="64" y="120" font-size="46" class="h" style="fill:url(#acc)">FL-EHR</text>
+<text x="64" y="160" font-size="19" class="m">Hospitals learn together without ever sharing a patient record</text><rect x="64" y="204" width="179.20000000000002" height="30" rx="15" fill="#111b2e" stroke="#24344f"/><text x="153.60000000000002" y="224" text-anchor="middle" font-size="13" class="t">Federated learning</text><rect x="253.20000000000002" y="204" width="196.0" height="30" rx="15" fill="#111b2e" stroke="#24344f"/><text x="351.20000000000005" y="224" text-anchor="middle" font-size="13" class="t">Differential privacy</text><rect x="459.20000000000005" y="204" width="187.6" height="30" rx="15" fill="#111b2e" stroke="#24344f"/><text x="553.0" y="224" text-anchor="middle" font-size="13" class="t">Paillier encryption</text><rect x="656.8000000000001" y="204" width="170.8" height="30" rx="15" fill="#111b2e" stroke="#24344f"/><text x="742.2" y="224" text-anchor="middle" font-size="13" class="t">Poisoning defence</text><rect x="837.6000000000001" y="204" width="137.2" height="30" rx="15" fill="#111b2e" stroke="#24344f"/><text x="906.2000000000002" y="224" text-anchor="middle" font-size="13" class="t">Trust scoring</text><rect x="0" y="0" width="1200" height="3" fill="#2dd4bf" opacity=".35"><animate attributeName="y" values="0;297;0" dur="7s" repeatCount="indefinite"/></rect>
+</svg>
