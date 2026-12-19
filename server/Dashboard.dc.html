@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;}
+    a{color:#008080;text-decoration:none;}
+    a:hover{color:#04585C;}
+    @keyframes rise{from{opacity:0;transform:translateY(20px) scale(0.985);}to{opacity:1;transform:none;}}
+    @keyframes slidein{from{opacity:0;transform:translateX(-14px);}to{opacity:1;transform:none;}}
+    @keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(0,128,128,0.30);}50%{box-shadow:0 0 0 14px rgba(0,128,128,0);}}
+    @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+    @keyframes spinslow{to{transform:rotate(360deg);}}
+    @keyframes sheenpass{0%{transform:translateX(-120%) skewX(-18deg);}55%,100%{transform:translateX(320%) skewX(-18deg);}}
+    @keyframes railflow{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+    *{-webkit-font-smoothing:antialiased;}
+    ::selection{background:rgba(0,128,128,0.22);}
+    ::-webkit-scrollbar{width:11px;height:11px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(0,128,128,0.32);border-radius:99px;border:3px solid transparent;background-clip:content-box;}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(0,128,128,0.58);background-clip:content-box;}
+    @keyframes fadein{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes drawline{to{stroke-dashoffset:0;}}
+    @keyframes dotin{from{opacity:0;}to{opacity:1;}}
+    @keyframes cardin{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes barup{from{transform:scaleY(0);}}
+    @keyframes bargrow{from{transform:scaleX(0);}}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  </style>
+</helmet>
+
+<div data-screen-label="Dashboard" style="position:relative;min-height:100vh;background:{{ pageBg }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:{{ text }};">
+
+  
+
+  <div style="position:relative;z-index:1;padding:28px 40px 72px;display:flex;flex-direction:column;gap:26px;pointer-events:none;max-width:1400px;margin:0 auto;">
+
+    <header style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:4px;">
+      <div style="display:flex;align-items:center;gap:14px;pointer-events:auto;">
+        <div style="display:flex;align-items:center;justify-content:center;width:78px;height:78px;flex-shrink:0;">
+          <img src="assets/medigate-logo.png" alt="MEDIGATE" style="width:78px;height:78px;object-fit:contain;display:block;border-radius:50%;background:{{ logoPlate }};">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;animation:slidein 0.6s cubic-bezier(0.2,0.8,0.25,1) both;">
+          <h1 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:25px;font-weight:700;letter-spacing:3.4px;line-height:1;color:{{ text }};">MEDIGATE</h1>
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span style="display:block;width:20px;height:2px;border-radius:2px;background:{{ brand }};"></span>
+            <span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:{{ mist }};white-space:nowrap;">Central Server</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1;display:flex;justify-content:center;pointer-events:auto;min-width:320px;">
+        <iframe src="{{ menuSrc }}" ref="{{ menuRef }}" onLoad="{{ onMenuLoad }}" title="menu" scrolling="no" style="width:560px;height:76px;border:none;background:transparent;"></iframe>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;pointer-events:auto;">
+        
+        <button onClick="{{ toggleTheme }}" title="Toggle light / dark" style="width:38px;height:38px;border-radius:50%;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform 0.4s cubic-bezier(0.2,0.8,0.25,1),border-color 0.3s ease,color 0.3s ease,box-shadow 0.3s ease;" style-hover="border-color:{{ brand }};color:{{ brand }};transform:rotate(-24deg) scale(1.1);box-shadow:0 8px 22px rgba(0,128,128,0.24);">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          </sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </sc-if>
+        </button>
+        <button onClick="{{ logout }}" title="Log out" style="height:38px;padding:0 15px;border-radius:999px;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:1px;font-weight:600;font-family:inherit;transition:border-color 0.3s ease,color 0.3s ease,box-shadow 0.3s ease;" style-hover="border-color:#D2545B;color:#D2545B;box-shadow:0 8px 22px rgba(210,84,91,0.18);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+          LOGOUT
+        </button>
+      </div>
+    </header>
+
+    <div style="display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:22px;">
+      <sc-for list="{{ hospitals }}" as="h" hint-placeholder-count="3">
+        <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:22px 24px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;animation:cardin 0.6s cubic-bezier(0.2,0.8,0.25,1) both;animation-delay:{{ h.delay }};" style-hover="transform:translateY(-7px);box-shadow:{{ cardHover }};border-color:{{ brand }};" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+            <div>
+              <div style="font-weight:600;font-size:14px;">Hospital {{ h.hospital_id }}</div>
+              
+            </div>
+            <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.3px;padding:3px 9px;border-radius:5px;white-space:nowrap;color:{{ h.badgeColor }};background:{{ h.badgeBg }};">{{ h.status }}</div>
+          </div>
+          <div style="display:flex;gap:24px;margin-top:14px;justify-content:space-between;align-items:flex-end;">
+            <div><div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;">{{ h.round }}</div><div style="color:{{ mist }};font-size:12px;margin-top:2px;">LAST ROUND</div></div>
+            <div title="Risk Index from this hospital's last submission - integrity, data quality and privacy checks combined, out of 100%. Higher is healthier." style="text-align:right;"><div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;color:{{ h.badgeColor }};">{{ h.riskIndex }}</div><div style="color:{{ mist }};font-size:12px;margin-top:2px;">RISK INDEX</div></div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
+
+      <div style="grid-column:1 / -1;pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:28px 30px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;font-size:19px;font-weight:600;">Training Progress</h2>
+            <div style="color:{{ mist }};font-size:12px;margin-top:3px;">Global model performance across federated rounds</div>
+          </div>
+        </div>
+        <sc-if value="{{ noTraining }}" hint-placeholder-val="{{ false }}">
+          <div style="color:{{ mist }};font-size:13px;padding:26px 4px;">No training rounds yet. Progress will appear here as soon as the first federated round completes.</div>
+        </sc-if>
+        <sc-if value="{{ hasTraining }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:40px;align-items:center;flex-wrap:wrap;margin-top:14px;">
+            <div style="position:relative;animation:fadein 0.5s ease both;">
+              <svg width="192" height="192" viewBox="0 0 192 192">
+                <circle cx="96" cy="96" r="78" fill="none" stroke="{{ trackBg }}" stroke-width="17"></circle>
+                <circle cx="96" cy="96" r="78" fill="none" stroke="{{ heroColor }}" stroke-width="17" stroke-linecap="round" stroke-dasharray="{{ heroDash }}" transform="rotate(-90 96 96)" style="transition:stroke-dasharray 0.9s cubic-bezier(0.2,0.8,0.3,1);"></circle>
+              </svg>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;">
+                <div style="font-size:38px;font-weight:600;line-height:1;color:{{ text }};">{{ statAcc }}</div>
+                <div style="font-size:11px;color:{{ mist }};margin-top:6px;">MODEL ACCURACY</div>
+              </div>
+            </div>
+            <div style="flex:1;min-width:300px;display:flex;flex-direction:column;gap:18px;">
+              <div style="display:flex;gap:26px;flex-wrap:wrap;align-items:center;">
+                <span style="font-size:13px;font-weight:600;color:{{ accDeltaColor }};background:{{ accDeltaBg }};border-radius:8px;padding:5px 11px;white-space:nowrap;">{{ accDelta }}</span>
+                <span style="font-size:13px;color:{{ mist }};white-space:nowrap;">Latest loss <span style="font-weight:600;color:{{ text }};">{{ statLoss }}</span> <span style="color:{{ lossDeltaColor }};font-weight:600;">{{ lossDeltaShort }}</span></span>
+                <span style="font-size:13px;color:{{ mist }};white-space:nowrap;">Best round <span style="font-weight:600;color:{{ text }};">{{ bestRound }}</span> · {{ bestAccLabel }}</span>
+                <span style="font-size:13px;color:{{ mist }};white-space:nowrap;">{{ roundsDone }} rounds completed</span>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:500;color:{{ mist }};letter-spacing:0.3px;margin-bottom:10px;">ROUND BY ROUND</div>
+                <div style="display:flex;gap:18px;flex-wrap:wrap;">
+                  <sc-for list="{{ miniRounds }}" as="m" hint-placeholder-count="6">
+                    <div title="{{ m.tip }}" style="display:flex;flex-direction:column;align-items:center;gap:5px;background:{{ m.chipBg }};border-radius:14px;padding:10px 12px 8px;animation:fadein 0.5s ease both;animation-delay:{{ m.delay }};cursor:default;transition:transform 0.35s cubic-bezier(0.2,0.8,0.25,1),background 0.35s ease;" style-hover="transform:translateY(-4px) scale(1.05);background:{{ brandSoft }};">
+                      <div style="position:relative;width:58px;height:58px;">
+                        <svg width="58" height="58" viewBox="0 0 58 58">
+                          <circle cx="29" cy="29" r="23" fill="none" stroke="{{ trackBg }}" stroke-width="7"></circle>
+                          <circle cx="29" cy="29" r="23" fill="none" stroke="{{ m.color }}" stroke-width="7" stroke-linecap="round" stroke-dasharray="{{ m.dash }}" transform="rotate(-90 29 29)"></circle>
+                        </svg>
+                        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:{{ text }};pointer-events:none;">{{ m.pctShort }}</div>
+                      </div>
+                      <span style="font-size:12px;color:{{ mist }};font-weight:{{ m.weight }};">{{ m.label }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="font-size:12px;color:{{ mist }};margin-top:10px;">{{ rowsNote }} A fuller ring = a more accurate model. Green is healthy, amber needs watching, red is poor.</div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <div style="grid-column:1 / -1;display:{{ diseaseDisplay }};pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:28px 30px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+        <h2 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:19px;font-weight:600;">Disease Surveillance - National Totals</h2>
+        <div style="color:{{ mist }};font-size:12px;margin-top:3px;">Top 5 diagnoses by share of nationally reported cases</div>
+        <sc-if value="{{ noDisease }}" hint-placeholder-val="{{ false }}">
+          <div style="color:{{ mist }};font-size:13px;padding:26px 4px;">No disease reports yet. Totals appear here as hospitals submit diagnoses.</div>
+        </sc-if>
+        <sc-if value="{{ hasDisease }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;gap:44px;align-items:center;flex-wrap:wrap;margin-top:16px;">
+            <div style="position:relative;animation:fadein 0.5s ease both;">
+              <svg width="208" height="208" viewBox="0 0 208 208">
+                <sc-for list="{{ diseaseSegs }}" as="s" hint-placeholder-count="5">
+                  <circle cx="104" cy="104" r="80" fill="none" stroke="{{ s.color }}" stroke-dasharray="{{ s.dash }}" transform="rotate({{ s.rot }} 104 104)" stroke-width="30" style="cursor:default;"><title>{{ s.tip }}</title></circle>
+                </sc-for>
+              </svg>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;">
+                <div style="font-size:26px;font-weight:600;line-height:1;color:{{ text }};">{{ diseaseTotal }}</div>
+                <div style="font-size:11px;color:{{ mist }};margin-top:5px;">TOTAL CASES</div>
+              </div>
+            </div>
+            <div style="flex:1;min-width:280px;display:flex;flex-direction:column;">
+              <sc-for list="{{ diseaseLegend }}" as="d" hint-placeholder-count="5">
+                <div title="{{ d.tip }}" style="display:grid;grid-template-columns:14px 1fr 90px 64px;gap:12px;align-items:center;padding:12px 8px;border-radius:10px;border-bottom:1px solid {{ rowLineSoft }};animation:fadein 0.4s ease both;animation-delay:{{ d.delay }};transition:background 0.3s ease,transform 0.3s ease;" style-hover="background:{{ brandSoft }};transform:translateX(4px);">
+                  <span style="width:13px;height:13px;border-radius:4px;background:{{ d.color }};display:inline-block;"></span>
+                  <span style="font-size:13.5px;">{{ d.name }}</span>
+                  <span style="text-align:right;font-size:13px;color:{{ mist }};">{{ d.total }} cases</span>
+                  <span style="text-align:right;font-size:13px;font-weight:600;color:{{ d.color }};">{{ d.pctLabel }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+    </div>
+  </div>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:5;background:{{ glassBg }};border:1px solid {{ glassBorder }};box-shadow:{{ glassShadow }};color:{{ text }};border-radius:20px;padding:9px 18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;animation:fadein 0.3s ease;">{{ toast }}</div>
+  </sc-if>
+</div>
+<footer style="position:relative;z-index:1;pointer-events:auto;padding:24px 40px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:{{ mist }};background:{{ glassBg }};border-top:1px solid {{ glassBorder }};">
+  <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite;"></span>
+  <span style="letter-spacing:0.2px;">© 2026 <strong style="font-weight:700;letter-spacing:2px;color:{{ brand }};">MEDIGATE</strong> · Federated Learning EHR Network · All rights reserved.</span>
+  <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite reverse;"></span>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;serverUrl&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;http://127.0.0.1:9000&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Data&quot;},
+  &quot;showDiseasePanel&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Layout&quot;}
+}">
+class Component extends DCLogic {
+  state = {
+    theme: 'light',
+    live: false,
+    toast: '',
+    hospitals: null,
+    training: null,
+    trust: null,
+    disease: null,
+  };
+
+  get SERVER() {
+    // Served over http(s) (e.g. via Tailscale from another device): talk
+    // to the same host that served this page. Opened as a local file
+    // (double-click): fall back to the configured/default server URL.
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') return window.location.origin;
+    return this.props.serverUrl ?? 'http://127.0.0.1:9000';
+  }
+
+  componentDidMount() {
+    this._onMsg = (e) => {
+      const nav = e.data && e.data.flNav;
+      if (!nav) return;
+      if (nav === 'dashboard') return;
+      if (nav === 'request') { window.location.href = 'Request.dc.html'; return; }
+      if (nav === 'logs') { window.location.href = 'Logs.dc.html'; return; }
+      if (nav === 'audit') { window.location.href = 'Audit.dc.html'; return; }
+      if (nav === 'analytics') { window.location.href = 'Analytics.dc.html'; return; }
+    };
+    window.addEventListener('message', this._onMsg);
+    this.initShared('Dashboard');
+    this.refresh();
+    this.refreshPending();
+    this._poll = setInterval(() => this.refresh(), 4000);
+    this._pendPoll = setInterval(() => this.refreshPending(), 6000);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('message', this._onMsg);
+    this.teardownShared();
+    clearInterval(this._poll);
+    clearInterval(this._pendPoll);
+    clearTimeout(this._toastT);
+  }
+
+  menuRef = React.createRef();
+
+  pushCount(n) {
+    if (typeof n === 'number') this._pending = n;
+    const w = this.menuRef.current && this.menuRef.current.contentWindow;
+    if (w) w.postMessage({ flRequestCount: this._pending || 0 }, '*');
+  }
+
+  async refreshPending() {
+    let key = '';
+    try { key = localStorage.getItem('flehr_admin_key') || ''; } catch (err) {}
+    if (key) {
+      try {
+        const res = await fetch(this.SERVER + '/admin/requests', { headers: { 'X-API-Key': key } });
+        if (res.ok) {
+          const data = await res.json();
+          this.pushCount((data.requests || []).filter((r) => r.status === 'PENDING' && !r.internal).length);
+          return;
+        }
+      } catch (err) {}
+    }
+    let stored = null;
+    try { stored = localStorage.getItem('flehr_pending_count'); } catch (err) {}
+    this.pushCount(stored != null ? (parseInt(stored, 10) || 0) : 0);
+  }
+
+  showToast(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => this.setState({ toast: '' }), 2500);
+  }
+
+  adminKey() {
+    try { return localStorage.getItem('flehr_admin_key') || ''; } catch (err) { return ''; }
+  }
+
+  async refresh() {
+    try {
+      // the /dashboard/* feeds are admin-gated server-side now, so the
+      // operator's key has to travel with every poll
+      const key = this.adminKey();
+      const get = (p) => fetch(this.SERVER + p, { headers: { 'X-API-Key': key } }).then((r) => r.json());
+      const [hs, tr, di] = await Promise.all([
+        get('/dashboard/hospitals'),
+        get('/dashboard/training-history'),
+        get('/dashboard/disease-totals'),
+      ]);
+      this.setState({
+        live: true,
+        hospitals: hs.hospitals,
+        training: (tr.history || []).map((h) => ({ round: h.round, accuracy: h.accuracy, loss: h.loss })),
+        disease: di.top_diagnoses || [],
+      });
+    } catch (err) {
+      if (!this.state.live) this.setState({ live: false });
+    }
+  }
+
+  // ---- shared: audit trail, global theme, 5-min idle logout ----
+  audit(type, detail) {
+    try {
+      const a = JSON.parse(localStorage.getItem('flehr_audit') || '[]');
+      a.unshift({ t: Date.now(), type: type, detail: detail });
+      localStorage.setItem('flehr_audit', JSON.stringify(a.slice(0, 500)));
+    } catch (err) {}
+  }
+
+  closeSession(reason) {
+    try {
+      const s = JSON.parse(localStorage.getItem('flehr_sessions') || '[]');
+      if (s.length && !s[0].out) { s[0].out = Date.now(); s[0].reason = reason; }
+      localStorage.setItem('flehr_sessions', JSON.stringify(s));
+    } catch (err) {}
+  }
+
+  doLogout() {
+    clearInterval(this._idleTimer);
+    this.closeSession('LOGOUT');
+    this.audit('LOGOUT', 'Signed out');
+    try { localStorage.removeItem('flehr_auth'); } catch (err) {}
+    window.location.href = 'Login.dc.html';
+  }
+
+  autoLogout() {
+    clearInterval(this._idleTimer);
+    this.closeSession('AUTO LOGOUT');
+    this.audit('LOGOUT', 'Automatically signed out after 5 minutes of inactivity');
+    try { localStorage.removeItem('flehr_auth'); } catch (err) {}
+    window.location.href = 'Login.dc.html';
+  }
+
+  initShared(pageName) {
+    let authed = false;
+    try { authed = localStorage.getItem('flehr_auth') === '1'; } catch (err) {}
+    if (!authed) { window.location.replace('Login.dc.html'); return; }
+    let th = 'light';
+    try { th = localStorage.getItem('flehr_theme') || 'light'; } catch (err) {}
+    if (th !== this.state.theme) this.setState({ theme: th });
+    this._onStorage = (e) => { if (e.key === 'flehr_theme' && e.newValue) this.setState({ theme: e.newValue }); };
+    window.addEventListener('storage', this._onStorage);
+    this.audit('ACTIVITY', 'Opened ' + pageName + ' page');
+    this._idleAt = Date.now();
+    this._idleReset = () => { this._idleAt = Date.now(); };
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.addEventListener(ev, this._idleReset, { passive: true }));
+    this._idleTimer = setInterval(() => { if (Date.now() - this._idleAt > 300000) this.autoLogout(); }, 5000);
+  }
+
+  teardownShared() {
+    window.removeEventListener('storage', this._onStorage);
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.removeEventListener(ev, this._idleReset));
+    clearInterval(this._idleTimer);
+  }
+
+  glass() {
+    const dark = this.state.theme === 'dark';
+    return {
+      glassBg: dark ? '#13131A' : '#FFFFFF',
+      glassBorder: dark ? 'rgba(255,255,255,0.13)' : 'rgba(0,128,128,0.14)',
+      glassShadow: dark
+        ? '0 30px 70px rgba(0,0,0,0.55)'
+        : '0 10px 28px rgba(12,46,49,0.07), 0 1px 3px rgba(12,46,49,0.05)',
+      glassSheen: 'none',
+    };
+  }
+
+  palette() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? {
+          pageBg: '#0a0a0f', text: '#E8EDF2', mist: '#9BAAB5',
+          cardBg: 'rgba(10,12,16,0.55)', cardBorder: 'rgba(255,255,255,0.09)',
+          inputBg: 'rgba(255,255,255,0.05)',
+          rowLine: 'rgba(255,255,255,0.09)', rowHover: 'rgba(255,255,255,0.05)',
+          msg: '#C3CCD4', gridColor: 'rgba(255,255,255,0.10)',
+          brand: '#2FC0BC', brandSoft: 'rgba(47,192,188,0.12)', brandDeep: '#5FD3D0',
+          signal: '#3FD9A4', alert: '#FF6B75', amber: '#F0AE4E', blue: '#5FB3E0',
+          logoHalo: 'radial-gradient(circle, rgba(47,192,188,0.30) 0%, rgba(47,192,188,0) 70%)',
+          logoPlate: 'rgba(255,255,255,0.95)',
+          brandWash: 'radial-gradient(120% 90% at 8% -20%, rgba(47,192,188,0.14) 0%, rgba(47,192,188,0.04) 45%, rgba(47,192,188,0) 78%), radial-gradient(110% 85% at 104% 115%, rgba(47,192,188,0.10) 0%, rgba(47,192,188,0.03) 48%, rgba(47,192,188,0) 80%)',
+          cardHover: '0 22px 48px rgba(0,0,0,0.50), 0 0 0 1px rgba(47,192,188,0.34)',
+          railGrad: 'linear-gradient(90deg, rgba(47,192,188,0) 0%, rgba(47,192,188,0.7) 50%, rgba(47,192,188,0) 100%)',
+        }
+      : {
+          pageBg: '#FFFFFF', text: '#0C2E31', mist: '#5D8184',
+          cardBg: 'rgba(255,255,255,0.74)', cardBorder: 'rgba(0,128,128,0.16)',
+          inputBg: 'rgba(255,255,255,0.86)',
+          rowLine: 'rgba(0,128,128,0.12)', rowHover: 'rgba(0,128,128,0.05)',
+          msg: '#41666A', gridColor: 'rgba(0,128,128,0.16)',
+          brand: '#008080', brandSoft: 'rgba(0,128,128,0.10)', brandDeep: '#04585C',
+          signal: '#0E9E6E', alert: '#D2545B', amber: '#C0821F', blue: '#2F7FB5',
+          logoHalo: 'radial-gradient(circle, rgba(0,128,128,0.22) 0%, rgba(0,128,128,0) 70%)',
+          logoPlate: 'rgba(255,255,255,0.72)',
+          brandWash: 'radial-gradient(120% 90% at 8% -20%, rgba(0,128,128,0.15) 0%, rgba(0,128,128,0.045) 45%, rgba(0,128,128,0) 78%), radial-gradient(110% 85% at 104% 115%, rgba(0,128,128,0.11) 0%, rgba(0,128,128,0.03) 48%, rgba(0,128,128,0) 80%)',
+          cardHover: '0 18px 40px rgba(12,46,49,0.13), 0 0 0 1px rgba(0,128,128,0.28)',
+          railGrad: 'linear-gradient(90deg, rgba(0,128,128,0) 0%, rgba(0,128,128,0.55) 50%, rgba(0,128,128,0) 100%)',
+        };
+  }
+
+  // maps values to an svg line-chart area: x 44..584, y 12..216
+  chart(rounds, seriesVals, yMin, yMax, yFmt) {
+    const x0 = 44, x1 = 584, y0 = 216, y1 = 12;
+    const n = rounds.length;
+    const xAt = (i) => (n <= 1 ? (x0 + x1) / 2 : x0 + (i / (n - 1)) * (x1 - x0));
+    const yAt = (v) => y0 - ((v - yMin) / (yMax - yMin)) * (y0 - y1);
+    const yGrid = [];
+    for (let k = 0; k <= 4; k++) {
+      const v = yMin + (k / 4) * (yMax - yMin);
+      const y = Math.round(yAt(v) * 10) / 10;
+      yGrid.push({ y: y, ty: y + 4, label: yFmt(v) });
+    }
+    const step = Math.max(1, Math.ceil(n / 8));
+    const xTicks = [];
+    for (let i = 0; i < n; i += step) {
+      xTicks.push({ x: Math.round(xAt(i) * 10) / 10, label: 'R' + rounds[i] });
+    }
+    const series = seriesVals.map((s) => {
+      const dots = s.values.map((v, i) => ({
+        x: Math.round(xAt(i) * 10) / 10,
+        y: Math.round(yAt(v) * 10) / 10,
+        delay: (n <= 1 ? 0 : Math.round((i / (n - 1)) * 1.6 * 100) / 100) + 's',
+      }));
+      return { color: s.color, label: s.label, dots: dots, pts: dots.map((d) => d.x + ',' + d.y).join(' ') };
+    });
+    return { yGrid, xTicks, series };
+  }
+
+  renderVals() {
+    try { document.body.style.background = this.state.theme === 'dark' ? '#0a0a0f' : '#FFFFFF'; } catch (err) {}
+    const P = this.palette();
+    const theme = this.state.theme;
+    const hospitals = this.state.hospitals || [];
+    const training = this.state.training || [];
+    let disease = this.state.disease || [];
+
+    const hCards = hospitals.map((h, i) => {
+      const st = h.status || 'PENDING';
+      const c = st === 'CLEAN' ? P.signal : (st === 'FLAGGED' ? P.alert : P.amber);
+      return {
+        hospital_id: h.hospital_id, hospital: h.hospital, status: st,
+        badgeColor: c,
+        badgeBg: c + '22',
+        round: h.last_round != null ? h.last_round : '-',
+        delay: (i * 0.12) + 's',
+        riskIndex: h.last_trust_score != null ? Math.round(h.last_trust_score * 100) + '%' : '-',
+      };
+    });
+
+    // accuracy area chart geometry: plot area x 44..1156, y 12..216
+    const bY0 = 216, bY1 = 12, bX0 = 44, bX1 = 1156;
+    const n = training.length;
+    const hasTraining = n > 0;
+    const xAt = (i) => (n <= 1 ? (bX0 + bX1) / 2 : bX0 + (i / (n - 1)) * (bX1 - bX0));
+    const yAcc = (v) => bY0 - (Math.max(0, Math.min(100, v)) / 100) * (bY0 - bY1);
+    const losses = training.map((t) => (typeof t.loss === 'number' ? t.loss : 0));
+    const lMax = Math.max.apply(null, losses.concat([0.1]));
+    const lMin = Math.min.apply(null, losses.concat([lMax]));
+    const lPad = (lMax - lMin) * 0.15 || 0.1;
+    const lLo = Math.max(0, lMin - lPad), lHi = lMax + lPad;
+    const yLoss = (v) => bY0 - ((v - lLo) / (lHi - lLo)) * (bY0 - bY1);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const trainYGrid = [0, 25, 50, 75, 100].map((v) => {
+      const y = r1(yAcc(v));
+      return { y: y, ty: y + 4, label: v + '%' };
+    });
+    const dark = this.state.theme === 'dark';
+    const accColorOf = (acc) => (acc >= 75 ? P.signal : (acc >= 50 ? P.amber : P.alert));
+    const showN = 10;
+    const recent = training.slice(-showN);
+    const miniC = 2 * Math.PI * 23;
+    const miniRounds = recent.map((t, i) => {
+      const gi = n - recent.length + i;
+      const acc = Math.round((t.accuracy || 0) * 10) / 10;
+      const isLatest = gi === n - 1;
+      return {
+        dash: (Math.max(0.5, Math.min(100, acc)) / 100 * miniC).toFixed(1) + ' ' + miniC.toFixed(1),
+        color: accColorOf(acc),
+        pctShort: Math.round(acc) + '%',
+        label: 'R' + t.round,
+        weight: isLatest ? 600 : 400,
+        chipBg: isLatest ? (dark ? 'rgba(15,163,163,0.10)' : 'rgba(14,168,113,0.08)') : 'transparent',
+        tip: 'Round ' + t.round + ' - accuracy ' + acc + '%, loss ' + losses[gi].toFixed(3),
+        delay: (i * 0.07).toFixed(2) + 's',
+      };
+    });
+    const rowsNote = n > showN ? 'Showing the last ' + showN + ' of ' + n + ' rounds.' : '';
+    const last = hasTraining ? training[n - 1] : null;
+    const prev = n > 1 ? training[n - 2] : null;
+    const lastAcc = last ? (last.accuracy || 0) : 0;
+    const dAcc = prev ? lastAcc - (prev.accuracy || 0) : 0;
+    const lastLoss = hasTraining ? losses[n - 1] : 0;
+    const dLoss = prev ? lastLoss - losses[n - 2] : 0;
+    let bestI = 0;
+    training.forEach((t, i) => { if ((t.accuracy || 0) > (training[bestI].accuracy || 0)) bestI = i; });
+    const accDeltaColor = prev ? (dAcc >= 0 ? P.signal : P.alert) : P.mist;
+    const lossDeltaColor = prev ? (dLoss <= 0 ? P.signal : P.alert) : P.mist;
+    const trainStats = {
+      hasTraining: hasTraining, noTraining: !hasTraining,
+      statAcc: (Math.round(lastAcc * 10) / 10) + '%',
+      accDelta: prev ? (dAcc >= 0 ? '\u25B2 ' : '\u25BC ') + Math.abs(Math.round(dAcc * 10) / 10) + ' pts vs prev' : 'first round',
+      accDeltaColor: accDeltaColor, accDeltaBg: prev ? accDeltaColor + '22' : 'transparent',
+      statLoss: lastLoss.toFixed(3),
+      lossDelta: prev ? (dLoss <= 0 ? '\u25BC ' : '\u25B2 ') + Math.abs(dLoss).toFixed(3) + ' vs prev' : 'first round',
+      lossDeltaColor: lossDeltaColor, lossDeltaBg: prev ? lossDeltaColor + '22' : 'transparent',
+      bestRound: hasTraining ? 'R' + training[bestI].round : '-',
+      bestAccLabel: hasTraining ? (Math.round((training[bestI].accuracy || 0) * 10) / 10) + '% peak' : '',
+      miniRounds: miniRounds, rowsNote: rowsNote,
+      roundsDone: n,
+      heroColor: accColorOf(Math.round(lastAcc * 10) / 10),
+      heroDash: (Math.max(0.5, Math.min(100, lastAcc)) / 100 * (2 * Math.PI * 78)).toFixed(1) + ' ' + (2 * Math.PI * 78).toFixed(1),
+      lossDeltaShort: prev ? (dLoss <= 0 ? '\u25BC ' : '\u25B2 ') + Math.abs(dLoss).toFixed(3) : '',
+      trackBg: dark ? 'rgba(255,255,255,0.10)' : 'rgba(17,24,39,0.08)',
+    };
+
+    // donut pie: top 5 diagnoses + Other, share of national total
+    const diseaseSum = disease.reduce((s, d) => s + d.total, 0);
+    const hasDisease = disease.length > 0 && diseaseSum > 0;
+    const sorted = disease.slice().sort((a, b) => b.total - a.total);
+    const top5 = sorted.slice(0, 5);
+    const restSum = sorted.slice(5).reduce((s, d) => s + d.total, 0);
+    disease = restSum > 0 ? top5.concat([{ name: 'Other diagnoses', total: restSum }]) : top5;
+    const pieColors = dark
+      ? ['#0FA3A3', '#7AA2F7', '#FFB454', '#D2545B', '#BB9AF7', '#93A1AD']
+      : ['#008080', '#2F7FB5', '#C0821F', '#D2545B', '#6E63B8', '#8CA9AB'];
+    const colorOf = (d, i) => (d.name === 'Other diagnoses' ? pieColors[5] : pieColors[i % 5]);
+    const pieC = 2 * Math.PI * 80;
+    let cum = 0;
+    const diseaseSegs = disease.map((d, i) => {
+      const frac = d.total / (diseaseSum || 1);
+      const isLast = i === disease.length - 1;
+      const len = isLast ? Math.max(0, pieC - cum * pieC) : frac * pieC;
+      const seg = {
+        color: colorOf(d, i),
+        dash: len.toFixed(2) + ' ' + pieC.toFixed(2),
+        rot: (cum * 360 - 90).toFixed(2),
+        delay: (i * 0.08).toFixed(2) + 's',
+        tip: d.name + ': ' + d.total.toLocaleString() + ' cases (' + (frac * 100).toFixed(1) + '%)',
+      };
+      cum += frac;
+      return seg;
+    });
+    const diseaseLegend = disease.map((d, i) => ({
+      name: d.name,
+      total: d.total.toLocaleString(),
+      pctLabel: ((d.total / (diseaseSum || 1)) * 100).toFixed(1) + '%',
+      color: colorOf(d, i),
+      delay: (i * 0.06).toFixed(2) + 's',
+      tip: d.name + ': ' + d.total.toLocaleString() + ' national cases',
+    }));
+
+    return {
+      ...this.glass(),
+      isDark: theme === 'dark',
+      isLight: theme === 'light',
+      pageBg: P.pageBg, brand: P.brand, brandSoft: P.brandSoft, brandDeep: P.brandDeep,
+      brandSoftLine: P.cardBorder, logoHalo: P.logoHalo, logoPlate: P.logoPlate, brandWash: P.brandWash,
+      cardHover: P.cardHover, railGrad: P.railGrad,
+      text: P.text, mist: P.mist, cardBg: P.cardBg, cardBorder: P.cardBorder,
+      gridColor: P.gridColor, amber: P.amber, accColor: P.signal, blue: P.blue,
+      dotRing: theme === 'dark' ? '#0a0a0f' : '#ffffff',
+      bgSrc: 'assets/grid-background.html?theme=' + theme + '&hidetoggle=1',
+      menuSrc: 'assets/menu.html?theme=' + theme,
+      menuRef: this.menuRef,
+      onMenuLoad: () => this.pushCount(),
+      logoSrc: 'assets/server-logo.html?theme=' + theme,
+      liveLabel: this.state.live ? '● LIVE' : '',
+      liveColor: this.state.live ? P.signal : P.amber,
+      logout: () => this.doLogout(),
+      toggleTheme: () => {
+        const nt = theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('flehr_theme', nt); } catch (err) {}
+        this.audit('ACTIVITY', 'Switched to ' + nt + ' theme');
+        this.setState({ theme: nt });
+      },
+      toast: this.state.toast,
+      hospitals: hCards,
+      trainYGrid: trainYGrid, ...trainStats,
+      hasDisease: hasDisease, noDisease: !hasDisease,
+      diseaseSegs: diseaseSegs, diseaseLegend: diseaseLegend,
+      diseaseTotal: diseaseSum.toLocaleString(),
+      rowLineSoft: dark ? 'rgba(255,255,255,0.06)' : 'rgba(17,24,39,0.06)',
+      diseaseDisplay: (this.props.showDiseasePanel ?? true) ? 'block' : 'none',
+    };
+  }
+}
+</script>
+</body>
+</html>

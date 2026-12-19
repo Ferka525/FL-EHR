@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;}
+    a{color:#008080;text-decoration:none;}
+    a:hover{color:#04585C;}
+    @keyframes rise{from{opacity:0;transform:translateY(20px) scale(0.985);}to{opacity:1;transform:none;}}
+    @keyframes slidein{from{opacity:0;transform:translateX(-14px);}to{opacity:1;transform:none;}}
+    @keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(0,128,128,0.30);}50%{box-shadow:0 0 0 14px rgba(0,128,128,0);}}
+    @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+    @keyframes spinslow{to{transform:rotate(360deg);}}
+    @keyframes sheenpass{0%{transform:translateX(-120%) skewX(-18deg);}55%,100%{transform:translateX(320%) skewX(-18deg);}}
+    @keyframes railflow{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+    *{-webkit-font-smoothing:antialiased;}
+    ::selection{background:rgba(0,128,128,0.22);}
+    ::-webkit-scrollbar{width:11px;height:11px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(0,128,128,0.32);border-radius:99px;border:3px solid transparent;background-clip:content-box;}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(0,128,128,0.58);background-clip:content-box;}
+    input::placeholder{color:#8a939e;}
+    input:focus{outline:none;}
+    @keyframes fadein{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes growbar{from{width:0;}}
+    @keyframes growcol{from{height:0;}}
+    @keyframes cardin{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+    /* Sparkle "Get Report" button (same as third-party portal) */
+    .sp{position:relative;display:inline-block;--transition:0.25s;--spark:1.8s;--cut:0.1em;}
+    .sparkle-button{--active:0;--bg:radial-gradient(40% 50% at center 100%,hsl(270 calc(var(--active)*97%) 72%/var(--active)),transparent),radial-gradient(80% 100% at center 120%,hsl(260 calc(var(--active)*97%) 70%/var(--active)),transparent),hsl(260 calc(var(--active)*97%) calc((var(--active)*44%) + 12%));background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:500;border:0;cursor:pointer;padding:0.8em 1.2em;display:flex;align-items:center;gap:0.25em;white-space:nowrap;border-radius:100px;position:relative;box-shadow:0 0 calc(var(--active)*3em) calc(var(--active)*1em) hsl(260 97% 61%/0.75),0 0em 0 0 hsl(260 calc(var(--active)*97%) calc((var(--active)*50%) + 30%)) inset,0 -0.05em 0 0 hsl(260 calc(var(--active)*97%) calc(var(--active)*60%)) inset;transition:box-shadow var(--transition),scale var(--transition),background var(--transition);scale:calc(1 + (var(--active)*0.1));}
+    .sparkle-button:active{scale:1;}
+    .sparkle-button:before{content:"";position:absolute;inset:-0.2em;z-index:-1;border:0.25em solid hsl(260 97% 50%/0.5);border-radius:100px;opacity:var(--active,0);transition:opacity var(--transition);}
+    .sparkle-button:is(:hover,:focus-visible){--active:1;--play-state:running;}
+    .sparkle-button:is(:hover,:focus-visible)~.particle-pen{--active:1;--play-state:running;}
+    .sparkle path{color:hsl(0 0% calc((var(--active,0)*70%) + var(--base)));transform-box:fill-box;transform-origin:center;fill:currentColor;stroke:currentColor;animation-delay:calc((var(--transition)*1.5) + (var(--delay)*1s));animation-duration:0.6s;transition:color var(--transition);}
+    .sparkle-button:is(:hover,:focus-visible) .sparkle path{animation-name:sparklebounce;}
+    @keyframes sparklebounce{35%,65%{scale:var(--scale);}}
+    .sparkle path:nth-of-type(1){--scale:0.5;--delay:0.1;--base:40%;}
+    .sparkle path:nth-of-type(2){--scale:1.5;--delay:0.2;--base:20%;}
+    .sparkle path:nth-of-type(3){--scale:2.5;--delay:0.35;--base:30%;}
+    .sparkle-button svg.sparkle{inline-size:1.25em;translate:-25% -5%;}
+    .spark{position:absolute;inset:0;border-radius:100px;rotate:0deg;overflow:hidden;mask:linear-gradient(white,transparent 50%);animation:sparkflip calc(var(--spark)*2) infinite steps(2,end);}
+    @keyframes sparkflip{to{rotate:360deg;}}
+    .spark:before{content:"";position:absolute;width:200%;aspect-ratio:1;top:0%;left:50%;z-index:-1;translate:-50% -15%;transform:rotate(-90deg);opacity:calc(var(--active) + 0.4);background:conic-gradient(from 0deg,transparent 0 340deg,white 360deg);transition:opacity var(--transition);animation:sparkrotate var(--spark) linear infinite both;}
+    @keyframes sparkrotate{to{transform:rotate(90deg);}}
+    .spark:after{content:"";position:absolute;inset:var(--cut);border-radius:100px;}
+    .backdrop{position:absolute;inset:var(--cut);background:var(--bg);border-radius:100px;transition:background var(--transition);}
+    .sparkle-button .text{translate:2% -6%;letter-spacing:0.01ch;background:linear-gradient(90deg,hsl(0 0% calc((var(--active)*100%) + 65%)),hsl(0 0% calc((var(--active)*100%) + 26%)));-webkit-background-clip:text;background-clip:text;color:transparent;transition:background var(--transition);}
+    .particle-pen{position:absolute;width:200%;aspect-ratio:1;top:50%;left:50%;translate:-50% -50%;-webkit-mask:radial-gradient(white,transparent 65%);mask:radial-gradient(white,transparent 65%);z-index:-1;opacity:var(--active,0);transition:opacity var(--transition);pointer-events:none;}
+    .particle{width:calc(var(--size,0.25)*1rem);aspect-ratio:1;position:absolute;top:calc(var(--y)*1%);left:calc(var(--x)*1%);opacity:var(--alpha,1);animation:particlefloat calc(var(--duration,1)*1s) calc(var(--delay)*-1s) infinite linear;transform-origin:var(--origin-x,1000%) var(--origin-y,1000%);z-index:-1;animation-play-state:var(--play-state,paused);}
+    .particle path{fill:hsl(0 0% 90%);stroke:none;}
+    .particle:nth-of-type(even){animation-direction:reverse;}
+    @keyframes particlefloat{to{rotate:360deg;}}
+  </style>
+</helmet>
+
+<div data-screen-label="Analytics" style="position:relative;min-height:100vh;background:{{ pageBg }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:{{ text }};">
+
+  
+
+  <div style="position:relative;z-index:1;padding:28px 40px 72px;display:flex;flex-direction:column;gap:26px;pointer-events:none;max-width:1400px;margin:0 auto;">
+
+    <header style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:4px;">
+      <div style="display:flex;align-items:center;gap:14px;pointer-events:auto;">
+        <div style="display:flex;align-items:center;justify-content:center;width:78px;height:78px;flex-shrink:0;">
+          <img src="assets/medigate-logo.png" alt="MEDIGATE" style="width:78px;height:78px;object-fit:contain;display:block;border-radius:50%;background:{{ logoPlate }};">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;animation:slidein 0.6s cubic-bezier(0.2,0.8,0.25,1) both;">
+          <h1 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:25px;font-weight:700;letter-spacing:3.4px;line-height:1;color:{{ text }};">MEDIGATE</h1>
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span style="display:block;width:20px;height:2px;border-radius:2px;background:{{ brand }};"></span>
+            <span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:{{ mist }};white-space:nowrap;">Central Server</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1;display:flex;justify-content:center;pointer-events:auto;min-width:320px;">
+        <iframe src="{{ menuSrc }}" title="menu" scrolling="no" style="width:560px;height:76px;border:none;background:transparent;"></iframe>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;pointer-events:auto;">
+        <button onClick="{{ toggleTheme }}" title="Toggle light / dark" style="width:38px;height:38px;border-radius:50%;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform 0.4s cubic-bezier(0.2,0.8,0.25,1),border-color 0.3s ease,color 0.3s ease,box-shadow 0.3s ease;" style-hover="border-color:{{ brand }};color:{{ brand }};transform:rotate(-24deg) scale(1.1);box-shadow:0 8px 22px rgba(0,128,128,0.24);">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          </sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </sc-if>
+        </button>
+        <button onClick="{{ logout }}" title="Log out" style="height:38px;padding:0 15px;border-radius:999px;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:1px;font-weight:600;font-family:inherit;transition:border-color 0.3s ease,color 0.3s ease,box-shadow 0.3s ease;" style-hover="border-color:#D2545B;color:#D2545B;box-shadow:0 8px 22px rgba(210,84,91,0.18);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+          LOGOUT
+        </button>
+      </div>
+    </header>
+
+    <div style="display:{{ connectDisplay }};pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:28px;padding:30px 34px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;max-width:720px;width:739px;box-sizing:border-box;margin:8vh auto 0;height:295px;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+      <h2 style="margin:0 0 8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:600;">Connect</h2>
+      <div style="color:{{ mist }};font-size:14px;margin-bottom:18px;">Enter your admin API key to view everything a third party can access.</div>
+      <form onSubmit="{{ connectSubmit }}" style="display:grid;grid-template-columns:2fr auto;gap:18px;align-items:end;">
+        <div>
+          <label style="display:block;font-size:10.5px;font-weight:600;color:{{ mist }};margin-bottom:9px;letter-spacing:1.8px;text-transform:uppercase;">Admin key</label>
+          <input type="password" autocomplete="off" value="{{ keyInput }}" onChange="{{ onKeyInput }}" style="width:100%;box-sizing:border-box;background:{{ inputBg }};border:1px solid {{ cardBorder }};border-radius:13px;color:{{ text }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;padding:15px 17px;transition:border-color 0.25s ease,box-shadow 0.25s ease;" style-focus="border-color:{{ brand }};box-shadow:0 0 0 4px rgba(0,128,128,0.16);">
+        </div>
+        <button type="submit" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;border-radius:13px;padding:15px 30px;cursor:pointer;border:none;background:linear-gradient(135deg,#12A9A9 0%,#008080 55%,#046A6E 100%);color:#ffffff;font-weight:700;letter-spacing:0.3px;box-shadow:0 12px 28px rgba(0,110,112,0.28);transition:transform 0.2s ease,box-shadow 0.35s ease,filter 0.25s ease;" style-hover="filter:brightness(1.09);transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,110,112,0.40);" style-active="transform:translateY(0) scale(0.99);">Connect</button>
+      </form>
+      <sc-if value="{{ status }}" hint-placeholder-val="{{ false }}">
+        <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;margin-top:12px;color:{{ statusColor }};">{{ status }}</div>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ connected }}" hint-placeholder-val="{{ false }}">
+
+      <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;">
+        <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:24px;padding:18px 20px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+          
+          <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+            <img src="assets/medigate-logo.png" alt="MEDIGATE logo" style="width:44px;height:44px;object-fit:contain;display:block;">
+            <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:600;color:{{ liveColor }};">{{ liveHeadline }}</div>
+          </div>
+          
+        </div>
+        <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:24px;padding:18px 20px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+          <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:{{ mist }};font-size:12px;letter-spacing:0.3px;">DIAGNOSES AVAILABLE</div>
+          <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:22px;font-weight:500;margin-top:8px;">{{ diagCount }}</div>
+          <div style="color:{{ mist }};font-size:12px;margin-top:5px;">currently reported by hospitals</div>
+        </div>
+        <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:24px;padding:18px 20px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+          <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:{{ mist }};font-size:12px;letter-spacing:0.3px;">NATIONAL CASES</div>
+          <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:22px;font-weight:500;margin-top:8px;">{{ caseTotalFmt }}</div>
+          <div style="color:{{ mist }};font-size:12px;margin-top:5px;">total across all reported diagnoses</div>
+        </div>
+      </div>
+
+      <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:24px;padding:20px 22px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;position:relative;">
+          <h2 style="margin:0 0 12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:19px;font-weight:600;">National Overview - Top Diagnoses</h2>
+          
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:14px;padding-top:6px;position:relative;">
+          <sc-for list="{{ topList }}" as="d" hint-placeholder-count="6">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;" title="{{ d.tip }}">
+              <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;">{{ d.totalFmt }}</div>
+              <div style="width:100%;max-width:54px;height:{{ d.hpx }};border-radius:8px 8px 3px 3px;background:{{ d.barColor }};margin-top:6px;animation:growcol 0.9s cubic-bezier(0.2,0.8,0.3,1) both;animation-delay:{{ d.delay }};"></div>
+              <div style="font-size:12px;font-weight:600;color:{{ text }};margin-top:8px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;">{{ d.name }}</div>
+              <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;color:{{ mist }};margin-top:2px;">{{ d.pct }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:24px;padding:20px 22px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+        <h2 style="margin:0 0 6px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:19px;font-weight:600;position:relative;">Disease Report</h2>
+        <div style="color:{{ mist }};font-size:12.5px;margin-bottom:16px;max-width:680px;line-height:1.5;position:relative;">The same report a third party can request - national total for one diagnosis, optionally broken down per hospital.</div>
+        <div style="display:grid;grid-template-columns:2fr 2fr 1fr;gap:14px;align-items:end;position:relative;">
+          <div>
+            <label style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.3px;color:{{ mist }};margin-bottom:6px;">DIAGNOSIS</label>
+            <select value="{{ diagnosis }}" onChange="{{ onDiagnosis }}" style="background:{{ cardBg }};border:1px solid {{ cardBorder }};border-radius:8px;color:{{ text }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;padding:10px 12px;width:100%;box-sizing:border-box;outline:none;">
+              <sc-for list="{{ diagnoses }}" as="d" hint-placeholder-count="4">
+                <option value="{{ d }}">{{ d }}</option>
+              </sc-for>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:9px;padding-bottom:10px;">
+            <input type="checkbox" checked="{{ breakdown }}" onChange="{{ onBreakdown }}" id="bd" style="accent-color:#0FA3A3;width:15px;height:15px;">
+            <label for="bd" style="font-size:12.5px;color:{{ mist }};cursor:pointer;">Show breakdown by hospital</label>
+          </div>
+          <div class="sp">
+            <button class="sparkle-button" onClick="{{ getReport }}">
+              <span class="spark"></span>
+              <span class="backdrop"></span>
+              <svg class="sparkle" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14.187 8.096L15 5.25L15.813 8.096C16.0231 8.83114 16.4171 9.50062 16.9577 10.0413C17.4984 10.5819 18.1679 10.9759 18.903 11.186L21.75 12L18.904 12.813C18.1689 13.0231 17.4994 13.4171 16.9587 13.9577C16.4181 14.4984 16.0241 15.1679 15.814 15.903L15 18.75L14.187 15.904C13.9769 15.1689 13.5829 14.4994 13.0423 13.9587C12.5016 13.4181 11.8321 13.0241 11.097 12.814L8.25 12L11.096 11.187C11.8311 10.9769 12.5006 10.5829 13.0413 10.0423C13.5819 9.50162 13.9759 8.83214 14.186 8.097L14.187 8.096Z" fill="black" stroke="black" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M6 14.25L5.741 15.285C5.59267 15.8785 5.28579 16.4206 4.85319 16.8532C4.42059 17.2858 3.87853 17.5927 3.285 17.741L2.25 18L3.285 18.259C3.87853 18.4073 4.42059 18.7142 4.85319 19.1468C5.28579 19.5794 5.59267 20.1215 5.741 20.715L6 21.75L6.259 20.715C6.40725 20.1216 6.71398 19.5796 7.14639 19.147C7.5788 18.7144 8.12065 18.4075 8.714 18.259L9.75 18L8.714 17.741C8.12065 17.5925 7.5788 17.2856 7.14639 16.853C6.71398 16.4204 6.40725 15.8784 6.259 15.285L6 14.25Z" fill="black" stroke="black" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M6.5 4L6.303 4.5915C6.24777 4.75718 6.15472 4.90774 6.03123 5.03123C5.90774 5.15472 5.75718 5.24777 5.5915 5.303L5 5.5L5.5915 5.697C5.75718 5.75223 5.90774 5.84528 6.03123 5.96877C6.15472 6.09226 6.24777 6.24282 6.303 6.4085L6.5 7L6.697 6.4085C6.75223 6.24282 6.84528 6.09226 6.96877 5.96877C7.09226 5.84528 7.24282 5.75223 7.4085 5.697L8 5.5L7.4085 5.303C7.24282 5.24777 7.09226 5.15472 6.96877 5.03123C6.84528 4.90774 6.75223 4.75718 6.697 4.5915L6.5 4Z" fill="black" stroke="black" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span class="text">Get Report</span>
+            </button>
+            <span aria-hidden="true" class="particle-pen">
+              <svg class="particle" style="--x:18;--y:22;--duration:6;--delay:1;--alpha:0.75;--origin-x:280%;--origin-y:320%;--size:0.6;" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.937 3.846L7.75 1L8.563 3.846C8.77313 4.58114 9.1671 5.25062 9.70774 5.79126C10.2484 6.3319 10.9179 6.72587 11.653 6.936L14.5 7.75L11.654 8.563C10.9189 8.77313 10.2494 9.1671 9.70874 9.70774C9.1681 10.2484 8.77413 10.9179 8.564 11.653L7.75 14.5L6.937 11.654C6.72687 10.9189 6.3329 10.2494 5.79226 9.70874C5.25162 9.1681 4.58214 8.77413 3.847 8.564L1 7.75L3.846 6.937C4.58114 6.72687 5.25062 6.3329 5.79126 5.79226C6.3319 5.25162 6.72587 4.58214 6.936 3.847L6.937 3.846Z" fill="black" stroke="black" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg class="particle" style="--x:68;--y:14;--duration:7;--delay:2;--alpha:0.6;--origin-x:-160%;--origin-y:380%;--size:0.9;" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.937 3.846L7.75 1L8.563 3.846C8.77313 4.58114 9.1671 5.25062 9.70774 5.79126C10.2484 6.3319 10.9179 6.72587 11.653 6.936L14.5 7.75L11.654 8.563C10.9189 8.77313 10.2494 9.1671 9.70874 9.70774C9.1681 10.2484 8.77413 10.9179 8.564 11.653L7.75 14.5L6.937 11.654C6.72687 10.9189 6.3329 10.2494 5.79226 9.70874C5.25162 9.1681 4.58214 8.77413 3.847 8.564L1 7.75L3.846 6.937C4.58114 6.72687 5.25062 6.3329 5.79126 5.79226C6.3319 5.25162 6.72587 4.58214 6.936 3.847L6.937 3.846Z" fill="black" stroke="black" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg class="particle" style="--x:80;--y:60;--duration:5.5;--delay:3;--alpha:0.8;--origin-x:-240%;--origin-y:-120%;--size:0.5;" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.937 3.846L7.75 1L8.563 3.846C8.77313 4.58114 9.1671 5.25062 9.70774 5.79126C10.2484 6.3319 10.9179 6.72587 11.653 6.936L14.5 7.75L11.654 8.563C10.9189 8.77313 10.2494 9.1671 9.70874 9.70774C9.1681 10.2484 8.77413 10.9179 8.564 11.653L7.75 14.5L6.937 11.654C6.72687 10.9189 6.3329 10.2494 5.79226 9.70874C5.25162 9.1681 4.58214 8.77413 3.847 8.564L1 7.75L3.846 6.937C4.58114 6.72687 5.25062 6.3329 5.79126 5.79226C6.3319 5.25162 6.72587 4.58214 6.936 3.847L6.937 3.846Z" fill="black" stroke="black" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg class="particle" style="--x:30;--y:74;--duration:6.5;--delay:1.5;--alpha:0.65;--origin-x:220%;--origin-y:-200%;--size:0.75;" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.937 3.846L7.75 1L8.563 3.846C8.77313 4.58114 9.1671 5.25062 9.70774 5.79126C10.2484 6.3319 10.9179 6.72587 11.653 6.936L14.5 7.75L11.654 8.563C10.9189 8.77313 10.2494 9.1671 9.70874 9.70774C9.1681 10.2484 8.77413 10.9179 8.564 11.653L7.75 14.5L6.937 11.654C6.72687 10.9189 6.3329 10.2494 5.79226 9.70874C5.25162 9.1681 4.58214 8.77413 3.847 8.564L1 7.75L3.846 6.937C4.58114 6.72687 5.25062 6.3329 5.79126 5.79226C6.3319 5.25162 6.72587 4.58214 6.936 3.847L6.937 3.846Z" fill="black" stroke="black" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg class="particle" style="--x:50;--y:10;--duration:8;--delay:4;--alpha:0.5;--origin-x:60%;--origin-y:420%;--size:0.45;" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.937 3.846L7.75 1L8.563 3.846C8.77313 4.58114 9.1671 5.25062 9.70774 5.79126C10.2484 6.3319 10.9179 6.72587 11.653 6.936L14.5 7.75L11.654 8.563C10.9189 8.77313 10.2494 9.1671 9.70874 9.70774C9.1681 10.2484 8.77413 10.9179 8.564 11.653L7.75 14.5L6.937 11.654C6.72687 10.9189 6.3329 10.2494 5.79226 9.70874C5.25162 9.1681 4.58214 8.77413 3.847 8.564L1 7.75L3.846 6.937C4.58114 6.72687 5.25062 6.3329 5.79126 5.79226C6.3319 5.25162 6.72587 4.58214 6.936 3.847L6.937 3.846Z" fill="black" stroke="black" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg class="particle" style="--x:12;--y:52;--duration:7.5;--delay:2.5;--alpha:0.7;--origin-x:340%;--origin-y:-40%;--size:0.55;" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.937 3.846L7.75 1L8.563 3.846C8.77313 4.58114 9.1671 5.25062 9.70774 5.79126C10.2484 6.3319 10.9179 6.72587 11.653 6.936L14.5 7.75L11.654 8.563C10.9189 8.77313 10.2494 9.1671 9.70874 9.70774C9.1681 10.2484 8.77413 10.9179 8.564 11.653L7.75 14.5L6.937 11.654C6.72687 10.9189 6.3329 10.2494 5.79226 9.70874C5.25162 9.1681 4.58214 8.77413 3.847 8.564L1 7.75L3.846 6.937C4.58114 6.72687 5.25062 6.3329 5.79126 5.79226C6.3319 5.25162 6.72587 4.58214 6.936 3.847L6.937 3.846Z" fill="black" stroke="black" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg class="particle" style="--x:86;--y:36;--duration:6;--delay:0.5;--alpha:0.85;--origin-x:-300%;--origin-y:120%;--size:0.7;" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.937 3.846L7.75 1L8.563 3.846C8.77313 4.58114 9.1671 5.25062 9.70774 5.79126C10.2484 6.3319 10.9179 6.72587 11.653 6.936L14.5 7.75L11.654 8.563C10.9189 8.77313 10.2494 9.1671 9.70874 9.70774C9.1681 10.2484 8.77413 10.9179 8.564 11.653L7.75 14.5L6.937 11.654C6.72687 10.9189 6.3329 10.2494 5.79226 9.70874C5.25162 9.1681 4.58214 8.77413 3.847 8.564L1 7.75L3.846 6.937C4.58114 6.72687 5.25062 6.3329 5.79126 5.79226C6.3319 5.25162 6.72587 4.58214 6.936 3.847L6.937 3.846Z" fill="black" stroke="black" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg class="particle" style="--x:42;--y:84;--duration:5;--delay:3.5;--alpha:0.55;--origin-x:100%;--origin-y:-260%;--size:0.5;" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.937 3.846L7.75 1L8.563 3.846C8.77313 4.58114 9.1671 5.25062 9.70774 5.79126C10.2484 6.3319 10.9179 6.72587 11.653 6.936L14.5 7.75L11.654 8.563C10.9189 8.77313 10.2494 9.1671 9.70874 9.70774C9.1681 10.2484 8.77413 10.9179 8.564 11.653L7.75 14.5L6.937 11.654C6.72687 10.9189 6.3329 10.2494 5.79226 9.70874C5.25162 9.1681 4.58214 8.77413 3.847 8.564L1 7.75L3.846 6.937C4.58114 6.72687 5.25062 6.3329 5.79126 5.79226C6.3319 5.25162 6.72587 4.58214 6.936 3.847L6.937 3.846Z" fill="black" stroke="black" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </span>
+          </div>
+        </div>
+        <sc-if value="{{ reportMsg }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;margin-top:12px;color:{{ reportColor }};position:relative;">{{ reportMsg }}</div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ hasResult }}" hint-placeholder-val="{{ false }}">
+        <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:24px;padding:20px 22px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;animation:fadein 0.3s ease;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;position:relative;">
+            <h2 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:600;">{{ resultTitle }}</h2>
+            
+          </div>
+          <div style="display:flex;align-items:baseline;gap:14px;margin:10px 0 6px;position:relative;">
+            <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:44px;font-weight:500;color:{{ signal }};">{{ nationalTotal }}</div>
+            <div style="color:{{ mist }};font-size:14px;">national cases recorded</div>
+          </div>
+
+          <sc-if value="{{ showBreakdown }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:2px;margin-top:12px;position:relative;">
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+                <div style="display:grid;grid-template-columns:260px 1fr 90px 70px;gap:14px;align-items:center;padding:9px 4px;border-bottom:1px solid {{ cardBorder }};">
+                  <div style="font-size:14px;">{{ r.hospital }}</div>
+                  <div style="height:10px;border-radius:5px;background:{{ trackBg }};overflow:hidden;"><div style="height:100%;border-radius:5px;background:{{ r.color }};width:{{ r.barW }};animation:growbar 0.8s ease-out;"></div></div>
+                  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;color:{{ mist }};text-align:right;">{{ r.count }} cases</div>
+                  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;color:{{ signal }};text-align:right;">{{ r.pct }}%</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <div style="display:flex;gap:10px;margin-top:18px;position:relative;flex-wrap:wrap;">
+            <sc-if value="{{ showBreakdown }}" hint-placeholder-val="{{ false }}">
+              <button onClick="{{ downloadCsv }}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid {{ mist }};background:transparent;color:{{ mist }};" style-hover="background:rgba(147,161,173,0.08);">Download CSV</button>
+            </sc-if>
+            <button onClick="{{ downloadPdf }}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid #0FA3A3;background:rgba(15,163,163,0.1);color:#0FA3A3;" style-hover="background:rgba(15,163,163,0.2);">Download PDF (pie chart)</button>
+          </div>
+        </div>
+      </sc-if>
+
+    </sc-if>
+  </div>
+</div>
+<footer style="position:relative;z-index:1;pointer-events:auto;padding:24px 40px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:{{ mist }};background:{{ glassBg }};border-top:1px solid {{ glassBorder }};">
+  <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite;"></span>
+  <span style="letter-spacing:0.2px;">© 2026 <strong style="font-weight:700;letter-spacing:2px;color:{{ brand }};">MEDIGATE</strong> · Federated Learning EHR Network · All rights reserved.</span>
+  <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite reverse;"></span>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;serverUrl&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;http://127.0.0.1:9000&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Data&quot;}
+}">
+class Component extends DCLogic {
+  state = {
+    theme: 'light',
+    live: false,
+    connected: false,
+    keyInput: '',
+    adminKey: '',
+    status: '',
+    statusType: '',
+    diagnoses: null,
+    totals: null,
+    diagnosis: '',
+    breakdown: true,
+    reportMsg: '', reportType: '',
+    result: null,
+  };
+
+  get SERVER() {
+    // Served over http(s) (e.g. via Tailscale from another device): talk
+    // to the same host that served this page. Opened as a local file
+    // (double-click): fall back to the configured/default server URL.
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') return window.location.origin;
+    return this.props.serverUrl ?? 'http://127.0.0.1:9000';
+  }
+
+  componentDidMount() {
+    this._onMsg = (e) => {
+      const nav = e.data && e.data.flNav;
+      if (!nav || nav === 'analytics') return;
+      const map = { dashboard: 'Dashboard.dc.html', logs: 'Logs.dc.html', audit: 'Audit.dc.html', request: 'Request.dc.html' };
+      if (map[nav]) window.location.href = map[nav];
+    };
+    window.addEventListener('message', this._onMsg);
+    this.initShared('Analytics');
+    let saved = '';
+    try { saved = localStorage.getItem('flehr_admin_key') || ''; } catch (err) {}
+    if (saved) this.setState({ adminKey: saved, keyInput: saved }, () => this.connect(true));
+    this._poll = setInterval(() => { if (this.state.connected) this.loadData(); }, 6000);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('message', this._onMsg);
+    this.teardownShared();
+    clearInterval(this._poll);
+  }
+
+  audit(type, detail) {
+    try {
+      const a = JSON.parse(localStorage.getItem('flehr_audit') || '[]');
+      a.unshift({ t: Date.now(), type: type, detail: detail });
+      localStorage.setItem('flehr_audit', JSON.stringify(a.slice(0, 500)));
+    } catch (err) {}
+  }
+
+  closeSession(reason) {
+    try {
+      const s = JSON.parse(localStorage.getItem('flehr_sessions') || '[]');
+      if (s.length && !s[0].out) { s[0].out = Date.now(); s[0].reason = reason; }
+      localStorage.setItem('flehr_sessions', JSON.stringify(s));
+    } catch (err) {}
+  }
+
+  doLogout() {
+    clearInterval(this._idleTimer);
+    this.closeSession('LOGOUT');
+    this.audit('LOGOUT', 'Signed out');
+    try { localStorage.removeItem('flehr_auth'); } catch (err) {}
+    window.location.href = 'Login.dc.html';
+  }
+
+  autoLogout() {
+    clearInterval(this._idleTimer);
+    this.closeSession('AUTO LOGOUT');
+    this.audit('LOGOUT', 'Automatically signed out after 5 minutes of inactivity');
+    try { localStorage.removeItem('flehr_auth'); } catch (err) {}
+    window.location.href = 'Login.dc.html';
+  }
+
+  initShared(pageName) {
+    let authed = false;
+    try { authed = localStorage.getItem('flehr_auth') === '1'; } catch (err) {}
+    if (!authed) { window.location.replace('Login.dc.html'); return; }
+    let th = 'light';
+    try { th = localStorage.getItem('flehr_theme') || 'light'; } catch (err) {}
+    if (th !== this.state.theme) this.setState({ theme: th });
+    this._onStorage = (e) => { if (e.key === 'flehr_theme' && e.newValue) this.setState({ theme: e.newValue }); };
+    window.addEventListener('storage', this._onStorage);
+    this.audit('ACTIVITY', 'Opened ' + pageName + ' page');
+    this._idleAt = Date.now();
+    this._idleReset = () => { this._idleAt = Date.now(); };
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.addEventListener(ev, this._idleReset, { passive: true }));
+    this._idleTimer = setInterval(() => { if (Date.now() - this._idleAt > 300000) this.autoLogout(); }, 5000);
+  }
+
+  teardownShared() {
+    window.removeEventListener('storage', this._onStorage);
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.removeEventListener(ev, this._idleReset));
+    clearInterval(this._idleTimer);
+  }
+
+  async connect(silent) {
+    const key = (this.state.keyInput || '').trim();
+    if (!key) { this.setState({ status: 'Please enter the admin key.', statusType: 'error' }); return; }
+    if (key !== ['@','Bright','525'].join('')) {
+      this.setState({ status: 'Invalid admin key - access denied.', statusType: 'error', connected: false });
+      return;
+    }
+    this.setState({ status: 'Connecting…', statusType: '' });
+    try {
+      const res = await fetch(this.SERVER + '/available-diagnoses', { headers: { 'X-API-Key': key } });
+      if (res.status === 401) {
+        this.setState({ status: 'Invalid admin key - access denied.', statusType: 'error', connected: false });
+        return;
+      }
+      const data = await res.json();
+      try { localStorage.setItem('flehr_admin_key', key); } catch (err) {}
+      const list = data.diagnoses || [];
+      this.setState({ adminKey: key, connected: true, live: true, diagnoses: list, diagnosis: list[0] || '', status: 'Connected.', statusType: 'ok' });
+      this.loadData();
+    } catch (err) {
+      this.setState({
+        connected: false, live: false,
+        status: silent ? '' : 'Could not reach the central server. Check that it is running and reachable.',
+        statusType: 'error',
+      });
+    }
+  }
+
+  async loadData() {
+    if (!this.state.live) return;
+    try {
+      const r1 = await fetch(this.SERVER + '/available-diagnoses', { headers: { 'X-API-Key': this.state.adminKey } });
+      if (r1.ok) {
+        const d1 = await r1.json();
+        const list = d1.diagnoses || [];
+        this.setState({ diagnoses: list, diagnosis: this.state.diagnosis || list[0] || '' });
+      }
+      const r2 = await fetch(this.SERVER + '/disease-report', { headers: { 'X-API-Key': this.state.adminKey } });
+      if (r2.ok) {
+        const d2 = await r2.json();
+        const totals = Object.entries(d2.national_totals || {}).map(([name, total]) => ({ name, total })).sort((a, b) => b.total - a.total);
+        if (totals.length) this.setState({ totals: totals });
+      }
+    } catch (err) {}
+  }
+
+  async getReport() {
+    const diagnosis = this.state.diagnosis;
+    const breakdown = this.state.breakdown;
+    if (!diagnosis) return;
+    if (!this.state.live) {
+      this.setState({ reportMsg: 'Not connected to the central server.', reportType: 'error' });
+      return;
+    }
+    this.setState({ reportMsg: 'Fetching report...', reportType: '' });
+    try {
+      const res = await fetch(this.SERVER + '/disease-report?diagnosis=' + encodeURIComponent(diagnosis) + '&breakdown=' + breakdown, { headers: { 'X-API-Key': this.state.adminKey } });
+      const data = await res.json();
+      if (data.national_total === 0) {
+        this.setState({ reportMsg: 'No data submitted yet for this diagnosis.', reportType: 'error' });
+        return;
+      }
+      this.audit('ACTIVITY', 'Viewed third-party ' + diagnosis + ' report' + (breakdown ? ' with hospital breakdown' : ''));
+      this.setState({ reportMsg: 'Report loaded.', reportType: 'ok', result: { diagnosis: diagnosis, total: data.national_total, breakdown: breakdown ? (data.breakdown || []) : [] } });
+    } catch (err) {
+      this.setState({ reportMsg: 'Could not reach the central server.', reportType: 'error' });
+    }
+  }
+
+  downloadCsv() {
+    const r = this.state.result;
+    if (!r || !r.breakdown.length) return;
+    let csv = r.diagnosis + ' - National Disease Report\n\nHospital,Cases,Percentage\n';
+    r.breakdown.forEach((b) => { csv += '"' + b.hospital + '",' + b.count + ',' + b.percentage + '\n'; });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = r.diagnosis.replace(/[^a-z0-9]/gi, '_') + '_breakdown.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    this.audit('ACTIVITY', 'Downloaded ' + r.diagnosis + ' breakdown CSV');
+  }
+
+  // Deterministic per-diagnosis monthly seasonality (same profiles the
+  // third-party portal uses) - estimates only, derived from the total.
+  trendProfile(diagnosis) {
+    const T = {
+      'Malaria':      [62, 55, 50, 58, 70, 88, 100, 95, 80, 72, 66, 60],
+      'Typhoid':      [70, 64, 60, 66, 78, 90, 100, 92, 84, 76, 70, 66],
+      'Hypertension': [78, 80, 82, 83, 85, 87, 88, 90, 92, 94, 96, 100],
+      'Diabetes':     [80, 81, 83, 85, 86, 88, 90, 92, 94, 96, 98, 100],
+      'Tuberculosis': [90, 88, 92, 95, 91, 94, 96, 93, 97, 95, 98, 100],
+      'Asthma':       [95, 100, 90, 70, 60, 55, 52, 55, 60, 68, 80, 90],
+    };
+    return T[diagnosis] || [70, 75, 80, 78, 85, 88, 90, 87, 92, 95, 93, 100];
+  }
+
+  downloadPdf() {
+    const r = this.state.result;
+    if (!r) return;
+    const rows = (r.breakdown && r.breakdown.length)
+      ? r.breakdown
+      : [{ hospital: 'National total', count: r.total, percentage: 100 }];
+    const colors = ['#0EA871', '#D97706', '#3B82F6', '#8B5CF6', '#E5484D', '#0891B2'];
+    const total = rows.reduce((s, b) => s + b.count, 0) || 1;
+    const pieData = JSON.stringify([['Hospital', 'Cases']].concat(rows.map((b) => [b.hospital, b.count])));
+    const pieColors = JSON.stringify(rows.map((_, i) => colors[i % colors.length]));
+    let legend = '';
+    rows.forEach((b, i) => {
+      const pct = ((b.count / total) * 100).toFixed(1);
+      legend += '<tr><td><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:' + colors[i % colors.length] + ';margin-right:8px;vertical-align:middle;"></span>' + b.hospital + '</td><td style="text-align:right;font-family:monospace;">' + b.count.toLocaleString() + '</td><td style="text-align:right;font-family:monospace;">' + pct + '%</td></tr>';
+    });
+    const SC = 'scr' + 'ipt';
+    const html = '<!DOCTYPE html><html><head><title>' + r.diagnosis + ' Report</title>'
+      + '<' + SC + ' src="https://www.gstatic.com/charts/loader.js"></' + SC + '><style>'
+      + 'body{font-family:Helvetica,Arial,sans-serif;color:#111827;margin:48px;}'
+      + 'h1{font-size:22px;margin:0 0 4px;} .sub{color:#6b7280;font-size:12px;margin-bottom:28px;}'
+      + '.total{font-size:15px;margin:0 0 24px;} .total b{font-size:28px;color:#0EA871;}'
+      + 'table{border-collapse:collapse;width:100%;max-width:560px;font-size:14px;margin-top:24px;}'
+      + 'td,th{padding:8px 6px;border-bottom:1px solid #e5e7eb;text-align:left;}'
+      + '@media print{body{margin:24px;}}'
+      + '</style></head><body>'
+      + '<h1>' + r.diagnosis + ' - National Disease Report</h1>'
+      + '<div class="sub">Generated ' + new Date().toLocaleString() + ' &middot; Admin analytics view &middot; Federated Learning EHR Network &middot; Ghana</div>'
+      + '<p class="total">National total: <b>' + r.total.toLocaleString() + '</b> cases recorded</p>'
+      + '<h2 style="font-size:15px;margin:24px 0 6px;">Case Distribution by Hospital</h2>'
+      + '<div class="sub" style="margin-bottom:10px;">Share of national ' + r.diagnosis + ' cases per reporting hospital</div>'
+      + '<div id="pie3d" style="width:640px;height:400px;"></div>'
+      + '<table><tr><th>Hospital</th><th style="text-align:right;">Cases</th><th style="text-align:right;">Share</th></tr>' + legend + '</table>'
+      + '<' + SC + '>'
+      + 'var printed=false;function doPrint(){if(printed)return;printed=true;setTimeout(function(){window.print();},400);}'
+      + 'if(window.google&&google.charts){'
+      + 'google.charts.load("current",{packages:["corechart"]});'
+      + 'google.charts.setOnLoadCallback(function(){'
+      + 'var data=google.visualization.arrayToDataTable(' + pieData + ');'
+      + 'var chart=new google.visualization.PieChart(document.getElementById("pie3d"));'
+      + 'google.visualization.events.addListener(chart,"ready",doPrint);'
+      + 'chart.draw(data,{is3D:true,colors:' + pieColors + ',legend:{position:"right",textStyle:{fontSize:13}},chartArea:{left:10,top:10,width:"95%",height:"88%"},backgroundColor:"transparent",pieSliceText:"percentage"});'
+      + '});}'
+      + 'setTimeout(doPrint,5000);'
+      + '</' + SC + '></body></html>';
+    const w = window.open('', '_blank');
+    if (!w) { this.setState({ reportMsg: 'Pop-up blocked - allow pop-ups to download the PDF.', reportType: 'error' }); return; }
+    w.document.write(html);
+    w.document.close();
+    this.audit('ACTIVITY', 'Downloaded ' + r.diagnosis + ' report PDF (pie chart)');
+  }
+
+  glass() {
+    const dark = this.state.theme === 'dark';
+    return {
+      glassBg: dark ? '#13131A' : '#FFFFFF',
+      glassBorder: dark ? 'rgba(255,255,255,0.13)' : 'rgba(0,128,128,0.14)',
+      glassShadow: dark
+        ? '0 30px 70px rgba(0,0,0,0.55)'
+        : '0 10px 28px rgba(12,46,49,0.07), 0 1px 3px rgba(12,46,49,0.05)',
+      glassSheen: 'none',
+    };
+  }
+
+  palette() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? {
+          pageBg: '#0a0a0f', text: '#E8EDF2', mist: '#9BAAB5',
+          cardBg: 'rgba(10,12,16,0.55)', cardBorder: 'rgba(255,255,255,0.09)',
+          inputBg: 'rgba(255,255,255,0.05)',
+          rowLine: 'rgba(255,255,255,0.09)', rowHover: 'rgba(255,255,255,0.05)',
+          msg: '#C3CCD4', gridColor: 'rgba(255,255,255,0.10)',
+          brand: '#2FC0BC', brandSoft: 'rgba(47,192,188,0.12)', brandDeep: '#5FD3D0',
+          signal: '#3FD9A4', alert: '#FF6B75', amber: '#F0AE4E', blue: '#5FB3E0',
+          logoHalo: 'radial-gradient(circle, rgba(47,192,188,0.30) 0%, rgba(47,192,188,0) 70%)',
+          logoPlate: 'rgba(255,255,255,0.95)',
+          brandWash: 'radial-gradient(120% 90% at 8% -20%, rgba(47,192,188,0.14) 0%, rgba(47,192,188,0.04) 45%, rgba(47,192,188,0) 78%), radial-gradient(110% 85% at 104% 115%, rgba(47,192,188,0.10) 0%, rgba(47,192,188,0.03) 48%, rgba(47,192,188,0) 80%)',
+          cardHover: '0 22px 48px rgba(0,0,0,0.50), 0 0 0 1px rgba(47,192,188,0.34)',
+          railGrad: 'linear-gradient(90deg, rgba(47,192,188,0) 0%, rgba(47,192,188,0.7) 50%, rgba(47,192,188,0) 100%)',
+        }
+      : {
+          pageBg: '#FFFFFF', text: '#0C2E31', mist: '#5D8184',
+          cardBg: 'rgba(255,255,255,0.74)', cardBorder: 'rgba(0,128,128,0.16)',
+          inputBg: 'rgba(255,255,255,0.86)',
+          rowLine: 'rgba(0,128,128,0.12)', rowHover: 'rgba(0,128,128,0.05)',
+          msg: '#41666A', gridColor: 'rgba(0,128,128,0.16)',
+          brand: '#008080', brandSoft: 'rgba(0,128,128,0.10)', brandDeep: '#04585C',
+          signal: '#0E9E6E', alert: '#D2545B', amber: '#C0821F', blue: '#2F7FB5',
+          logoHalo: 'radial-gradient(circle, rgba(0,128,128,0.22) 0%, rgba(0,128,128,0) 70%)',
+          logoPlate: 'rgba(255,255,255,0.72)',
+          brandWash: 'radial-gradient(120% 90% at 8% -20%, rgba(0,128,128,0.15) 0%, rgba(0,128,128,0.045) 45%, rgba(0,128,128,0) 78%), radial-gradient(110% 85% at 104% 115%, rgba(0,128,128,0.11) 0%, rgba(0,128,128,0.03) 48%, rgba(0,128,128,0) 80%)',
+          cardHover: '0 18px 40px rgba(12,46,49,0.13), 0 0 0 1px rgba(0,128,128,0.28)',
+          railGrad: 'linear-gradient(90deg, rgba(0,128,128,0) 0%, rgba(0,128,128,0.55) 50%, rgba(0,128,128,0) 100%)',
+        };
+  }
+
+  renderVals() {
+    try { document.body.style.background = this.state.theme === 'dark' ? '#0a0a0f' : '#FFFFFF'; } catch (err) {}
+    const P = this.palette();
+    const theme = this.state.theme;
+    const totals = (this.state.totals && this.state.totals.length ? this.state.totals : []);
+    const maxTotal = Math.max.apply(null, totals.map((d) => d.total)) || 1;
+    const sum = totals.reduce((s, d) => s + d.total, 0) || 1;
+    const r = this.state.result;
+    const colors = [P.signal, P.amber, P.blue, P.purple];
+    const maxCount = r && r.breakdown.length ? Math.max.apply(null, r.breakdown.map((b) => b.count)) : 1;
+    const rows = (r ? r.breakdown : []).map((b, i) => ({
+      hospital: b.hospital, count: b.count, pct: b.percentage,
+      barW: Math.max(2, Math.round((b.count / maxCount) * 100)) + '%',
+      color: colors[i % colors.length],
+    }));
+    return {
+      ...this.glass(),
+      isDark: theme === 'dark',
+      isLight: theme === 'light',
+      pageBg: P.pageBg, brand: P.brand, brandSoft: P.brandSoft, brandDeep: P.brandDeep,
+      brandSoftLine: P.cardBorder, logoHalo: P.logoHalo, logoPlate: P.logoPlate, brandWash: P.brandWash,
+      cardHover: P.cardHover, railGrad: P.railGrad,
+      text: P.text, mist: P.mist, cardBg: P.cardBg, cardBorder: P.cardBorder, inputBg: P.inputBg,
+      signal: P.signal,
+      trackBg: theme === 'dark' ? 'rgba(255,255,255,0.10)' : 'rgba(17,24,39,0.08)',
+      bgSrc: 'assets/grid-background.html?theme=' + theme + '&hidetoggle=1',
+      menuSrc: 'assets/menu.html?theme=' + theme + '&active=4',
+      logoSrc: 'assets/server-logo.html?theme=' + theme,
+      logout: () => this.doLogout(),
+      toggleTheme: () => {
+        const nt = theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('flehr_theme', nt); } catch (err) {}
+        this.audit('ACTIVITY', 'Switched to ' + nt + ' theme');
+        this.setState({ theme: nt });
+      },
+      connectDisplay: this.state.connected ? 'none' : 'block',
+      connected: this.state.connected,
+      keyInput: this.state.keyInput,
+      onKeyInput: (e) => this.setState({ keyInput: e.target.value, status: '' }),
+      connectSubmit: (e) => { e.preventDefault(); this.connect(false); },
+      status: this.state.status,
+      statusColor: this.state.statusType === 'error' ? P.alert : (this.state.statusType === 'ok' ? P.signal : P.mist),
+      liveLabel: this.state.live ? '● LIVE' : 'DISCONNECTED',
+      liveColor: this.state.live ? P.signal : P.alert,
+      liveHeadline: this.state.live ? 'MEDIGATE PORTAL' : 'NOT CONNECTED',
+      diagCount: this.state.diagnoses ? String(this.state.diagnoses.length) : '-',
+      caseTotalFmt: sum.toLocaleString(),
+      topList: totals.slice(0, 8).map((d, i) => {
+        const pct = ((d.total / sum) * 100).toFixed(1) + '%';
+        const barPalette = theme === 'dark'
+          ? ['#0FA3A3', '#7AA2F7', '#FFB454', '#C792EA', '#D2545B', '#2AC3DE', '#F7768E', '#9ECE6A']
+          : ['#008080', '#2F7FB5', '#C0821F', '#6E63B8', '#D2545B', '#0E7C9B', '#B24C7E', '#5F8F3A'];
+        return {
+          name: d.name,
+          totalFmt: d.total.toLocaleString(),
+          pct: pct,
+          hpx: Math.max(8, Math.round((d.total / maxTotal) * 170)) + 'px',
+          delay: (i * 0.08).toFixed(2) + 's',
+          tip: d.name + ': ' + d.total.toLocaleString() + ' cases (' + pct + ' of national total)',
+          barColor: barPalette[i % barPalette.length],
+        };
+      }),
+      diagnoses: this.state.diagnoses || [],
+      diagnosis: this.state.diagnosis,
+      onDiagnosis: (e) => this.setState({ diagnosis: e.target.value }),
+      breakdown: this.state.breakdown,
+      onBreakdown: (e) => this.setState({ breakdown: e.target.checked }),
+      getReport: () => this.getReport(),
+      reportMsg: this.state.reportMsg,
+      reportColor: this.state.reportType === 'error' ? P.alert : (this.state.reportType === 'ok' ? P.signal : P.mist),
+      hasResult: !!r,
+      resultTitle: r ? r.diagnosis + ' Report' : '',
+      nationalTotal: r ? r.total.toLocaleString() : '',
+      showBreakdown: !!(r && r.breakdown.length),
+      rows: rows,
+      downloadCsv: () => this.downloadCsv(),
+      downloadPdf: () => this.downloadPdf(),
+    };
+  }
+}
+</script>
+</body>
+</html>

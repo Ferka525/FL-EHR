@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;min-height:100%;}
+    a{color:#008080;text-decoration:none;}
+    a:hover{color:#04585C;}
+    input::placeholder{color:#8FAEB0;}
+    input:focus{outline:none;}
+    *{-webkit-font-smoothing:antialiased;}
+    ::selection{background:rgba(0,128,128,0.22);}
+    ::-webkit-scrollbar{width:11px;height:11px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(0,128,128,0.32);border-radius:99px;border:3px solid transparent;background-clip:content-box;}
+    @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-9px);}40%{transform:translateX(9px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+    @keyframes fadein{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes rise{from{opacity:0;transform:translateY(26px) scale(0.985);}to{opacity:1;transform:none;}}
+    @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+    @keyframes spinslow{to{transform:rotate(360deg);}}
+    @keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(0,128,128,0.26);}50%{box-shadow:0 0 0 16px rgba(0,128,128,0);}}
+    @keyframes sheenpass{0%{transform:translateX(-140%) skewX(-18deg);}55%,100%{transform:translateX(360%) skewX(-18deg);}}
+    @keyframes railflow{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+  </style>
+</helmet>
+
+<div style="position:relative;min-height:100vh;display:flex;flex-direction:column;background:{{ pageBg }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">
+
+  <div style="display:flex;justify-content:flex-end;padding:22px 26px 0;">
+    <button onClick="{{ toggleTheme }}" title="Toggle light / dark" style="width:40px;height:40px;border-radius:50%;border:1px solid {{ inputBorder }};background:{{ inputBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform 0.4s cubic-bezier(0.2,0.8,0.25,1),border-color 0.3s ease,color 0.3s ease,box-shadow 0.3s ease;" style-hover="border-color:{{ brand }};color:{{ brand }};transform:rotate(-24deg) scale(1.1);box-shadow:0 8px 22px rgba(0,128,128,0.24);">
+      <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+      </sc-if>
+      <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+      </sc-if>
+    </button>
+  </div>
+
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:20px 28px 56px;">
+
+    <div data-screen-label="Login" style="position:relative;width:min(470px, 100%);box-sizing:border-box;display:flex;flex-direction:column;gap:28px;padding:46px 44px 40px;border-radius:28px;background:{{ cardBg }};border:1px solid {{ cardBorder }};box-shadow:{{ cardShadow }};overflow:hidden;animation:rise 0.8s cubic-bezier(0.2,0.8,0.25,1) both;">
+
+      <span style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg, rgba(0,128,128,0) 0%, {{ brand }} 35%, {{ brandLight }} 65%, rgba(0,128,128,0) 100%);background-size:200% 100%;animation:railflow 6s linear infinite;"></span>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div style="display:flex;align-items:center;justify-content:center;width:116px;height:116px;">
+          <img src="assets/medigate-logo.png" alt="MEDIGATE" style="width:116px;height:116px;object-fit:contain;display:block;border-radius:50%;background:{{ logoPlate }};">
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:9px;">
+          <span style="font-size:22px;font-weight:700;letter-spacing:5px;line-height:1;color:{{ text }};">MEDIGATE</span>
+          <span style="font-size:10px;letter-spacing:2.6px;text-transform:uppercase;color:{{ mist }};">Central Server Console</span>
+        </div>
+      </div>
+
+      
+
+      <form onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:18px;animation:{{ shakeAnim }};">
+
+        <div style="display:flex;flex-direction:column;gap:13px;">
+          <div style="position:relative;display:flex;">
+            <span style="position:absolute;left:17px;top:50%;transform:translateY(-50%);display:flex;color:{{ mist }};pointer-events:none;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </span>
+            <input type="text" autocomplete="username" placeholder="Username" value="{{ user }}" onChange="{{ onUser }}" disabled="{{ locked }}" style="width:100%;box-sizing:border-box;background:{{ inputBg }};border:1px solid {{ inputBorder }};border-radius:13px;color:{{ text }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;padding:16px 16px 16px 48px;opacity:{{ fieldOpacity }};transition:border-color 0.25s ease,box-shadow 0.25s ease,background 0.25s ease;" style-focus="border-color:{{ brand }};box-shadow:0 0 0 4px {{ focusRing }};">
+          </div>
+          <div style="position:relative;display:flex;">
+            <span style="position:absolute;left:17px;top:50%;transform:translateY(-50%);display:flex;color:{{ mist }};pointer-events:none;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </span>
+            <input type="password" autocomplete="current-password" placeholder="Password" value="{{ pass }}" onChange="{{ onPass }}" disabled="{{ locked }}" style="width:100%;box-sizing:border-box;background:{{ inputBg }};border:1px solid {{ inputBorder }};border-radius:13px;color:{{ text }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;padding:16px 16px 16px 48px;opacity:{{ fieldOpacity }};transition:border-color 0.25s ease,box-shadow 0.25s ease,background 0.25s ease;" style-focus="border-color:{{ brand }};box-shadow:0 0 0 4px {{ focusRing }};">
+          </div>
+        </div>
+
+        <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:9px;padding:12px 14px;border-radius:12px;background:{{ alertBg }};border:1px solid {{ alertBorder }};font-size:12.5px;color:{{ alertColor }};animation:fadein 0.25s ease;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+            <span>{{ error }}</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ attemptsNote }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12px;color:{{ mist }};text-align:center;">{{ attemptsNote }}</div>
+        </sc-if>
+
+        <sc-if value="{{ ok }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:9px;padding:12px 14px;border-radius:12px;background:{{ okBg }};border:1px solid {{ okBorder }};font-size:12.5px;color:{{ okColor }};animation:fadein 0.25s ease;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M20 6 9 17l-5-5"></path></svg>
+            <span>{{ ok }}</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:16px;background:{{ inputBg }};border:1px solid {{ inputBorder }};animation:fadein 0.3s ease;">
+            <div style="font-size:12.5px;line-height:1.55;color:{{ mist }};">Locked after 3 failed attempts. Enter your recovery email and we’ll send a reset link.</div>
+            <div style="display:flex;gap:9px;">
+              <input type="email" placeholder="Recovery email" value="{{ resetEmail }}" onChange="{{ onResetEmail }}" style="flex:1;min-width:0;box-sizing:border-box;background:{{ cardBg }};border:1px solid {{ inputBorder }};border-radius:11px;color:{{ text }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13.5px;padding:12px 13px;transition:border-color 0.25s ease,box-shadow 0.25s ease;" style-focus="border-color:{{ brand }};box-shadow:0 0 0 4px {{ focusRing }};">
+              <button type="button" onClick="{{ sendReset }}" style="font-size:13px;font-weight:600;border-radius:11px;padding:12px 18px;cursor:pointer;border:1px solid {{ brand }};background:{{ brandSoft }};color:{{ brand }};white-space:nowrap;transition:background 0.25s ease,transform 0.25s ease;" style-hover="background:{{ brandSoftStrong }};transform:translateY(-1px);">Send link</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <button type="submit" style="position:relative;overflow:hidden;width:100%;border:none;border-radius:14px;background:{{ btnBg }};color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15.5px;font-weight:700;letter-spacing:0.4px;padding:17px 18px;cursor:{{ btnCursor }};opacity:{{ fieldOpacity }};box-shadow:0 14px 32px {{ btnGlow }};transition:transform 0.2s ease,box-shadow 0.35s ease,filter 0.25s ease;" style-hover="filter:brightness(1.09);transform:translateY(-2px);box-shadow:0 20px 44px {{ btnGlowHover }};" style-active="transform:translateY(0) scale(0.99);" style-after="content:'';position:absolute;top:0;left:0;width:34%;height:100%;background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.34) 50%, rgba(255,255,255,0) 100%);animation:sheenpass 4.2s ease-in-out infinite;pointer-events:none;">{{ buttonLabel }}</button>
+      </form>
+
+      <div style="display:{{ noteDisplay }};align-items:center;justify-content:center;gap:9px;font-size:11.5px;line-height:1.5;color:{{ mist }};">
+        
+        <span>Session locks automatically after 5 minutes of inactivity.</span>
+      </div>
+    </div>
+  </div>
+
+  <footer style="padding:22px 40px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:{{ mist }};border-top:1px solid {{ cardBorder }};">
+    <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite;"></span>
+    <span style="letter-spacing:0.2px;">© 2026 <strong style="font-weight:700;letter-spacing:2px;color:{{ brand }};">MEDIGATE</strong> · Federated Learning EHR Network · All rights reserved.</span>
+    <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite reverse;"></span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;buttonLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Login&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Copy&quot;},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#008080&quot;,&quot;options&quot;:[&quot;#008080&quot;,&quot;#04585C&quot;,&quot;#0FA3A3&quot;,&quot;#0E9E6E&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Style&quot;},&quot;showSecurityNote&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+class Component extends DCLogic {
+  state = { user: '', pass: '', error: '', ok: '', shaking: false, authing: false, theme: 'light', attempts: 0, locked: false, resetEmail: '' };
+
+  RECOVERY_EMAIL = 'ferkabright01@gmail.com';
+
+  componentDidMount() {
+    let th = 'light';
+    try { th = localStorage.getItem('flehr_theme') || 'light'; } catch (err) {}
+    if (th !== this.state.theme) this.setState({ theme: th });
+    this._onStorage = (e) => { if (e.key === 'flehr_theme' && e.newValue) this.setState({ theme: e.newValue }); };
+    window.addEventListener('storage', this._onStorage);
+    let att = 0;
+    try { att = parseInt(localStorage.getItem('flehr_login_attempts') || '0', 10) || 0; } catch (err) {}
+    if (att >= 3) this.setState({ attempts: att, locked: true });
+    else if (att > 0) this.setState({ attempts: att });
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('storage', this._onStorage);
+    clearTimeout(this._shakeT);
+  }
+
+  audit(type, detail) {
+    try {
+      const a = JSON.parse(localStorage.getItem('flehr_audit') || '[]');
+      a.unshift({ t: Date.now(), type: type, detail: detail });
+      localStorage.setItem('flehr_audit', JSON.stringify(a.slice(0, 500)));
+    } catch (err) {}
+  }
+
+  setAttempts(n) {
+    try { localStorage.setItem('flehr_login_attempts', String(n)); } catch (err) {}
+    this.setState({ attempts: n, locked: n >= 3 });
+  }
+
+  openSession() {
+    try {
+      const s = JSON.parse(localStorage.getItem('flehr_sessions') || '[]');
+      s.unshift({ in: Date.now(), out: null, reason: '' });
+      localStorage.setItem('flehr_sessions', JSON.stringify(s.slice(0, 200)));
+    } catch (err) {}
+  }
+
+  fail(msg) {
+    this.setState({ error: msg, ok: '', shaking: true });
+    clearTimeout(this._shakeT);
+    this._shakeT = setTimeout(() => this.setState({ shaking: false }), 460);
+  }
+
+  // nudge a hex colour lighter (+) or darker (-) by pct, for gradients built off the accent prop
+  shift(hex, pct) {
+    const h = String(hex).replace('#', '');
+    if (h.length !== 6) return hex;
+    const f = pct / 100;
+    const ch = [0, 2, 4].map((i) => {
+      let v = parseInt(h.slice(i, i + 2), 16);
+      v = f >= 0 ? v + (255 - v) * f : v * (1 + f);
+      return Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    });
+    return '#' + ch.join('');
+  }
+
+  palette() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? {
+          pageBg: '#0a0a0f', text: '#E8EDF2', mist: '#9BAAB5',
+          cardBg: '#13131A', cardBorder: 'rgba(255,255,255,0.13)',
+          cardShadow: '0 30px 72px rgba(0,0,0,0.55)',
+          inputBg: 'rgba(3,18,21,0.62)', inputBorder: 'rgba(47,192,188,0.24)',
+          brand: '#2FC0BC', brandLight: '#5FD3D0', brandSoft: 'rgba(47,192,188,0.14)', brandSoftStrong: 'rgba(47,192,188,0.26)',
+          focusRing: 'rgba(47,192,188,0.20)', ringColor: 'rgba(47,192,188,0.28)', logoPlate: 'rgba(255,255,255,0.95)',
+          alertColor: '#FF8A92', alertBg: 'rgba(255,107,117,0.10)', alertBorder: 'rgba(255,107,117,0.32)',
+          okColor: '#4FE0AE', okBg: 'rgba(63,217,164,0.10)', okBorder: 'rgba(63,217,164,0.32)',
+          railGrad: 'linear-gradient(90deg, rgba(47,192,188,0) 0%, rgba(47,192,188,0.7) 50%, rgba(47,192,188,0) 100%)',
+        }
+      : {
+          pageBg: '#FFFFFF', text: '#0C2E31', mist: '#5D8184',
+          cardBg: '#FFFFFF', cardBorder: 'rgba(0,128,128,0.14)',
+          cardShadow: '0 10px 28px rgba(12,46,49,0.07), 0 1px 3px rgba(12,46,49,0.05)',
+          inputBg: '#F6FAFA', inputBorder: 'rgba(0,128,128,0.18)',
+          brand: '#008080', brandLight: '#3FC0BC', brandSoft: 'rgba(0,128,128,0.08)', brandSoftStrong: 'rgba(0,128,128,0.17)',
+          focusRing: 'rgba(0,128,128,0.16)', ringColor: 'rgba(0,128,128,0.20)', logoPlate: 'transparent',
+          alertColor: '#C2404A', alertBg: 'rgba(210,84,91,0.07)', alertBorder: 'rgba(210,84,91,0.26)',
+          okColor: '#0B7F5E', okBg: 'rgba(14,158,110,0.07)', okBorder: 'rgba(14,158,110,0.26)',
+          railGrad: 'linear-gradient(90deg, rgba(0,128,128,0) 0%, rgba(0,128,128,0.5) 50%, rgba(0,128,128,0) 100%)',
+        };
+  }
+
+  renderVals() {
+    try { document.body.style.background = this.state.theme === 'dark' ? '#0a0a0f' : '#FFFFFF'; } catch (err) {}
+    const P = this.palette();
+    const theme = this.state.theme;
+    const locked = this.state.locked;
+    const attempts = this.state.attempts;
+    const accent = this.props.accentColor ?? '#008080';
+    return {
+      pageBg: P.pageBg, text: P.text, mist: P.mist,
+      cardBg: P.cardBg, cardBorder: P.cardBorder, cardShadow: P.cardShadow,
+      inputBg: P.inputBg, inputBorder: P.inputBorder,
+      brand: P.brand, brandLight: P.brandLight, brandSoft: P.brandSoft, brandSoftStrong: P.brandSoftStrong,
+      focusRing: P.focusRing, ringColor: P.ringColor, logoPlate: P.logoPlate, railGrad: P.railGrad,
+      alertColor: P.alertColor, alertBg: P.alertBg, alertBorder: P.alertBorder,
+      okColor: P.okColor, okBg: P.okBg, okBorder: P.okBorder,
+      isDark: theme === 'dark',
+      isLight: theme === 'light',
+      noteDisplay: (this.props.showSecurityNote ?? true) ? 'flex' : 'none',
+      btnBg: 'linear-gradient(135deg, ' + this.shift(accent, 16) + ' 0%, ' + accent + ' 52%, ' + this.shift(accent, -18) + ' 100%)',
+      btnGlow: theme === 'dark' ? 'rgba(0,0,0,0.45)' : 'rgba(0,110,112,0.24)',
+      btnGlowHover: theme === 'dark' ? 'rgba(0,0,0,0.6)' : 'rgba(0,110,112,0.38)',
+      toggleTheme: () => {
+        const nt = theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('flehr_theme', nt); } catch (err) {}
+        this.setState({ theme: nt });
+      },
+      user: this.state.user,
+      pass: this.state.pass,
+      error: this.state.error,
+      ok: this.state.ok || '',
+      locked: locked,
+      fieldOpacity: locked ? 0.45 : 1,
+      btnCursor: locked ? 'not-allowed' : 'pointer',
+      attemptsNote: !locked && attempts > 0 ? (3 - attempts) + ' attempt' + (3 - attempts === 1 ? '' : 's') + ' remaining' : '',
+      resetEmail: this.state.resetEmail,
+      onResetEmail: (e) => this.setState({ resetEmail: e.target.value, error: '' }),
+      sendReset: () => {
+        const em = (this.state.resetEmail || '').trim().toLowerCase();
+        if (!em) { this.fail('Enter your recovery email'); return; }
+        if (em === this.RECOVERY_EMAIL) {
+          this.audit('RESET', 'Password reset link sent to ' + this.RECOVERY_EMAIL);
+          this.setAttempts(0);
+          this.setState({ resetEmail: '', error: '', ok: 'Reset link sent to ' + this.RECOVERY_EMAIL });
+        } else {
+          this.audit('RESET', 'Reset link refused - unrecognized email "' + em + '"');
+          this.fail('That email is not on file');
+        }
+      },
+      buttonLabel: this.state.authing ? 'Signing in…' : (this.props.buttonLabel ?? 'Login'),
+      shakeAnim: this.state.shaking ? 'shake 0.42s ease' : 'none',
+      onUser: (e) => this.setState({ user: e.target.value, error: '', ok: '' }),
+      onPass: (e) => this.setState({ pass: e.target.value, error: '', ok: '' }),
+      submit: (e) => {
+        e.preventDefault();
+        if (this.state.authing) return;
+        if (locked) { this.fail('Account locked - send a reset link below'); return; }
+        const { user, pass } = this.state;
+        if (!user || !pass) {
+          this.fail('Enter your username and password');
+          return;
+        }
+        this.setState({ authing: true, error: '' });
+        setTimeout(async () => {
+          // the server decides: the password is the admin key, checked by an admin-only endpoint
+          let valid = false;
+          try {
+            const r = await fetch('/admin/email-status', { headers: { 'X-API-Key': pass } });
+            valid = (user === 'Ferka525' && r.ok);
+          } catch (err) {}
+          if (valid) {
+            // the operator password IS the server's admin key - hand it to the
+            // console pages so their admin-gated feeds authenticate straight away
+            try { localStorage.setItem('flehr_auth', '1'); localStorage.setItem('flehr_admin_key', pass); } catch (err) {}
+            this.setAttempts(0);
+            this.openSession();
+            this.audit('LOGIN', 'Successful sign-in as ' + user);
+            this.setState({ authing: false, error: '', ok: 'Login successful — opening the console…' });
+            setTimeout(() => { window.location.href = 'Dashboard.dc.html'; }, 900);
+          } else {
+            const n = this.state.attempts + 1;
+            this.setAttempts(n);
+            this.audit('LOGIN_FAILED', 'Failed login attempt ' + Math.min(n, 3) + ' of 3 (username "' + user + '")');
+            this.setState({ authing: false });
+            this.fail(n >= 3 ? 'Access denied - account locked' : 'Access denied - invalid credentials');
+          }
+        }, 700);
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

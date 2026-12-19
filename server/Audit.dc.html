@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;}
+    a{color:#008080;text-decoration:none;}
+    a:hover{color:#04585C;}
+    @keyframes rise{from{opacity:0;transform:translateY(20px) scale(0.985);}to{opacity:1;transform:none;}}
+    @keyframes slidein{from{opacity:0;transform:translateX(-14px);}to{opacity:1;transform:none;}}
+    @keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(0,128,128,0.30);}50%{box-shadow:0 0 0 14px rgba(0,128,128,0);}}
+    @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+    @keyframes spinslow{to{transform:rotate(360deg);}}
+    @keyframes sheenpass{0%{transform:translateX(-120%) skewX(-18deg);}55%,100%{transform:translateX(320%) skewX(-18deg);}}
+    @keyframes railflow{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+    *{-webkit-font-smoothing:antialiased;}
+    ::selection{background:rgba(0,128,128,0.22);}
+    ::-webkit-scrollbar{width:11px;height:11px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(0,128,128,0.32);border-radius:99px;border:3px solid transparent;background-clip:content-box;}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(0,128,128,0.58);background-clip:content-box;}
+    @keyframes fadein{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
+  </style>
+</helmet>
+
+<div data-screen-label="Audit" style="position:relative;min-height:100vh;background:{{ pageBg }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:{{ text }};">
+
+  
+
+  <div style="position:relative;z-index:1;padding:28px 40px 72px;display:flex;flex-direction:column;gap:26px;pointer-events:none;max-width:1400px;margin:0 auto;">
+
+    <header style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:4px;">
+      <div style="display:flex;align-items:center;gap:14px;pointer-events:auto;">
+        <div style="display:flex;align-items:center;justify-content:center;width:78px;height:78px;flex-shrink:0;">
+          <img src="assets/medigate-logo.png" alt="MEDIGATE" style="width:78px;height:78px;object-fit:contain;display:block;border-radius:50%;background:{{ logoPlate }};">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;animation:slidein 0.6s cubic-bezier(0.2,0.8,0.25,1) both;">
+          <h1 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:25px;font-weight:700;letter-spacing:3.4px;line-height:1;color:{{ text }};">MEDIGATE</h1>
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span style="display:block;width:20px;height:2px;border-radius:2px;background:{{ brand }};"></span>
+            <span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:{{ mist }};white-space:nowrap;">Central Server</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1;display:flex;justify-content:center;pointer-events:auto;min-width:320px;">
+        <iframe src="{{ menuSrc }}" ref="{{ menuRef }}" onLoad="{{ onMenuLoad }}" title="menu" scrolling="no" style="width:560px;height:76px;border:none;background:transparent;"></iframe>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;pointer-events:auto;">
+        <button onClick="{{ toggleTheme }}" title="Toggle light / dark" style="width:38px;height:38px;border-radius:50%;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform 0.4s cubic-bezier(0.2,0.8,0.25,1),border-color 0.3s ease,color 0.3s ease,box-shadow 0.3s ease;" style-hover="border-color:{{ brand }};color:{{ brand }};transform:rotate(-24deg) scale(1.1);box-shadow:0 8px 22px rgba(0,128,128,0.24);">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          </sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </sc-if>
+        </button>
+        <button onClick="{{ logout }}" title="Log out" style="height:38px;padding:0 15px;border-radius:999px;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:1px;font-weight:600;font-family:inherit;transition:border-color 0.3s ease,color 0.3s ease,box-shadow 0.3s ease;" style-hover="border-color:#D2545B;color:#D2545B;box-shadow:0 8px 22px rgba(210,84,91,0.18);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+          LOGOUT
+        </button>
+      </div>
+    </header>
+
+    <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:24px;padding:26px 30px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+      <div style="position:relative;">
+        <h2 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:600;">Login Sessions</h2>
+        <div style="color:{{ mist }};font-size:13px;margin-top:4px;margin-bottom:16px;">Sign-in and sign-out history. Sessions idle for 5 minutes are signed out automatically.</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 120px 200px;gap:10px;padding:8px 4px;border-bottom:1px solid {{ rowLine }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.3px;color:{{ mist }};">
+          <span>SIGNED IN</span><span>SIGNED OUT</span><span>DURATION</span><span>STATUS</span>
+        </div>
+
+        <sc-if value="{{ noSessions }}" hint-placeholder-val="{{ false }}">
+          <div style="color:{{ mist }};font-size:13px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:22px 4px;">No sessions recorded yet. Sign in from the Login page to start the trail.</div>
+        </sc-if>
+
+        <div style="display:flex;flex-direction:column;">
+          <sc-for list="{{ sessions }}" as="s" hint-placeholder-count="3">
+            <div style="display:grid;grid-template-columns:1fr 1fr 120px 200px;gap:10px;align-items:center;padding:14px 4px;border-bottom:1px solid {{ rowLine }};">
+              <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;">{{ s.inStr }}</span>
+              <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:{{ mist }};">{{ s.outStr }}</span>
+              <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;">{{ s.duration }}</span>
+              <span style="justify-self:start;font-size:12px;font-weight:600;color:{{ s.statusColor }};background:{{ s.statusBg }};border-radius:7px;padding:3px 10px;">{{ s.status }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ sessHasMore }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;justify-content:center;margin-top:14px;">
+            <button onClick="{{ sessToggleShowAll }}" style="display:flex;align-items:center;gap:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid {{ cardBorder }};background:transparent;color:{{ mist }};" style-hover="border-color:{{ mist }};color:{{ text }};">
+              <span>{{ sessMoreLabel }}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate({{ sessMoreChev }});transition:transform 0.2s ease;"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:24px;padding:26px 30px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+      <div style="position:relative;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:600;">Third Party Portal Activity</h2>
+            <div style="color:{{ mist }};font-size:13px;margin-top:4px;">What third parties are doing in their portal, and who is on it right now.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <sc-for list="{{ tpActive }}" as="u" hint-placeholder-count="1">
+              <span style="display:inline-flex;align-items:center;gap:7px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;color:{{ signal }};border:1px solid {{ signal }};border-radius:999px;padding:6px 13px;">
+                <span style="width:8px;height:8px;border-radius:50%;background:{{ signal }};display:inline-block;"></span>
+                <span>{{ u.label }}</span>
+              </span>
+            </sc-for>
+            <sc-if value="{{ tpNoneActive }}" hint-placeholder-val="{{ false }}">
+              <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;color:{{ mist }};border:1px solid {{ cardBorder }};border-radius:999px;padding:6px 13px;">NO ACTIVE USERS</span>
+            </sc-if>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+          <sc-for list="{{ tpUsers }}" as="u" hint-placeholder-count="3">
+            <button onClick="{{ u.pick }}" style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;border-radius:12px;padding:9px 14px;cursor:pointer;border:1px solid {{ u.border }};background:{{ u.bg }};color:{{ u.color }};text-align:left;" style-hover="border-color:{{ mist }};">
+              <span style="font-size:12px;font-weight:600;">{{ u.name }}</span>
+              <span style="font-size:12px;opacity:0.75;">{{ u.sub }}</span>
+            </button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ tpNoEvents }}" hint-placeholder-val="{{ false }}">
+          <div style="color:{{ mist }};font-size:13px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:22px 4px;">No third-party activity recorded yet.</div>
+        </sc-if>
+
+        <div style="display:flex;flex-direction:column;margin-top:14px;">
+          <sc-for list="{{ tpEvents }}" as="ev" hint-placeholder-count="5">
+            <div style="display:grid;grid-template-columns:170px 130px 1fr;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid {{ rowLine }};animation:fadein 0.2s ease;">
+              <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;color:{{ mist }};">{{ ev.time }}</span>
+              <span style="justify-self:start;font-size:12px;font-weight:600;color:{{ ev.color }};background:{{ ev.bg }};border-radius:7px;padding:3px 10px;">{{ ev.label }}</span>
+              <span style="font-size:13.5px;">{{ ev.detail }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ tpHasMore }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;justify-content:center;margin-top:14px;">
+            <button onClick="{{ tpToggleShowAll }}" style="display:flex;align-items:center;gap:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;border-radius:999px;padding:9px 18px;cursor:pointer;border:1px solid {{ cardBorder }};background:transparent;color:{{ mist }};" style-hover="border-color:{{ mist }};color:{{ text }};">
+              <span>{{ tpMoreLabel }}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate({{ tpMoreChev }});transition:transform 0.2s ease;"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+<footer style="position:relative;z-index:1;pointer-events:auto;padding:24px 40px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:{{ mist }};background:{{ glassBg }};border-top:1px solid {{ glassBorder }};">
+  <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite;"></span>
+  <span style="letter-spacing:0.2px;">© 2026 <strong style="font-weight:700;letter-spacing:2px;color:{{ brand }};">MEDIGATE</strong> · Federated Learning EHR Network · All rights reserved.</span>
+  <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite reverse;"></span>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { theme: 'light', sessions: [], sessShowAll: false, tpEvents: [], tpPresence: {}, tpShowAll: false, tpUser: 'ALL' };
+
+  menuRef = React.createRef();
+
+  audit(type, detail) {
+    try {
+      const a = JSON.parse(localStorage.getItem('flehr_audit') || '[]');
+      a.unshift({ t: Date.now(), type: type, detail: detail });
+      localStorage.setItem('flehr_audit', JSON.stringify(a.slice(0, 500)));
+    } catch (err) {}
+  }
+
+  closeSession(reason) {
+    try {
+      const s = JSON.parse(localStorage.getItem('flehr_sessions') || '[]');
+      if (s.length && !s[0].out) { s[0].out = Date.now(); s[0].reason = reason; }
+      localStorage.setItem('flehr_sessions', JSON.stringify(s));
+    } catch (err) {}
+  }
+
+  doLogout() {
+    clearInterval(this._idleTimer);
+    this.closeSession('LOGOUT');
+    this.audit('LOGOUT', 'Signed out');
+    try { localStorage.removeItem('flehr_auth'); } catch (err) {}
+    window.location.href = 'Login.dc.html';
+  }
+
+  autoLogout() {
+    clearInterval(this._idleTimer);
+    this.closeSession('AUTO LOGOUT');
+    this.audit('LOGOUT', 'Automatically signed out after 5 minutes of inactivity');
+    try { localStorage.removeItem('flehr_auth'); } catch (err) {}
+    window.location.href = 'Login.dc.html';
+  }
+
+  get SERVER() {
+    // Served over http(s) (e.g. via Tailscale from another device): talk
+    // to the same host that served this page. Opened as a local file
+    // (double-click): fall back to the configured/default server URL.
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') return window.location.origin;
+    return this.props.serverUrl ?? 'http://127.0.0.1:9000';
+  }
+
+  load() {
+    let sessions = [], tpEvents = [], tpPresence = {};
+    try { sessions = JSON.parse(localStorage.getItem('flehr_sessions') || '[]'); } catch (err) {}
+    try { tpEvents = JSON.parse(localStorage.getItem('fltp_audit') || '[]'); } catch (err) {}
+    try { tpPresence = JSON.parse(localStorage.getItem('fltp_presence') || '{}'); } catch (err) {}
+    this.setState({ sessions: sessions, tpEvents: tpEvents, tpPresence: tpPresence });
+    this.loadPortalActivity();
+  }
+
+  async loadPortalActivity() {
+    // The Third Party Portal runs on a different machine, so its
+    // activity/presence only ever reaches us through the server -
+    // localStorage above is just a same-machine fallback for anyone
+    // testing everything on one laptop.
+    let key = '';
+    try { key = localStorage.getItem('flehr_admin_key') || ''; } catch (err) {}
+    if (!key) return;
+    try {
+      const res = await fetch(this.SERVER + '/portal-activity', { headers: { 'X-API-Key': key } });
+      if (!res.ok) return;
+      const data = await res.json();
+      const serverEvents = (data.events || []).map((ev) => ({ t: ev.t, type: ev.type, detail: ev.detail, email: ev.email, name: ev.name }));
+      const serverPresence = {};
+      Object.entries(data.presence || {}).forEach(([email, p]) => {
+        serverPresence[email] = { page: p.page, last: p.last * 1000 };
+      });
+      this.setState({ tpEvents: serverEvents, tpPresence: serverPresence });
+    } catch (err) {}
+  }
+
+  componentDidMount() {
+    let authed = false;
+    try { authed = localStorage.getItem('flehr_auth') === '1'; } catch (err) {}
+    if (!authed) { window.location.replace('Login.dc.html'); return; }
+    let th = 'light';
+    try { th = localStorage.getItem('flehr_theme') || 'light'; } catch (err) {}
+    if (th !== this.state.theme) this.setState({ theme: th });
+    this._onStorage = (e) => {
+      if (e.key === 'flehr_theme' && e.newValue) this.setState({ theme: e.newValue });
+      if (e.key === 'flehr_sessions' || e.key === 'fltp_audit' || e.key === 'fltp_presence') this.load();
+    };
+    window.addEventListener('storage', this._onStorage);
+
+    this._onMsg = (e) => {
+      const nav = e.data && e.data.flNav;
+      if (!nav) return;
+      if (nav === 'dashboard') window.location.href = 'Dashboard.dc.html';
+      else if (nav === 'request') window.location.href = 'Request.dc.html';
+      else if (nav === 'logs') window.location.href = 'Logs.dc.html';
+      else if (nav === 'analytics') window.location.href = 'Analytics.dc.html';
+    };
+    window.addEventListener('message', this._onMsg);
+
+    this.audit('ACTIVITY', 'Opened Audit page');
+    this.load();
+    this._poll = setInterval(() => this.load(), 3000);
+
+    this._idleAt = Date.now();
+    this._idleReset = () => { this._idleAt = Date.now(); };
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.addEventListener(ev, this._idleReset, { passive: true }));
+    this._idleTimer = setInterval(() => { if (Date.now() - this._idleAt > 300000) this.autoLogout(); }, 5000);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('storage', this._onStorage);
+    window.removeEventListener('message', this._onMsg);
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.removeEventListener(ev, this._idleReset));
+    clearInterval(this._poll);
+    clearInterval(this._idleTimer);
+  }
+
+  pushCount() {
+    let stored = null;
+    try { stored = localStorage.getItem('flehr_pending_count'); } catch (err) {}
+    const w = this.menuRef.current && this.menuRef.current.contentWindow;
+    if (w) w.postMessage({ flRequestCount: stored != null ? (parseInt(stored, 10) || 0) : 0 }, '*');
+  }
+
+  glass() {
+    const dark = this.state.theme === 'dark';
+    return {
+      glassBg: dark ? '#13131A' : '#FFFFFF',
+      glassBorder: dark ? 'rgba(255,255,255,0.13)' : 'rgba(0,128,128,0.14)',
+      glassShadow: dark
+        ? '0 30px 70px rgba(0,0,0,0.55)'
+        : '0 10px 28px rgba(12,46,49,0.07), 0 1px 3px rgba(12,46,49,0.05)',
+      glassSheen: 'none',
+    };
+  }
+
+  palette() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? {
+          pageBg: '#0a0a0f', text: '#E8EDF2', mist: '#9BAAB5',
+          cardBg: 'rgba(10,12,16,0.55)', cardBorder: 'rgba(255,255,255,0.09)',
+          inputBg: 'rgba(255,255,255,0.05)',
+          rowLine: 'rgba(255,255,255,0.09)', rowHover: 'rgba(255,255,255,0.05)',
+          msg: '#C3CCD4', gridColor: 'rgba(255,255,255,0.10)',
+          brand: '#2FC0BC', brandSoft: 'rgba(47,192,188,0.12)', brandDeep: '#5FD3D0',
+          signal: '#3FD9A4', alert: '#FF6B75', amber: '#F0AE4E', blue: '#5FB3E0',
+          logoHalo: 'radial-gradient(circle, rgba(47,192,188,0.30) 0%, rgba(47,192,188,0) 70%)',
+          logoPlate: 'rgba(255,255,255,0.95)',
+          brandWash: 'radial-gradient(120% 90% at 8% -20%, rgba(47,192,188,0.14) 0%, rgba(47,192,188,0.04) 45%, rgba(47,192,188,0) 78%), radial-gradient(110% 85% at 104% 115%, rgba(47,192,188,0.10) 0%, rgba(47,192,188,0.03) 48%, rgba(47,192,188,0) 80%)',
+          cardHover: '0 22px 48px rgba(0,0,0,0.50), 0 0 0 1px rgba(47,192,188,0.34)',
+          railGrad: 'linear-gradient(90deg, rgba(47,192,188,0) 0%, rgba(47,192,188,0.7) 50%, rgba(47,192,188,0) 100%)',
+        }
+      : {
+          pageBg: '#FFFFFF', text: '#0C2E31', mist: '#5D8184',
+          cardBg: 'rgba(255,255,255,0.74)', cardBorder: 'rgba(0,128,128,0.16)',
+          inputBg: 'rgba(255,255,255,0.86)',
+          rowLine: 'rgba(0,128,128,0.12)', rowHover: 'rgba(0,128,128,0.05)',
+          msg: '#41666A', gridColor: 'rgba(0,128,128,0.16)',
+          brand: '#008080', brandSoft: 'rgba(0,128,128,0.10)', brandDeep: '#04585C',
+          signal: '#0E9E6E', alert: '#D2545B', amber: '#C0821F', blue: '#2F7FB5',
+          logoHalo: 'radial-gradient(circle, rgba(0,128,128,0.22) 0%, rgba(0,128,128,0) 70%)',
+          logoPlate: 'rgba(255,255,255,0.72)',
+          brandWash: 'radial-gradient(120% 90% at 8% -20%, rgba(0,128,128,0.15) 0%, rgba(0,128,128,0.045) 45%, rgba(0,128,128,0) 78%), radial-gradient(110% 85% at 104% 115%, rgba(0,128,128,0.11) 0%, rgba(0,128,128,0.03) 48%, rgba(0,128,128,0) 80%)',
+          cardHover: '0 18px 40px rgba(12,46,49,0.13), 0 0 0 1px rgba(0,128,128,0.28)',
+          railGrad: 'linear-gradient(90deg, rgba(0,128,128,0) 0%, rgba(0,128,128,0.55) 50%, rgba(0,128,128,0) 100%)',
+        };
+  }
+
+  fmt(t) {
+    const d = new Date(t);
+    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' · ' + d.toLocaleTimeString();
+  }
+
+  dur(ms) {
+    const s = Math.max(0, Math.round(ms / 1000));
+    if (s < 60) return s + 's';
+    const m = Math.floor(s / 60);
+    if (m < 60) return m + 'm ' + (s % 60) + 's';
+    return Math.floor(m / 60) + 'h ' + (m % 60) + 'm';
+  }
+
+  renderVals() {
+    try { document.body.style.background = this.state.theme === 'dark' ? '#0a0a0f' : '#FFFFFF'; } catch (err) {}
+    const P = this.palette();
+    const theme = this.state.theme;
+
+    const sessAll = this.state.sessions;
+    const sessShowAll = this.state.sessShowAll;
+    const sessions = (sessShowAll ? sessAll.slice(0, 200) : sessAll.slice(0, 5)).map((s) => {
+      const active = !s.out;
+      const auto = (s.reason || '').indexOf('AUTO') === 0;
+      const c = active ? P.signal : (auto ? P.amber : P.mist);
+      return {
+        inStr: this.fmt(s.in),
+        outStr: s.out ? this.fmt(s.out) : '-',
+        duration: s.out ? this.dur(s.out - s.in) : this.dur(Date.now() - s.in),
+        status: active ? 'ACTIVE' : (auto ? 'AUTO LOGOUT (IDLE)' : 'SIGNED OUT'),
+        statusColor: c, statusBg: c + '22',
+      };
+    });
+
+    const tpMeta = {
+      SIGNUP: { label: 'SIGN UP', color: P.blue },
+      STATUS: { label: 'KEY ISSUED', color: P.blue },
+      CONNECT: { label: 'LOG IN', color: P.signal },
+      DISCONNECT: { label: 'DISCONNECT', color: P.amber },
+      LOGOUT: { label: 'LOG OUT', color: P.amber },
+      SECURITY: { label: 'SECURITY', color: P.alert },
+      REPORT: { label: 'REPORT QUERY', color: P.signal },
+      ACTIVITY: { label: 'ACTIVITY', color: P.mist },
+    };
+    const tpAll = this.state.tpEvents || [];
+    // group events by user (signed-in email)
+    const tpGroups = {};
+    const tpOrder = [];
+    tpAll.forEach((ev) => {
+      const em = ev.email || 'unknown';
+      if (!tpGroups[em]) { tpGroups[em] = { email: em, name: '', events: [] }; tpOrder.push(em); }
+      if (!tpGroups[em].name && ev.name) tpGroups[em].name = ev.name;
+      tpGroups[em].events.push(ev);
+    });
+    const tpSel = this.state.tpUser !== 'ALL' && tpGroups[this.state.tpUser] ? this.state.tpUser : 'ALL';
+    const userChip = (key, title, sub) => {
+      const on = tpSel === key;
+      return {
+        name: title, sub: sub,
+        pick: () => this.setState({ tpUser: key, tpShowAll: false }),
+        border: on ? P.signal : P.cardBorder,
+        bg: on ? P.signal + '22' : 'transparent',
+        color: on ? P.signal : P.text,
+      };
+    };
+    const tpUsers = [userChip('ALL', 'ALL USERS', tpAll.length + ' events')].concat(
+      tpOrder.map((em) => {
+        const g = tpGroups[em];
+        const title = g.name || (em === 'unknown' ? 'Unknown user' : em);
+        return userChip(em, title, (em === 'unknown' ? 'no email recorded' : em) + ' · ' + g.events.length + ' events');
+      })
+    );
+    const tpFiltered = tpSel === 'ALL' ? tpAll : tpGroups[tpSel].events;
+    const tpShowAll = this.state.tpShowAll;
+    const tpVisible = tpShowAll ? tpFiltered.slice(0, 200) : tpFiltered.slice(0, 5);
+    const tpEvents = tpVisible.map((ev) => {
+      const m = tpMeta[ev.type] || tpMeta.ACTIVITY;
+      const who = tpSel === 'ALL' && ev.email && ev.email !== 'unknown' ? (ev.name || ev.email) + ' - ' : '';
+      return { time: this.fmt(ev.t), label: m.label, color: m.color, bg: m.color + '22', detail: who + ev.detail };
+    });
+    const now = Date.now();
+    const pres = this.state.tpPresence || {};
+    const tpActive = Object.keys(pres)
+      .filter((email) => pres[email] && now - pres[email].last < 60 * 1000)
+      .map((email) => ({ label: email + ' · ' + (pres[email].page || '') }));
+
+    return {
+      ...this.glass(),
+      isDark: theme === 'dark',
+      isLight: theme === 'light',
+      pageBg: P.pageBg, brand: P.brand, brandSoft: P.brandSoft, brandDeep: P.brandDeep,
+      brandSoftLine: P.cardBorder, logoHalo: P.logoHalo, logoPlate: P.logoPlate, brandWash: P.brandWash,
+      cardHover: P.cardHover, railGrad: P.railGrad,
+      signal: P.signal,
+      tpEvents: tpEvents,
+      tpUsers: tpUsers,
+      tpNoEvents: tpFiltered.length === 0,
+      tpActive: tpActive,
+      tpNoneActive: tpActive.length === 0,
+      tpHasMore: tpFiltered.length > 5,
+      tpMoreLabel: tpShowAll ? 'Show less' : 'Show all (' + tpFiltered.length + ')',
+      tpMoreChev: tpShowAll ? '180deg' : '0deg',
+      tpToggleShowAll: () => this.setState({ tpShowAll: !tpShowAll }),
+      text: P.text, mist: P.mist, cardBg: P.cardBg, cardBorder: P.cardBorder, rowLine: P.rowLine,
+      bgSrc: 'assets/grid-background.html?theme=' + theme + '&hidetoggle=1',
+      menuSrc: 'assets/menu.html?theme=' + theme + '&active=3',
+      logoSrc: 'assets/server-logo.html?theme=' + theme,
+      menuRef: this.menuRef,
+      onMenuLoad: () => this.pushCount(),
+      logout: () => this.doLogout(),
+      toggleTheme: () => {
+        const nt = theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('flehr_theme', nt); } catch (err) {}
+        this.audit('ACTIVITY', 'Switched to ' + nt + ' theme');
+        this.setState({ theme: nt });
+      },
+      sessions: sessions,
+      noSessions: sessions.length === 0,
+      sessHasMore: sessAll.length > 5,
+      sessMoreLabel: sessShowAll ? 'Show less' : 'Show all (' + sessAll.length + ')',
+      sessMoreChev: sessShowAll ? '180deg' : '0deg',
+      sessToggleShowAll: () => this.setState({ sessShowAll: !sessShowAll }),
+    };
+  }
+}
+</script>
+</body>
+</html>

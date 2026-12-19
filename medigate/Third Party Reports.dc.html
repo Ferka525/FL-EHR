@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#0a0a0f;}
+    a{color:#008080;text-decoration:none;}
+    a:hover{color:#00A9A5;}
+    @keyframes fadein{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes cardin{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes growcol{from{height:0;}}
+    @keyframes donutin{from{opacity:0;transform:rotate(-100deg) scale(0.82);}to{opacity:1;transform:rotate(0deg) scale(1);}}
+    @keyframes ringpulse{0%,100%{transform:scale(1);opacity:0.55;}50%{transform:scale(1.07);opacity:0.18;}}
+    @keyframes sheen{0%{transform:translateX(-120%);}55%,100%{transform:translateX(320%);}}
+    @media (prefers-reduced-motion: reduce){[data-mg-anim]{animation:none!important;}}
+  </style>
+  <script src="./auth-guard.js" data-page="Reports"></script>
+</helmet>
+
+<div data-screen-label="Third Party Reports" style="position:relative;min-height:100vh;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:{{ text }};">
+
+  <div style="position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:{{ progressTrack }};pointer-events:none;">
+    <div id="mg-progress" style="height:100%;width:0%;background:linear-gradient(90deg,#008080,#00B3AE 60%,#7FD8D4);box-shadow:0 0 12px rgba(0,128,128,0.6);position:relative;overflow:hidden;">
+      <div style="position:absolute;inset:0;width:60px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.85),rgba(255,255,255,0));animation:sheen 2.6s ease-in-out infinite;"></div>
+    </div>
+  </div>
+
+  <iframe src="{{ bgSrc }}" title="background" style="position:fixed;inset:0;width:100vw;height:100vh;border:none;display:block;z-index:0;"></iframe>
+
+  <div style="position:relative;z-index:1;padding:20px clamp(14px,3vw,32px) 70px;display:flex;flex-direction:column;gap:20px;pointer-events:none;max-width:1400px;margin:0 auto;">
+
+    <header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;pointer-events:auto;">
+        <div style="position:relative;width:84px;height:84px;flex-shrink:0;transition:transform 0.35s cubic-bezier(0.2,0.8,0.3,1);" style-hover="transform:rotate(-6deg) scale(1.05);">
+          <div style="position:absolute;inset:-6px;border-radius:50%;border:1px solid {{ brandRing }};animation:ringpulse 4.5s ease-in-out infinite;"></div>
+          <img src="assets/medigate-logo.png" alt="MEDIGATE logo" style="width:84px;height:84px;object-fit:contain;display:block;position:relative;">
+        </div>
+        <div>
+          <h1 style="margin:0;font-family:'Sora',sans-serif;letter-spacing:-0.3px;font-size:22px;font-weight:600;">MEDIGATE</h1>
+          <div style="font-family:'Sora',sans-serif;font-size:10px;color:{{ brand }};font-weight:600;letter-spacing:1.3px;margin-top:4px;">NO DATA LEAVES. THE KNOWLEDGE DOES.</div>
+        </div>
+      </div>
+
+      <div style="flex:1;display:flex;justify-content:center;pointer-events:auto;min-width:min(320px,100%);">
+        <iframe src="{{ menuSrc }}" title="menu" scrolling="no" style="width:560px;max-width:100%;height:76px;border:none;background:transparent;"></iframe>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;pointer-events:auto;">
+        <button onClick="{{ toggleTheme }}" title="Toggle light / dark" style="width:38px;height:38px;border-radius:50%;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;transition:transform 0.3s ease,color 0.25s ease,border-color 0.25s ease;" style-hover="border-color:{{ brand }};color:{{ brand }};transform:rotate(25deg);">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          </sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </sc-if>
+        </button>
+        <button onClick="{{ doLogout }}" title="Log out" style="width:38px;height:38px;border-radius:50%;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;transition:transform 0.3s ease,color 0.25s ease,border-color 0.25s ease;" style-hover="border-color:{{ alert }};color:{{ alert }};">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <sc-if value="{{ noKey }}" hint-placeholder-val="{{ false }}">
+      <div style="pointer-events:auto;display:flex;align-items:center;gap:12px;background:{{ brandSoft }};border:1px solid {{ brandBorder }};border-radius:16px;padding:13px 18px;font-size:12.5px;line-height:1.55;color:{{ text }};animation:fadein 0.4s ease;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{ brand }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+        <div>You are not signed in, so no data is shown. <a href="Third Party Signup.dc.html">Sign in</a> with your issued API key to pull live national totals.</div>
+      </div>
+    </sc-if>
+
+    <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:22px 24px;backdrop-filter:blur(36px) saturate(210%);box-shadow:{{ glassShadow }};position:relative;overflow:hidden;animation:cardin 0.6s cubic-bezier(0.2,0.8,0.3,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#008080,#00B3AE,rgba(0,128,128,0));"></div>
+      <div style="position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-family:'Sora',sans-serif;letter-spacing:-0.3px;font-size:19px;font-weight:600;">Choose a Diagnosis</h2>
+      </div>
+      <div style="color:{{ mist }};font-size:12.5px;margin-top:6px;max-width:680px;line-height:1.55;position:relative;">Pick a condition to pull its national picture. Totals are aggregated across every reporting hospital, never per patient.</div>
+
+      <div style="position:relative;display:flex;flex-direction:column;gap:16px;margin-top:18px;">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <div style="flex:1 1 250px;min-width:0;">
+            <label for="diagq" style="font-family:'Sora',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:1.4px;color:{{ mist }};display:block;margin-bottom:7px;">SEARCH</label>
+            <input type="text" id="diagq" value="{{ diagFilter }}" onChange="{{ onDiagFilter }}" placeholder="Type to narrow the list, e.g. malaria" style="background:{{ cardBg }};border:1px solid {{ cardBorder }};border-radius:10px;color:{{ text }};font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:13.5px;padding:11px 13px;width:100%;box-sizing:border-box;outline:none;">
+          </div>
+          <div style="flex:1 1 320px;min-width:0;">
+            <label for="diagsel" style="font-family:'Sora',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:1.4px;color:{{ mist }};display:block;margin-bottom:7px;">CONDITION</label>
+            <select id="diagsel" value="{{ diagnosis }}" onChange="{{ onDiagPick }}" style="background:{{ cardBg }};border:1px solid {{ cardBorder }};border-radius:10px;color:{{ text }};font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:13.5px;padding:11px 13px;width:100%;box-sizing:border-box;outline:none;cursor:pointer;">
+              <sc-for list="{{ diagOptions }}" as="d" hint-placeholder-count="8">
+                <option value="{{ d.value }}">{{ d.label }}</option>
+              </sc-for>
+            </select>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:{{ mist }};margin-top:-6px;">{{ diagCountLabel }}</div>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <input type="checkbox" checked="{{ breakdown }}" onChange="{{ onBreakdown }}" id="bd" style="accent-color:{{ brand }};width:15px;height:15px;">
+            <label for="bd" style="font-size:12.5px;color:{{ mist }};cursor:pointer;">Show breakdown by hospital</label>
+          </div>
+          <sc-if value="{{ reportMsg }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:12.5px;font-weight:600;color:{{ reportColor }};animation:fadein 0.3s ease;">{{ reportMsg }}</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{ hasResult }}" hint-placeholder-val="{{ false }}">
+      <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:22px 24px;backdrop-filter:blur(36px) saturate(210%);box-shadow:{{ glassShadow }};position:relative;overflow:hidden;animation:cardin 0.6s cubic-bezier(0.2,0.8,0.3,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+        <div style="position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;">
+          <h2 style="margin:0;font-family:'Sora',sans-serif;letter-spacing:-0.3px;font-size:22px;font-weight:600;">{{ resultTitle }}</h2>
+          <div style="font-size:12px;color:{{ mist }};">{{ insightAsOf }} · aggregated across all reporting hospitals</div>
+        </div>
+
+        <div style="position:relative;display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;">
+          <div style="flex:2 1 320px;background:{{ panelBg }};border:1px solid {{ panelBorder }};border-radius:20px;padding:20px 24px;box-shadow:0 18px 40px {{ liftShadow }};position:relative;overflow:hidden;">
+            <div style="font-family:'Sora',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:1.6px;color:rgba(233,255,253,0.8);">NATIONAL TOTAL</div>
+            <div style="display:flex;align-items:baseline;gap:12px;margin-top:8px;flex-wrap:wrap;">
+              <div style="font-family:'Sora',sans-serif;font-size:clamp(38px,5vw,52px);font-weight:700;letter-spacing:-1.8px;line-height:1;color:#FFFFFF;">{{ nationalTotal }}</div>
+              <div style="color:rgba(233,255,253,0.85);font-size:13.5px;">cases recorded</div>
+            </div>
+            <div style="font-size:11.5px;color:rgba(233,255,253,0.72);margin-top:12px;line-height:1.5;">Decrypted server-side from encrypted hospital submissions.</div>
+          </div>
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="3">
+            <div data-mg-anim="" style="flex:1 1 172px;background:{{ cardBg }};border:1px solid {{ cardBorder }};border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:7px;animation:cardin 0.65s cubic-bezier(0.16,1,0.3,1) both;animation-delay:{{ k.delay }};transition:transform 0.35s cubic-bezier(0.16,1,0.3,1),border-color 0.3s ease;" style-hover="transform:translateY(-5px);border-color:{{ brandBorder }};">
+              <div style="font-family:'Sora',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:1.5px;color:{{ mist }};">{{ k.label }}</div>
+              <div style="font-family:'Sora',sans-serif;font-size:26px;font-weight:700;letter-spacing:-0.9px;line-height:1;color:{{ brand }};">{{ k.value }}</div>
+              <div style="font-size:11.5px;color:{{ mist }};line-height:1.45;text-wrap:pretty;">{{ k.sub }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px;margin-top:16px;">
+
+          <sc-if value="{{ showBreakdown }}" hint-placeholder-val="{{ true }}">
+            <div data-mg-anim="" style="background:{{ cardBg }};border:1px solid {{ cardBorder }};border-radius:20px;padding:20px 22px;animation:cardin 0.7s cubic-bezier(0.16,1,0.3,1) both;animation-delay:0.1s;">
+              <div style="font-family:'Sora',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:1.5px;color:{{ brand }};">SHARE BY HOSPITAL</div>
+              <div style="font-size:12px;color:{{ mist }};margin-top:5px;line-height:1.5;">{{ donutCaption }}</div>
+              <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:18px;">
+                <div role="img" aria-label="{{ donutAria }}" style="position:relative;width:168px;height:168px;flex-shrink:0;">
+                  <div data-mg-anim="" style="position:absolute;inset:0;border-radius:50%;background:{{ donutGradient }};-webkit-mask:radial-gradient(circle at center,transparent 56%,#000 56.5%);mask:radial-gradient(circle at center,transparent 56%,#000 56.5%);animation:donutin 0.95s cubic-bezier(0.16,1,0.3,1) both;animation-delay:0.18s;"></div>
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+                    <div style="font-family:'Sora',sans-serif;font-size:23px;font-weight:700;letter-spacing:-0.7px;line-height:1;">{{ nationalTotal }}</div>
+                    <div style="font-family:'Sora',sans-serif;font-size:9px;letter-spacing:1.3px;color:{{ mist }};margin-top:5px;">TOTAL CASES</div>
+                  </div>
+                </div>
+                <div style="flex:1;min-width:190px;display:flex;flex-direction:column;gap:12px;">
+                  <sc-for list="{{ donutLegend }}" as="l" hint-placeholder-count="3">
+                    <div style="display:grid;grid-template-columns:11px minmax(0,1fr) auto;gap:11px;align-items:center;">
+                      <div style="width:11px;height:11px;border-radius:3px;background:{{ l.color }};"></div>
+                      <div style="min-width:0;">
+                        <div style="font-size:13px;line-height:1.35;">{{ l.name }}</div>
+                        <div style="font-size:11.5px;color:{{ mist }};margin-top:2px;">{{ l.countFmt }} cases</div>
+                      </div>
+                      <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:{{ l.color }};">{{ l.pctFmt }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:20px;position:relative;flex-wrap:wrap;">
+          <sc-if value="{{ showBreakdown }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ downloadCsv }}" style="font-family:'Sora',sans-serif;font-size:12px;font-weight:600;border-radius:999px;padding:11px 20px;cursor:pointer;border:1px solid {{ cardBorder }};background:transparent;color:{{ mist }};transition:border-color 0.25s ease,color 0.25s ease,transform 0.2s ease;" style-hover="border-color:{{ brand }};color:{{ brand }};transform:translateY(-2px);">Download CSV</button>
+          </sc-if>
+          <button onClick="{{ downloadPdf }}" style="font-family:'Sora',sans-serif;font-size:12px;font-weight:600;border-radius:999px;padding:11px 20px;cursor:pointer;border:1px solid {{ brand }};background:{{ brand }};color:#ffffff;transition:transform 0.2s ease,filter 0.2s ease;" style-hover="transform:translateY(-2px);filter:brightness(1.08);">Download PDF report</button>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+<footer style="position:relative;z-index:1;pointer-events:auto;margin-top:0;padding:22px clamp(14px,3vw,32px);text-align:center;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;color:{{ mist }};background:{{ glassBg }};border-top:1px solid {{ glassBorder }};backdrop-filter:blur(36px) saturate(210%);">© 2026 MEDIGATE | No Data Leaves. The Knowledge Does. | All Rights Reserved. · <a href="Third Party Team.dc.html">Team &amp; Contact</a> · <a href="Third Party Policy.dc.html">Privacy Policy</a></footer>
+<button id="mg-fab" onClick="{{ toTop }}" title="Back to top" style="position:fixed;right:22px;bottom:22px;z-index:20;width:46px;height:46px;border-radius:50%;border:1px solid {{ brandBorder }};background:{{ brand }};color:#ffffff;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,128,128,0.42);padding:0;transition:transform 0.25s ease,box-shadow 0.25s ease;" style-hover="transform:translateY(-4px);box-shadow:0 20px 38px rgba(0,128,128,0.55);">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;serverUrl&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;http://central-server.tail0e87af.ts.net:9000&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Data&quot;}}">
+class Component extends DCLogic {
+  state = {
+    theme: 'light',
+    live: false,
+    noKey: false,
+    diagnoses: null,
+    diagnosis: '',
+    diagFilter: '',
+    breakdown: true,
+    reportMsg: '', reportType: '',
+    result: null,
+  };
+
+  get SERVER() {
+    // ?server=http://100.124.89.63:9000 overrides the default. MagicDNS has
+    // to be enabled on the tailnet AND the server laptop actually named
+    // 'central-server' for the hostname below to resolve; the override is the
+    // escape hatch if it does not, without re-editing five files.
+    try {
+      const q = new URL(window.location.href).searchParams.get('server');
+      if (q) return q.replace(/\/+$/, '');
+    } catch (err) {}
+    return this.props.serverUrl ?? 'http://central-server.tail0e87af.ts.net:9000';
+  }
+
+  componentDidMount() {
+    this._mgScroll = () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+      const bar = document.getElementById('mg-progress');
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      const fab = document.getElementById('mg-fab');
+      if (fab) fab.style.display = pct > 6 ? 'flex' : 'none';
+    };
+    window.addEventListener('scroll', this._mgScroll, { passive: true });
+    this._mgScroll();
+    this._onMsg = (e) => {
+      const nav = e.data && e.data.flNav;
+      if (!nav || nav === 'reports') return;
+      const map = { overview: 'Third Party Overview.dc.html', team: 'Third Party Team.dc.html', policy: 'Third Party Policy.dc.html' };
+      if (map[nav]) window.location.href = map[nav];
+    };
+    window.addEventListener('message', this._onMsg);
+    this.initShared('Reports');
+    this.loadDiagnoses();
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._mgScroll);
+    window.removeEventListener('message', this._onMsg);
+    this.teardownShared();
+  }
+
+  audit(type, detail) {
+    try {
+      const a = JSON.parse(localStorage.getItem('fltp_audit') || '[]');
+      let email = '', name = '';
+      try {
+        if (window.MEDIGATE_IDENTITY && window.MEDIGATE_IDENTITY.email) { email = window.MEDIGATE_IDENTITY.email; name = window.MEDIGATE_IDENTITY.name || ''; }
+        else if (localStorage.getItem('fltp_id_src') === 'server') { email = localStorage.getItem('fltp_email') || ''; name = localStorage.getItem('fltp_name') || ''; }
+      } catch (err) {}
+      a.unshift({ t: Date.now(), type: type, detail: detail, email: email || 'unknown', name: name });
+      localStorage.setItem('fltp_audit', JSON.stringify(a.slice(0, 500)));
+    } catch (err) {}
+    try {
+      const key = localStorage.getItem('fltp_api_key') || '';
+      if (key) {
+        fetch(this.SERVER + '/portal-activity/event', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-API-Key': key, 'X-Session-Token': (localStorage.getItem('fltp_session_token') || '') },
+          body: JSON.stringify({ type: type, detail: detail, page: this._pageName || '' })
+        }).catch(() => {});
+      }
+    } catch (err) {}
+  }
+
+  initShared(pageName) {
+    this._pageName = pageName;
+    let th = 'light';
+    try { th = localStorage.getItem('fltp_theme') || 'light'; } catch (err) {}
+    if (th !== this.state.theme) this.setState({ theme: th });
+    this._onStorage = (e) => { if (e.key === 'fltp_theme' && e.newValue) this.setState({ theme: e.newValue }); };
+    window.addEventListener('storage', this._onStorage);
+    this.audit('ACTIVITY', 'Opened ' + pageName + ' page');
+    this._beat = () => {
+      try {
+        const email = (window.MEDIGATE_AUTH && window.MEDIGATE_AUTH.email && window.MEDIGATE_AUTH.email()) || 'Unknown user';
+        const p = JSON.parse(localStorage.getItem('fltp_presence') || '{}');
+        p[email] = { page: pageName, last: Date.now() };
+        localStorage.setItem('fltp_presence', JSON.stringify(p));
+      } catch (err) {}
+      try {
+        const key = localStorage.getItem('fltp_api_key') || '';
+        if (key) {
+          fetch(this.SERVER + '/portal-activity/heartbeat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-API-Key': key, 'X-Session-Token': (localStorage.getItem('fltp_session_token') || '') },
+            body: JSON.stringify({ page: pageName })
+          }).catch(() => {});
+        }
+      } catch (err) {}
+    };
+    this._beat();
+    this._beatT = setInterval(this._beat, 10000);
+    this._idleReset = () => { this._lastActive = Date.now(); };
+    this._lastActive = Date.now();
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.addEventListener(ev, this._idleReset));
+    this._idleT = setInterval(() => {
+      let key = '';
+      try { key = localStorage.getItem('fltp_api_key') || ''; } catch (err) {}
+      if (!key) return;
+      if (Date.now() - this._lastActive > 5 * 60 * 1000) {
+        this.audit('LOGOUT', 'Auto-logout after 5 minutes of inactivity');
+        if (window.MEDIGATE_AUTH) window.MEDIGATE_AUTH.endSession();
+        else { try { localStorage.removeItem('fltp_api_key'); } catch (err) {} }
+        window.location.href = 'Third Party Signup.dc.html';
+      }
+    }, 5000);
+  }
+
+  teardownShared() {
+    window.removeEventListener('storage', this._onStorage);
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.removeEventListener(ev, this._idleReset));
+    clearInterval(this._idleT);
+    clearInterval(this._beatT);
+  }
+
+  key() {
+    try { return localStorage.getItem('fltp_api_key') || ''; } catch (err) { return ''; }
+  }
+
+  async loadDiagnoses() {
+    const key = this.key();
+    if (!key) {
+      // No key: show nothing rather than inventing a disease list.
+      this.setState({
+        noKey: true, live: false, diagnoses: [], diagnosis: '', result: null,
+        reportMsg: 'Sign in with your issued API key to load the national disease list.',
+        reportType: '',
+      });
+      return;
+    }
+    try {
+      const res = await fetch(this.SERVER + '/available-diagnoses', { headers: { 'X-API-Key': key } });
+      // A 401 here means the key was rejected - almost always because it
+      // EXPIRED (keys are issued for 24h by default). Say so plainly.
+      if (res.status === 401) {
+        try { localStorage.removeItem('fltp_api_key'); } catch (e) {}
+        this.setState({
+          noKey: true, live: false, diagnoses: [], diagnosis: '', result: null,
+          reportMsg: 'Your API key has expired or been revoked. Request a new one from the Signup page.',
+          reportType: 'error',
+        });
+        return;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const list = data.diagnoses || [];
+      if (!list.length) {
+        this.setState({
+          live: true, noKey: false, diagnoses: [], diagnosis: '', result: null,
+          reportMsg: 'Connected, but no hospital has submitted diagnosis counts yet.',
+          reportType: '',
+        });
+        return;
+      }
+      this.setState({ live: true, noKey: false, diagnoses: list, diagnosis: list[0], reportMsg: '', reportType: '' });
+      this.getReport(list[0]);
+    } catch (err) {
+      this.setState({
+        live: false, noKey: false, diagnoses: [], diagnosis: '', result: null,
+        reportMsg: 'Cannot reach the central server at ' + this.SERVER,
+        reportType: 'error',
+      });
+    }
+  }
+
+  async getReport(diagOverride, bdOverride) {
+    const diagnosis = diagOverride || this.state.diagnosis;
+    const breakdown = bdOverride === undefined ? this.state.breakdown : bdOverride;
+    if (!diagnosis) return;
+    const key = this.key();
+    if (!key) {
+      this.setState({ result: null, reportMsg: 'Sign in with your issued API key to pull a report.', reportType: 'error' });
+      return;
+    }
+    this.setState({ reportMsg: 'Fetching report...', reportType: '' });
+    try {
+      const res = await fetch(this.SERVER + '/disease-report?diagnosis=' + encodeURIComponent(diagnosis) + '&breakdown=' + breakdown, { headers: { 'X-API-Key': key } });
+      const data = await res.json();
+      // An error response is JSON too - {"detail": "..."} - so national_total
+      // comes back undefined rather than 0. Without these guards that undefined
+      // reached r.total.toLocaleString() in the render props and threw,
+      // blanking the whole page instead of explaining what went wrong.
+      if (res.status === 401) {
+        try { localStorage.removeItem('fltp_api_key'); } catch (e) {}
+        this.setState({ live: false, noKey: true, result: null,
+          reportMsg: 'Your API key has expired or been revoked. Request a new one from the Signup page.', reportType: 'error' });
+        return;
+      }
+      if (!res.ok || typeof data.national_total !== 'number') {
+        this.setState({ result: null,
+          reportMsg: (data && data.detail) ? String(data.detail) : 'Server returned an unexpected response (HTTP ' + res.status + ').',
+          reportType: 'error' });
+        return;
+      }
+      if (data.national_total === 0) {
+        this.setState({ result: null, reportMsg: 'No data submitted yet for this diagnosis.', reportType: 'error' });
+        return;
+      }
+      this.audit('REPORT', 'Fetched ' + diagnosis + ' report' + (breakdown ? ' with hospital breakdown' : ''));
+      this.setState({ live: true, reportMsg: '', reportType: 'ok',
+        result: {
+          diagnosis: data.diagnosis || diagnosis,
+          total: data.national_total,
+          breakdown: breakdown ? (data.breakdown || []) : [],
+          hospitals: data.reporting_hospitals || (data.breakdown || []).length,
+          asOf: data.as_of || '',
+          sex: data.sex_totals || null,
+          sexReported: data.sex_reported_total || 0,
+          age: data.age_totals || null,
+          ageReported: data.age_reported_total || 0,
+        } });
+    } catch (err) {
+      this.setState({ live: false, result: null,
+        reportMsg: 'Cannot reach the central server at ' + this.SERVER, reportType: 'error' });
+    }
+  }
+
+  downloadCsv() {
+    const r = this.state.result;
+    if (!r || !r.breakdown.length) return;
+    let csv = r.diagnosis + ' - National Disease Report\n' + this.asOfLabel() + '\n';
+    csv += 'Source: FL-EHR federated network. Counts decrypted server-side from Paillier ciphertexts.\n';
+    csv += '\nNational total,' + r.total + '\n';
+    csv += '\nHospital,Cases,Percentage\n';
+    r.breakdown.forEach((b) => { csv += '"' + b.hospital + '",' + b.count + ',' + b.percentage + '\n'; });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = r.diagnosis.replace(/[^a-z0-9]/gi, '_') + '_breakdown.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    this.audit('DOWNLOAD', 'Downloaded ' + r.diagnosis + ' breakdown CSV');
+  }
+
+  // A short deterministic code printed on the report so a recipient can quote
+  // it back, and so an altered copy stops matching the figures it claims.
+  reportSignature(parts) {
+    const s = parts.join('|');
+    let h1 = 0x811c9dc5, h2 = 0x1000193;
+    for (let i = 0; i < s.length; i++) {
+      h1 = ((h1 ^ s.charCodeAt(i)) * 16777619) >>> 0;
+      h2 = ((h2 + s.charCodeAt(i) * (i + 7)) * 2654435761) >>> 0;
+    }
+    const a = h1.toString(36).toUpperCase().padStart(7, '0').slice(-7);
+    const b = h2.toString(36).toUpperCase().padStart(7, '0').slice(-7);
+    return a + '-' + b;
+  }
+
+  // National context (every condition's total) so one condition can be placed
+  // against the rest of the caseload. Cached - it is a heavier query.
+  async nationalContext() {
+    if (this._ctx) return this._ctx;
+    try {
+      const res = await fetch(this.SERVER + '/disease-report', { headers: { 'X-API-Key': this.key() } });
+      if (!res.ok) return null;
+      const data = await res.json();
+      this._ctx = data.national_totals || null;
+      return this._ctx;
+    } catch (err) { return null; }
+  }
+
+  // The named recipient printed on the report. The guard's identity() call
+  // re-checks with the central server (the key holder), and falls back to the
+  // last confirmed identity if the server cannot be reached.
+  async recipient() {
+    if (window.MEDIGATE_AUTH && window.MEDIGATE_AUTH.identity) {
+      try {
+        const id = await window.MEDIGATE_AUTH.identity();
+        if (id && id.email) return { email: id.email, name: id.name || '' };
+      } catch (err) {}
+    }
+    try {
+      if (window.MEDIGATE_IDENTITY && window.MEDIGATE_IDENTITY.email) {
+        return { email: window.MEDIGATE_IDENTITY.email, name: window.MEDIGATE_IDENTITY.name || '' };
+      }
+      if (localStorage.getItem('fltp_id_src') === 'server' && localStorage.getItem('fltp_email')) {
+        return { email: localStorage.getItem('fltp_email'), name: localStorage.getItem('fltp_name') || '' };
+      }
+    } catch (err) {}
+    return null;   // nothing server-confirmed - the caller must not print a recipient
+  }
+
+  async downloadPdf() {
+    const r = this.state.result;
+    if (!r) return;
+    const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const num = (n) => Number(n || 0).toLocaleString();
+    const rows = (r.breakdown && r.breakdown.length)
+      ? r.breakdown.slice().sort((a, b) => b.count - a.count)
+      : [{ hospital: 'All reporting hospitals (aggregate)', count: r.total, percentage: 100 }];
+    const colors = ['#008080', '#D97706', '#3B82F6', '#8B5CF6', '#E5484D', '#0891B2', '#65A30D', '#DB2777'];
+    const total = rows.reduce((s, b) => s + b.count, 0) || 1;
+
+    // --- Derived figures --------------------------------------------------
+    const nHosp = rows.length;
+    const mean = Math.round(total / nHosp);
+    const sorted = rows.map((b) => b.count).slice().sort((a, b) => a - b);
+    const median = sorted.length % 2
+      ? sorted[(sorted.length - 1) / 2]
+      : Math.round((sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2);
+    const topH = rows[0];
+    const lowH = rows[rows.length - 1];
+    const top3 = rows.slice(0, 3).reduce((s, b) => s + b.count, 0);
+    const top3Pct = ((top3 / total) * 100).toFixed(1);
+    const topPct = ((topH.count / total) * 100).toFixed(1);
+
+    const ctx = await this.nationalContext();
+    let rank = null, conditions = null, allCases = null, contextRows = [];
+    if (ctx) {
+      const entries = Object.keys(ctx).map((k) => [k, ctx[k]]).sort((a, b) => b[1] - a[1]);
+      conditions = entries.length;
+      allCases = entries.reduce((s, e) => s + e[1], 0);
+      const idx = entries.findIndex((e) => e[0].toLowerCase() === String(r.diagnosis).toLowerCase());
+      rank = idx >= 0 ? idx + 1 : null;
+      contextRows = entries.slice(0, 6);
+      if (rank && rank > 6) contextRows.push(entries[rank - 1]);
+    }
+    const sharePct = allCases ? ((r.total / allCases) * 100).toFixed(2) : null;
+
+    // --- Sex distribution (only when hospitals reported it) ---------------
+    const sx = r.sex || null;
+    const male = sx ? (sx.male || 0) : 0;
+    const female = sx ? (sx.female || 0) : 0;
+    const otherSex = sx ? ((sx.other || 0) + (sx.unknown || 0)) : 0;
+    const sexTotal = male + female + otherSex;
+    let sexBlock = '';
+    if (sexTotal > 0) {
+      const pc = (n) => ((n / sexTotal) * 100).toFixed(1) + '%';
+      const ratio = female > 0 ? (male / female).toFixed(2) : '-';
+      const coverage = r.total ? ((sexTotal / r.total) * 100).toFixed(1) : '0';
+      sexBlock = '<h2>2 &middot; Distribution by sex</h2>'
+        + '<div class="sub">Case counts split by patient sex, as reported by participating hospitals.</div>'
+        + '<table class="data"><thead><tr><th>Sex</th><th class="r">Cases</th><th class="r">Share of sex-reported cases</th></tr></thead><tbody>'
+        + '<tr><td>Male</td><td class="r mono">' + num(male) + '</td><td class="r mono">' + pc(male) + '</td></tr>'
+        + '<tr><td>Female</td><td class="r mono">' + num(female) + '</td><td class="r mono">' + pc(female) + '</td></tr>'
+        + (otherSex ? '<tr><td>Other / not recorded</td><td class="r mono">' + num(otherSex) + '</td><td class="r mono">' + pc(otherSex) + '</td></tr>' : '')
+        + '<tr class="tot"><td>Total with sex recorded</td><td class="r mono">' + num(sexTotal) + '</td><td class="r mono">' + coverage + '% of all cases</td></tr>'
+        + '</tbody></table>'
+        + '<div class="kv"><span><b>Male : female ratio</b> ' + ratio + '</span>'
+        + '<span><b>Sex recorded for</b> ' + num(sexTotal) + ' of ' + num(r.total) + ' cases</span></div>'
+        + '<div id="sexbar" class="chart" style="height:260px;"></div>';
+    } else {
+      sexBlock = '<h2>2 &middot; Distribution by sex</h2>'
+        + '<div class="callout">Sex-disaggregated counts were not submitted for this condition by the reporting '
+        + 'hospitals, so no male/female split is certified here. Requesting hospitals can enable sex-disaggregated '
+        + 'reporting for future submissions.</div>';
+    }
+
+    // --- Age bands (only when hospitals reported them) -------------------
+    const ag = r.age || null;
+    const ageEntries = ag ? Object.keys(ag).map((k) => [k, ag[k]]).filter((e) => e[1] > 0) : [];
+    const ageTotal = ageEntries.reduce((s, e) => s + e[1], 0);
+    let ageBlock = '';
+    let ageData = '[]';
+    if (ageTotal > 0) {
+      const peak = ageEntries.slice().sort((a, b) => b[1] - a[1])[0];
+      const under15 = ageEntries.filter((e) => e[0] === '0-4' || e[0] === '5-14').reduce((s, e) => s + e[1], 0);
+      const over65 = ageEntries.filter((e) => e[0] === '65+').reduce((s, e) => s + e[1], 0);
+      let ageRows = '';
+      ageEntries.forEach((e) => {
+        ageRows += '<tr><td>' + e[0] + ' years</td><td class="r mono">' + num(e[1]) + '</td>'
+          + '<td class="r mono">' + ((e[1] / ageTotal) * 100).toFixed(1) + '%</td></tr>';
+      });
+      ageRows += '<tr class="tot"><td>Total with age recorded</td><td class="r mono">' + num(ageTotal) + '</td>'
+        + '<td class="r mono">' + (r.total ? ((ageTotal / r.total) * 100).toFixed(1) : '0') + '% of all cases</td></tr>';
+      ageBlock = '<h2>3 &middot; Distribution by age band</h2>'
+        + '<div class="sub">Case counts by patient age band, as reported by participating hospitals.</div>'
+        + '<div id="agebar" class="chart" style="height:280px;"></div>'
+        + '<table class="data"><thead><tr><th>Age band</th><th class="r">Cases</th><th class="r">Share of age-reported cases</th></tr></thead><tbody>' + ageRows + '</tbody></table>'
+        + '<div class="kv"><span><b>Peak band</b> ' + peak[0] + ' years (' + num(peak[1]) + ' cases, ' + ((peak[1] / ageTotal) * 100).toFixed(1) + '%)</span>'
+        + '<span><b>Under 15</b> ' + ((under15 / ageTotal) * 100).toFixed(1) + '%</span>'
+        + '<span><b>65 and over</b> ' + ((over65 / ageTotal) * 100).toFixed(1) + '%</span></div>';
+      ageData = JSON.stringify([['Age band', 'Cases', { role: 'style' }]].concat(
+        ageEntries.map((e) => [e[0], e[1], e === peak ? '#008080' : '#7FB8B8'])));
+    }
+
+    let hospRows = '';
+    rows.forEach((b, i) => {
+      const pct = ((b.count / total) * 100).toFixed(1);
+      hospRows += '<tr><td><span class="sw" style="background:' + colors[i % colors.length] + '"></span>' + esc(b.hospital) + '</td>'
+        + '<td class="r mono">' + num(b.count) + '</td><td class="r mono">' + pct + '%</td><td class="r mono">' + (i + 1) + '</td></tr>';
+    });
+    hospRows += '<tr class="tot"><td>National total</td><td class="r mono">' + num(r.total) + '</td><td class="r mono">100.0%</td><td class="r"></td></tr>';
+
+    let ctxRowsHtml = '';
+    contextRows.forEach((e, i) => {
+      const isThis = e[0].toLowerCase() === String(r.diagnosis).toLowerCase();
+      ctxRowsHtml += '<tr' + (isThis ? ' class="hl"' : '') + '><td>' + esc(e[0]) + (isThis ? ' <span class="tag">this report</span>' : '') + '</td>'
+        + '<td class="r mono">' + num(e[1]) + '</td>'
+        + '<td class="r mono">' + (allCases ? ((e[1] / allCases) * 100).toFixed(2) + '%' : '-') + '</td></tr>';
+    });
+
+    const now = new Date();
+    const stamp = now.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const reportId = 'MG-' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0')
+      + '-' + this.reportSignature([r.diagnosis, r.total, nHosp, now.toDateString()]);
+    // Who the report is issued to is resolved from the API key by the server,
+    // never from this browser's leftovers - a second account signing in on the
+    // same computer must not inherit the previous recipient's name.
+    const who = await this.recipient();
+    if (!who || !who.email) {
+      this.audit('SECURITY', 'Report download blocked - recipient identity not confirmed by the central server');
+      this.setState({ reportMsg: 'Could not confirm who this key belongs to with the central server, so the certified report was not generated. Sign in again and retry.', reportType: 'error' });
+      return;
+    }
+    const requester = who.email;
+    const requesterName = who.name;
+    let logoUrl = 'assets/medigate-logo.png';
+    try { logoUrl = new URL('assets/medigate-logo.png', window.location.href).href; } catch (err) {}
+
+    const pieData = JSON.stringify([['Hospital', 'Cases']].concat(rows.map((b) => [b.hospital, b.count])));
+    const pieColors = JSON.stringify(rows.map((_, i) => colors[i % colors.length]));
+    const sexData = JSON.stringify([['Sex', 'Cases', { role: 'style' }],
+      ['Male', male, '#008080'], ['Female', female, '#D97706']].concat(otherSex ? [['Other / not recorded', otherSex, '#94A3B8']] : []));
+    const ctxData = JSON.stringify([['Condition', 'Cases', { role: 'style' }]].concat(
+      contextRows.map((e) => [e[0], e[1], e[0].toLowerCase() === String(r.diagnosis).toLowerCase() ? '#008080' : '#CBD5E1'])));
+
+    // Repeating diagonal MEDIGATE tile - a background image tiles onto every
+    // printed page, unlike a fixed-position overlay.
+    const wmTile = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="460" height="300" viewBox="0 0 460 300">'
+      + '<text x="230" y="160" transform="rotate(-30 230 150)" text-anchor="middle" '
+      + 'font-family="Helvetica,Arial,sans-serif" font-size="58" font-weight="bold" '
+      + 'letter-spacing="7" fill="#008080" fill-opacity="0.07">MEDIGATE</text></svg>');
+
+    const SC = 'scr' + 'ipt';
+    const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + esc(r.diagnosis) + ' - MEDIGATE National Report</title>'
+      + '<' + SC + ' src="https://www.gstatic.com/charts/loader.js"></' + SC + '><style>'
+      + '*{box-sizing:border-box;}'
+      + 'body{font-family:Helvetica,Arial,sans-serif;color:#111827;margin:0;padding:46px 52px 60px;position:relative;}'
+      // Watermark as a tiled background on <html>: a fixed-position element is
+      // painted once by the print engine, so it would only appear on page 1.
+      + 'html{background-image:url("' + wmTile + '");background-repeat:repeat;background-position:center top;}'
+      + '.wm{position:absolute;top:38%;left:0;right:0;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;}'
+      + '.wm img{width:400px;opacity:0.05;}'
+      + '.page{position:relative;z-index:1;}'
+      + 'header{display:flex;align-items:flex-start;gap:18px;border-bottom:3px solid #008080;padding-bottom:16px;}'
+      + 'header img.logo{width:84px;height:84px;object-fit:contain;}'
+      + '.brand{font-size:29px;font-weight:800;letter-spacing:3px;color:#0F172A;line-height:1;}'
+      + '.tagline{font-size:11.5px;letter-spacing:2.2px;text-transform:uppercase;color:#008080;margin-top:6px;font-weight:700;}'
+      + '.doctype{font-size:14.5px;color:#475569;margin-top:10px;}'
+      + '.meta{margin-left:auto;text-align:right;font-size:13px;color:#475569;line-height:1.8;}'
+      + '.meta b{color:#0F172A;}'
+      + '.class{display:inline-block;margin-top:7px;padding:4px 9px;border:1px solid #008080;border-radius:4px;font-size:11px;letter-spacing:1.5px;color:#008080;font-weight:700;}'
+      + 'h1{font-size:31px;margin:28px 0 6px;letter-spacing:-0.3px;}'
+      + '.sub{color:#5B6878;font-size:13.5px;line-height:1.6;max-width:660px;}'
+      + 'h2{font-size:15.5px;letter-spacing:1.3px;text-transform:uppercase;color:#008080;margin:34px 0 8px;padding-bottom:6px;border-bottom:1px solid #E2E8F0;}'
+      + '.cards{display:flex;flex-wrap:wrap;gap:11px;margin-top:14px;}'
+      + '.card{flex:1 1 168px;min-width:168px;border:1px solid #E2E8F0;border-radius:9px;padding:13px 14px;background:#FBFDFD;}'
+      + '.card .l{font-size:11.5px;letter-spacing:1.1px;text-transform:uppercase;color:#5B6878;font-weight:700;}'
+      + '.card .v{font-size:26px;font-weight:800;color:#0F172A;margin-top:6px;line-height:1.1;}'
+      + '.card .v.brand{color:#008080;}'
+      + '.card .n{font-size:12.5px;color:#5B6878;margin-top:5px;line-height:1.45;}'
+      + 'table.data{border-collapse:collapse;width:100%;font-size:14px;margin-top:13px;}'
+      + 'table.data th{background:#F1F6F6;text-align:left;padding:10px 10px;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:#475569;border-bottom:1px solid #D9E2E2;}'
+      + 'table.data td{padding:10px;border-bottom:1px solid #EDF1F1;}'
+      + 'table.data tr.tot td{font-weight:700;background:#F8FAFA;border-top:1px solid #C9D6D6;}'
+      + 'table.data tr.hl td{background:rgba(0,128,128,0.07);font-weight:700;}'
+      + '.r{text-align:right;} .mono{font-family:"SFMono-Regular",Consolas,monospace;}'
+      + '.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:9px;vertical-align:middle;}'
+      + '.tag{font-size:11px;letter-spacing:0.9px;text-transform:uppercase;color:#008080;border:1px solid #008080;border-radius:3px;padding:2px 6px;margin-left:7px;}'
+      + '.kv{display:flex;flex-wrap:wrap;gap:20px;margin-top:12px;font-size:13.5px;color:#475569;}'
+      + '.kv b{color:#0F172A;}'
+      + '.chart{width:100%;max-width:680px;margin-top:13px;}'
+      + '.callout{margin-top:13px;padding:14px 16px;border-left:3px solid #94A3B8;background:#F8FAFA;font-size:14px;color:#475569;line-height:1.65;}'
+      + '.caution{margin-top:16px;padding:15px 17px;border:1px solid #E7C6C8;border-left:4px solid #C2404A;border-radius:7px;background:#FDF7F7;font-size:14px;color:#7F2A31;line-height:1.65;}'
+      + '.caution b{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px;}'
+      + '.notes{margin-top:13px;font-size:14px;color:#475569;line-height:1.7;padding-left:20px;}'
+      + '.notes li{margin-bottom:7px;}'
+      + '.sign{margin-top:28px;display:flex;gap:22px;align-items:flex-start;border-top:2px solid #008080;padding-top:18px;}'
+      + '.sign img{width:72px;height:72px;object-fit:contain;}'
+      + '.sign .who{font-size:13.5px;color:#475569;line-height:1.7;}'
+      + '.sign .who .verified{font-size:16px;font-weight:800;color:#008080;letter-spacing:0.3px;}'
+      + '.sign .who .sig{font-family:"Segoe Script","Brush Script MT",cursive;font-size:27px;color:#0F172A;margin:5px 0 3px;}'
+      + '.sign .stamp{margin-left:auto;text-align:center;border:2px solid #008080;border-radius:8px;padding:11px 14px;color:#008080;}'
+      + '.sign .stamp .t{font-size:11px;letter-spacing:1.5px;font-weight:700;}'
+      + '.sign .stamp .c{font-family:"SFMono-Regular",Consolas,monospace;font-size:14px;margin-top:5px;color:#0F172A;font-weight:700;}'
+      + 'footer{margin-top:24px;border-top:1px solid #E2E8F0;padding-top:11px;font-size:12px;color:#8493A5;display:flex;justify-content:space-between;gap:14px;}'
+      // A zero page margin keeps the browser from stamping its own header and
+      // footer (system date, "about:blank", page count) onto a certified
+      // document; the printed margins come from body padding instead.
+      + '@page{size:A4;margin:0;}'
+      + '@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}'
+      + 'body{padding:17mm 15mm 19mm;}h2,.sub{page-break-after:avoid;}'
+      + '.sign,.caution,.cards,.chart,.kv,.callout{page-break-inside:avoid;break-inside:avoid;}'
+      + 'table.data thead{display:table-header-group;}table.data tr{page-break-inside:avoid;}}'
+      + '</style></head><body>'
+      + '<div class="wm"><img src="' + logoUrl + '" alt="" onerror="this.remove()"></div>'
+      + '<div class="page">'
+      + '<header><img class="logo" src="' + logoUrl + '" alt="" onerror="this.remove()">'
+      + '<div><div class="brand">MEDIGATE</div><div class="tagline">Bridging the gap to wellness</div>'
+      + '<div class="doctype">National Disease Surveillance Report &middot; Ghana</div></div>'
+      + '<div class="meta"><div><b>Report ID</b> ' + reportId + '</div>'
+      + '<div><b>Generated</b> ' + stamp + '</div>'
+      + '<div><b>Prepared for</b> ' + esc(requesterName || requester) + '</div>'
+      + (requesterName && requesterName !== requester ? '<div><b>Account</b> ' + esc(requester) + '</div>' : '')
+      + '<div><b>Data as of</b> ' + esc(r.asOf ? new Date(r.asOf).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : this.asOfLabel().replace('Data as of ', '')) + '</div>'
+      + '<div class="class">Official &middot; named recipient only</div></div></header>'
+      + '<h1>' + esc(r.diagnosis) + '</h1>'
+      + '<div class="sub">Certified national case figures for <b>' + esc(r.diagnosis) + '</b>, aggregated across every hospital '
+      + 'currently reporting to the MEDIGATE federated network. Figures are whole-case counts submitted by the hospitals named below.</div>'
+      + '<h2>1 &middot; Key figures</h2>'
+      + '<div class="cards">'
+      + '<div class="card"><div class="l">National total</div><div class="v brand">' + num(r.total) + '</div><div class="n">cases recorded</div></div>'
+      + '<div class="card"><div class="l">Reporting hospitals</div><div class="v">' + nHosp + '</div><div class="n">contributing facilities</div></div>'
+      + '<div class="card"><div class="l">Average per hospital</div><div class="v">' + num(mean) + '</div><div class="n">median ' + num(median) + '</div></div>'
+      + '<div class="card"><div class="l">Highest reporting</div><div class="v">' + num(topH.count) + '</div><div class="n">' + esc(topH.hospital) + ' &middot; ' + topPct + '%</div></div>'
+      + '<div class="card"><div class="l">Lowest reporting</div><div class="v">' + num(lowH.count) + '</div><div class="n">' + esc(lowH.hospital) + '</div></div>'
+      + (sharePct ? '<div class="card"><div class="l">Share of all cases</div><div class="v">' + sharePct + '%</div><div class="n">of ' + num(allCases) + ' cases across ' + conditions + ' conditions</div></div>' : '')
+      + (rank ? '<div class="card"><div class="l">National rank</div><div class="v">#' + rank + '</div><div class="n">of ' + conditions + ' reported conditions</div></div>' : '')
+      + '<div class="card"><div class="l">Concentration</div><div class="v">' + top3Pct + '%</div><div class="n">held by the top ' + Math.min(3, nHosp) + ' hospital(s)</div></div>'
+      + '</div>'
+      + sexBlock
+      + ageBlock
+      + '<h2>' + (ageTotal > 0 ? '4' : '3') + ' &middot; Distribution by hospital</h2>'
+      + '<div class="sub">Share of national ' + esc(r.diagnosis) + ' cases per reporting hospital, ranked by volume.</div>'
+      + '<div id="pie3d" class="chart" style="height:380px;"></div>'
+      + '<table class="data"><thead><tr><th>Hospital</th><th class="r">Cases</th><th class="r">Share</th><th class="r">Rank</th></tr></thead><tbody>' + hospRows + '</tbody></table>'
+      + (contextRows.length
+        ? '<h2>' + (ageTotal > 0 ? '5' : '4') + ' &middot; National context</h2>'
+          + '<div class="sub">How ' + esc(r.diagnosis) + ' compares with the largest reported conditions across the network.</div>'
+          + '<div id="ctxbar" class="chart" style="height:300px;"></div>'
+          + '<table class="data"><thead><tr><th>Condition</th><th class="r">National cases</th><th class="r">Share of all cases</th></tr></thead><tbody>' + ctxRowsHtml + '</tbody></table>'
+        : '')
+      + '<h2>' + (ageTotal > 0 ? '6' : '5') + ' &middot; How to read these figures</h2>'
+      + '<ul class="notes">'
+      + '<li>Counts are <b>case records reported by participating hospitals</b> for the period covered, not incidence or prevalence rates, and not a population estimate.</li>'
+      + '<li>Conditions are consolidated under one standard name, so different hospital spellings of the same condition are counted once.</li>'
+      + '<li>Hospitals not listed in the hospital table did not report this condition; absence from the list is not evidence of zero cases.</li>'
+      + ((sexTotal > 0 || ageTotal > 0)
+        ? '<li>Sex and age groups of fewer than five patients are withheld by the reporting hospital, so those subtotals can be lower than the national total. Percentages in those sections are shares of the cases that carry a sex or age, not of the national total.</li>'
+        : '')
+      + '<li>Figures may be restated as hospitals submit corrections. Always quote the Report ID above alongside any figure.</li>'
+      + '</ul>'
+      + '<div class="caution"><b>Caution &middot; accuracy of onward reporting</b>'
+      + 'These figures are certified only as printed here, against Report ID ' + reportId + '. Altering them, quoting them out of context, '
+      + 'combining them with other datasets to imply a different total, or publishing them as rates or forecasts constitutes misreporting of '
+      + 'MEDIGATE data. Misreported figures can misdirect clinical and public-health decisions; MEDIGATE may withdraw access and refer cases of '
+      + 'deliberate misrepresentation to the Ghana Health Service and the Data Protection Commission. Verify any figure you intend to publish '
+      + 'against this Report ID before release.</div>'
+      + '<div class="sign"><img src="' + logoUrl + '" alt="" onerror="this.remove()">'
+      + '<div class="who"><div class="verified">Verified &amp; signed by MEDIGATE</div>'
+      + '<div class="sig">MEDIGATE</div>'
+      + 'MEDIGATE Federated Health Data Network &middot; Ghana<br>Issued ' + stamp + ' &middot; Report ID ' + reportId + '</div>'
+      + '<div class="stamp"><div class="t">VERIFICATION CODE</div><div class="c">' + reportId + '</div></div></div>'
+      + '<footer><span>MEDIGATE &middot; National Disease Surveillance Report &middot; ' + esc(r.diagnosis) + '</span>'
+      + '<span>' + reportId + ' &middot; Generated ' + stamp + '</span></footer>'
+      + '</div>'
+      + '<' + SC + '>'
+      + 'var pending=' + (1 + (sexTotal > 0 ? 1 : 0) + (ageTotal > 0 ? 1 : 0) + (contextRows.length ? 1 : 0)) + ',printed=false;'
+      + 'function ready(){if(--pending>0||printed)return;printed=true;setTimeout(function(){window.print();},700);}'
+      + 'if(window.google&&google.charts){google.charts.load("current",{packages:["corechart","bar"]});'
+      + 'google.charts.setOnLoadCallback(function(){'
+      + 'var p=new google.visualization.PieChart(document.getElementById("pie3d"));'
+      + 'google.visualization.events.addListener(p,"ready",ready);'
+      + 'p.draw(google.visualization.arrayToDataTable(' + pieData + '),{is3D:true,colors:' + pieColors + ',legend:{position:"right",textStyle:{fontSize:14}},chartArea:{left:10,top:10,width:"92%",height:"88%"},backgroundColor:"transparent",pieSliceText:"percentage"});'
+      + (sexTotal > 0
+        ? 'var s=new google.visualization.ColumnChart(document.getElementById("sexbar"));'
+          + 'google.visualization.events.addListener(s,"ready",ready);'
+          + 's.draw(google.visualization.arrayToDataTable(' + sexData + '),{legend:{position:"none"},backgroundColor:"transparent",chartArea:{left:78,top:20,width:"78%",height:"70%"},vAxis:{viewWindow:{min:0},textStyle:{fontSize:13}},hAxis:{textStyle:{fontSize:14}},bar:{groupWidth:"42%"}});'
+        : '')
+      + (ageTotal > 0
+        ? 'var ab=new google.visualization.ColumnChart(document.getElementById("agebar"));'
+          + 'google.visualization.events.addListener(ab,"ready",ready);'
+          + 'ab.draw(google.visualization.arrayToDataTable(' + ageData + '),{legend:{position:"none"},backgroundColor:"transparent",chartArea:{left:78,top:20,width:"82%",height:"66%"},vAxis:{viewWindow:{min:0},textStyle:{fontSize:13}},hAxis:{textStyle:{fontSize:12.5}},bar:{groupWidth:"64%"}});'
+        : '')
+      + (contextRows.length
+        ? 'var c=new google.visualization.BarChart(document.getElementById("ctxbar"));'
+          + 'google.visualization.events.addListener(c,"ready",ready);'
+          + 'c.draw(google.visualization.arrayToDataTable(' + ctxData + '),{legend:{position:"none"},backgroundColor:"transparent",chartArea:{left:210,top:10,width:"56%",height:"84%"},hAxis:{viewWindow:{min:0},textStyle:{fontSize:12.5}},vAxis:{textStyle:{fontSize:13}},bar:{groupWidth:"62%"}});'
+        : '')
+      + '});}'
+      + 'setTimeout(function(){if(!printed){printed=true;if(!window.google||!window.google.visualization){var cs=document.querySelectorAll(".chart");for(var i=0;i<cs.length;i++){cs[i].style.display="none";}}window.print();}},8000);'
+      + '</' + SC + '></body></html>';
+    const w = window.open('', '_blank');
+    if (!w) { this.setState({ reportMsg: 'Pop-up blocked. Allow pop-ups to download the PDF.', reportType: 'error' }); return; }
+    w.document.write(html);
+    w.document.close();
+    this.audit('DOWNLOAD', 'Downloaded ' + r.diagnosis + ' report PDF (' + reportId + ')');
+  }
+
+  asOfLabel() {
+    return 'Data as of ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  glass() {
+    const dark = this.state.theme === 'dark';
+    return {
+      glassBg: dark
+        ? 'linear-gradient(120deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 35%, rgba(255,255,255,0.02) 60%, rgba(255,255,255,0.10) 100%)'
+        : 'linear-gradient(120deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.40) 40%, rgba(255,255,255,0.30) 65%, rgba(255,255,255,0.60) 100%)',
+      glassBorder: dark ? 'rgba(255,255,255,0.30)' : 'rgba(255,255,255,0.95)',
+      glassShadow: dark
+        ? 'inset 0 1.5px 1px rgba(255,255,255,0.40), inset 0 -1px 1px rgba(255,255,255,0.14), inset 1.5px 0 1px rgba(255,255,255,0.18), inset -1.5px 0 1px rgba(255,255,255,0.12), inset 0 18px 30px -18px rgba(255,255,255,0.18), 0 30px 70px rgba(0,0,0,0.55)'
+        : 'inset 0 1.5px 1px rgba(255,255,255,1), inset 0 -1px 1px rgba(255,255,255,0.65), inset 1.5px 0 1px rgba(255,255,255,0.85), inset -1.5px 0 1px rgba(255,255,255,0.6), 0 30px 70px rgba(17,24,39,0.18)',
+      glassSheen: dark
+        ? 'radial-gradient(140% 70% at 12% -8%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 55%), radial-gradient(120% 55% at 88% 112%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 55%)'
+        : 'radial-gradient(140% 70% at 12% -8%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0) 55%), radial-gradient(120% 55% at 88% 112%, rgba(255,255,255,0.40) 0%, rgba(255,255,255,0) 55%)',
+    };
+  }
+
+  palette() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? { text: '#E8EDF2', mist: '#93A1AD', cardBg: 'rgba(10,12,16,0.55)', cardBorder: 'rgba(255,255,255,0.09)', signal: '#2FC0BC', alert: '#FF5C5C', amber: '#FFB454', blue: '#7AA2F7', purple: '#C792EA' }
+      : { text: '#111827', mist: '#6b7280', cardBg: 'rgba(255,255,255,0.72)', cardBorder: 'rgba(17,24,39,0.1)', signal: '#008080', alert: '#E5484D', amber: '#D97706', blue: '#3B82F6', purple: '#8B5CF6' };
+  }
+
+  chartVals(P, theme) {
+    const r = this.state.result;
+    const empty = {
+      kpis: [], donutGradient: 'none', donutLegend: [], donutCaption: '', donutAria: '',
+      insightAsOf: '',
+    };
+    if (!r) return empty;
+
+    const SERIES = [P.signal, P.amber, P.blue, P.purple, P.alert, '#0891B2'];
+
+    // Hospital share donut - built ONLY from the per-hospital counts the
+    // server decrypted for this request. Nothing here is modelled or assumed.
+    const bd = r.breakdown || [];
+    const bdTotal = bd.reduce((s, b) => s + b.count, 0) || r.total || 1;
+    let acc = 0;
+    const stops = [];
+    const donutLegend = bd.map((b, i) => {
+      const pctNum = (b.count / bdTotal) * 100;
+      const color = SERIES[i % SERIES.length];
+      const start = acc; acc += pctNum;
+      stops.push(color + ' ' + start.toFixed(2) + '% ' + acc.toFixed(2) + '%');
+      return { name: b.hospital, countFmt: b.count.toLocaleString(), pctFmt: pctNum.toFixed(1) + '%', color: color };
+    });
+    if (!stops.length) stops.push(P.signal + ' 0% 100%');
+    const donutGradient = 'conic-gradient(' + stops.join(',') + ')';
+    const top = bd.slice().sort((a, b) => b.count - a.count)[0];
+
+    const nHosp = bd.length || 1;
+    const kpis = [
+      { label: 'REPORTING HOSPITALS', value: String(nHosp),
+        sub: bd.length ? 'contributing encrypted counts' : 'national aggregate only', delay: '0.06s' },
+      { label: 'LARGEST SHARE', value: top ? ((top.count / bdTotal) * 100).toFixed(0) + '%' : '100%',
+        sub: top ? top.hospital : 'across the network', delay: '0.12s' },
+      { label: 'AVG PER HOSPITAL', value: Math.round(r.total / nHosp).toLocaleString(),
+        sub: 'cases, mean across reporting nodes', delay: '0.18s' },
+    ];
+
+    const dl = r.diagnosis.toLowerCase();
+    return {
+      kpis: kpis,
+      donutGradient: donutGradient,
+      donutLegend: donutLegend,
+      donutCaption: 'How the national ' + dl + ' total splits across reporting hospitals.',
+      donutAria: 'Donut chart of ' + dl + ' cases by hospital: ' + donutLegend.map((l) => l.name + ' ' + l.pctFmt).join(', '),
+      insightAsOf: this.asOfLabel(),
+    };
+  }
+
+  brandTokens() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? { brand: '#2FC0BC', brandSoft: 'rgba(47,192,188,0.12)', brandBorder: 'rgba(47,192,188,0.34)', brandRing: 'rgba(47,192,188,0.30)',
+          brandGlow: 'rgba(47,192,188,0.22)', liftShadow: 'rgba(0,0,0,0.45)', progressTrack: 'rgba(255,255,255,0.08)',
+          gridLine: 'rgba(255,255,255,0.08)',
+          panelBg: 'linear-gradient(135deg,#004C4F 0%,#00696B 55%,#008080 100%)', panelBorder: 'rgba(95,211,208,0.34)' }
+      : { brand: '#008080', brandSoft: 'rgba(0,128,128,0.08)', brandBorder: 'rgba(0,128,128,0.28)', brandRing: 'rgba(0,128,128,0.32)',
+          brandGlow: 'rgba(0,128,128,0.18)', liftShadow: 'rgba(17,24,39,0.16)', progressTrack: 'rgba(17,24,39,0.07)',
+          gridLine: 'rgba(17,24,39,0.07)',
+          panelBg: 'linear-gradient(135deg,#00595C 0%,#007377 52%,#008D8A 100%)', panelBorder: 'rgba(0,128,128,0.4)' };
+  }
+
+  renderVals() {
+    try { document.body.style.background = this.state.theme === 'dark' ? '#0a0a0f' : '#eef1f5'; } catch (err) {}
+    const P = this.palette();
+    const theme = this.state.theme;
+    const r = this.state.result;
+    // The network reports ~50 conditions, not the handful this page was first
+    // built against, so the selector is a searchable list rather than one
+    // pill per disease - 50 pills wrapped to eight rows and buried the report.
+    const allDiag = this.state.diagnoses || [];
+    const q = (this.state.diagFilter || '').trim().toLowerCase();
+    const filtered = q ? allDiag.filter((d) => d.toLowerCase().indexOf(q) !== -1) : allDiag;
+    const diagOptions = filtered.map((d) => ({ value: d, label: d }));
+    let diagCountLabel;
+    if (!allDiag.length) diagCountLabel = '';
+    else if (!q) diagCountLabel = allDiag.length + ' conditions reported across the network';
+    else if (!filtered.length) diagCountLabel = 'No condition matches "' + q + '" - clear the search to see all ' + allDiag.length + '.';
+    else diagCountLabel = filtered.length + ' of ' + allDiag.length + ' conditions match "' + q + '"';
+    return {
+      ...this.glass(),
+      ...this.brandTokens(),
+      toTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+      isDark: theme === 'dark',
+      isLight: theme === 'light',
+      text: P.text, mist: P.mist, cardBg: P.cardBg, cardBorder: P.cardBorder,
+      signal: P.signal, amber: P.amber, alert: P.alert,
+      trackBg: theme === 'dark' ? 'rgba(255,255,255,0.10)' : 'rgba(17,24,39,0.08)',
+      vitalCardBg: theme === 'dark' ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0.6)',
+      iconTint: theme === 'dark' ? 'rgba(255,255,255,0.07)' : 'rgba(17,24,39,0.05)',
+      healthyBand: theme === 'dark' ? 'rgba(47,192,188,0.20)' : 'rgba(0,128,128,0.16)',
+      healthyChip: theme === 'dark' ? 'rgba(47,192,188,0.45)' : 'rgba(0,128,128,0.35)',
+      dotRing: theme === 'dark' ? '#131820' : '#ffffff',
+      bgSrc: 'assets/tp-globe-background.html?theme=' + theme,
+      menuSrc: 'assets/tp-menu.html?theme=' + theme + '&active=1',
+      doLogout: () => {
+        this.audit('LOGOUT', 'Logged out');
+        if (window.MEDIGATE_AUTH) window.MEDIGATE_AUTH.endSession();
+        else { try { localStorage.removeItem('fltp_api_key'); } catch (err) {} }
+        window.location.href = 'Third Party Signup.dc.html';
+      },
+      toggleTheme: () => {
+        const nt = theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('fltp_theme', nt); } catch (err) {}
+        this.audit('ACTIVITY', 'Switched to ' + nt + ' theme');
+        this.setState({ theme: nt });
+      },
+      noKey: this.state.noKey,
+      diagFilter: this.state.diagFilter,
+      onDiagFilter: (e) => {
+        const v = e.target.value;
+        const nq = v.trim().toLowerCase();
+        const matches = nq ? allDiag.filter((d) => d.toLowerCase().indexOf(nq) !== -1) : allDiag;
+        // keep the <select> on a valid option when the filter excludes the
+        // current pick, otherwise it renders blank
+        const keep = matches.indexOf(this.state.diagnosis) !== -1;
+        this.setState({ diagFilter: v, diagnosis: keep ? this.state.diagnosis : (matches[0] || '') });
+      },
+      diagnosis: this.state.diagnosis,
+      diagOptions: diagOptions,
+      diagCountLabel: diagCountLabel,
+      onDiagPick: (e) => {
+        const v = e.target.value;
+        this.setState({ diagnosis: v });
+        this.getReport(v);
+      },
+      breakdown: this.state.breakdown,
+      onBreakdown: (e) => {
+        const v = e.target.checked;
+        this.setState({ breakdown: v });
+        this.getReport(this.state.diagnosis, v);
+      },
+      reportMsg: this.state.reportMsg,
+      reportColor: this.state.reportType === 'error' ? P.alert : (this.state.reportType === 'ok' ? P.signal : P.mist),
+      hasResult: !!r,
+      resultTitle: r ? r.diagnosis + ' National Report' : '',
+      nationalTotal: r ? r.total.toLocaleString() : '',
+      showBreakdown: !!(r && r.breakdown.length),
+      downloadCsv: () => this.downloadCsv(),
+      downloadPdf: () => this.downloadPdf(),
+      liveLabel: this.state.live ? '● LIVE' : '● OFFLINE',
+      liveColor: this.state.live ? P.signal : P.mist,
+      ...this.chartVals(P, theme),
+    };
+  }
+}
+</script>
+</body>
+</html>

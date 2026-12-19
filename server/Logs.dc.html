@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;}
+    a{color:#008080;text-decoration:none;}
+    a:hover{color:#04585C;}
+    @keyframes rise{from{opacity:0;transform:translateY(20px) scale(0.985);}to{opacity:1;transform:none;}}
+    @keyframes slidein{from{opacity:0;transform:translateX(-14px);}to{opacity:1;transform:none;}}
+    @keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(0,128,128,0.30);}50%{box-shadow:0 0 0 14px rgba(0,128,128,0);}}
+    @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+    @keyframes spinslow{to{transform:rotate(360deg);}}
+    @keyframes sheenpass{0%{transform:translateX(-120%) skewX(-18deg);}55%,100%{transform:translateX(320%) skewX(-18deg);}}
+    @keyframes railflow{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+    *{-webkit-font-smoothing:antialiased;}
+    ::selection{background:rgba(0,128,128,0.22);}
+    ::-webkit-scrollbar{width:11px;height:11px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(0,128,128,0.32);border-radius:99px;border:3px solid transparent;background-clip:content-box;}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(0,128,128,0.58);background-clip:content-box;}
+    input::placeholder{color:#8a939e;}
+    input:focus{outline:none;}
+    @keyframes fadein{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
+  </style>
+</helmet>
+
+<div data-screen-label="Logs" style="position:relative;min-height:100vh;background:{{ pageBg }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:{{ text }};">
+
+  
+
+  <div style="position:relative;z-index:1;padding:28px 40px 72px;display:flex;flex-direction:column;gap:26px;pointer-events:none;max-width:1400px;margin:0 auto;">
+
+    <header style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:4px;">
+      <div style="display:flex;align-items:center;gap:14px;pointer-events:auto;">
+        <div style="display:flex;align-items:center;justify-content:center;width:78px;height:78px;flex-shrink:0;">
+          <img src="assets/medigate-logo.png" alt="MEDIGATE" style="width:78px;height:78px;object-fit:contain;display:block;border-radius:50%;background:{{ logoPlate }};">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;animation:slidein 0.6s cubic-bezier(0.2,0.8,0.25,1) both;">
+          <h1 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:25px;font-weight:700;letter-spacing:3.4px;line-height:1;color:{{ text }};">MEDIGATE</h1>
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span style="display:block;width:20px;height:2px;border-radius:2px;background:{{ brand }};"></span>
+            <span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:{{ mist }};white-space:nowrap;">Central Server</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1;display:flex;justify-content:center;pointer-events:auto;min-width:320px;">
+        <iframe src="{{ menuSrc }}" ref="{{ menuRef }}" onLoad="{{ onMenuLoad }}" title="menu" scrolling="no" style="width:560px;height:76px;border:none;background:transparent;"></iframe>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;pointer-events:auto;">
+        
+        <button onClick="{{ toggleTheme }}" title="Toggle light / dark" style="width:38px;height:38px;border-radius:50%;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform 0.4s cubic-bezier(0.2,0.8,0.25,1),border-color 0.3s ease,color 0.3s ease,box-shadow 0.3s ease;" style-hover="border-color:{{ brand }};color:{{ brand }};transform:rotate(-24deg) scale(1.1);box-shadow:0 8px 22px rgba(0,128,128,0.24);">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          </sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </sc-if>
+        </button>
+        <button onClick="{{ logout }}" title="Log out" style="height:38px;padding:0 15px;border-radius:999px;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:1px;font-weight:600;font-family:inherit;transition:border-color 0.3s ease,color 0.3s ease,box-shadow 0.3s ease;" style-hover="border-color:#D2545B;color:#D2545B;box-shadow:0 8px 22px rgba(210,84,91,0.18);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+          LOGOUT
+        </button>
+      </div>
+    </header>
+
+    <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:32px 34px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;">
+      <div style="position:absolute;inset:0;border-radius:24px;pointer-events:none;background:{{ glassSheen }};"></div>
+      <div style="position:relative;">
+
+      <h2 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:600;">Logs</h2>
+      <div style="color:{{ mist }};font-size:13px;margin-top:4px;margin-bottom:16px;">{{ countLabel }}</div>
+
+      <div style="display:flex;gap:9px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+          <button onClick="{{ t.select }}" style="display:flex;align-items:center;gap:9px;border:1px solid {{ t.border }};border-radius:999px;padding:9px 17px;background:{{ t.bg }};color:{{ t.color }};cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:0.9px;text-transform:uppercase;transition:border-color 0.3s ease,color 0.3s ease,background 0.3s ease;" style-hover="border-color:{{ brand }};">
+            <span>{{ t.label }}</span>
+            <span style="font-size:11px;font-weight:600;letter-spacing:0;border-radius:999px;padding:2px 8px;background:{{ t.pillBg }};color:{{ t.pillColor }};">{{ t.count }}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="color:{{ mist }};font-size:12.5px;line-height:1.6;margin-bottom:14px;">{{ tabHint }}</div>
+
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:6px;">
+        <div style="flex:1;display:flex;align-items:center;gap:9px;border:1px solid {{ cardBorder }};border-radius:10px;padding:10px 14px;background:{{ inputBg }};">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:{{ mist }};flex-shrink:0;"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input type="text" placeholder="Search logs by message or service..." value="{{ query }}" onChange="{{ onQuery }}" style="flex:1;border:none;background:transparent;color:{{ text }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;padding:0;">
+        </div>
+        <button onClick="{{ cycleFilter }}" title="Filter by level" style="display:flex;align-items:center;gap:7px;border:1px solid {{ filterBorder }};border-radius:10px;padding:10px 13px;background:{{ inputBg }};color:{{ filterColor }};cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;" style-hover="border-color:{{ mist }};">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+          <span>{{ filterLabel }}</span>
+        </button>
+        <button onClick="{{ openClear }}" title="Clear all logs (password required)" style="display:flex;align-items:center;gap:7px;border:1px solid {{ cardBorder }};border-radius:10px;padding:10px 13px;background:{{ inputBg }};color:{{ mist }};cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;" style-hover="border-color:#D2545B;color:#D2545B;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+          <span>CLEAR</span>
+        </button>
+      </div>
+
+      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+        <div style="color:{{ mist }};font-size:13px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;padding:24px 4px;">No logs match your search.</div>
+      </sc-if>
+
+      <div style="display:flex;flex-direction:column;">
+        <sc-for list="{{ logs }}" as="l" hint-placeholder-count="8">
+          <div style="border-bottom:1px solid {{ rowLine }};">
+            <div onClick="{{ l.toggle }}" style="display:grid;grid-template-columns:24px 84px 110px 150px 1fr 70px 70px;gap:10px;align-items:center;padding:16px 10px;cursor:pointer;border-radius:10px;transition:background 0.3s ease,transform 0.3s ease;" style-hover="background:{{ rowHover }};transform:translateX(3px);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:{{ mist }};transform:rotate({{ l.chev }});transition:transform 0.15s ease;"><path d="m6 9 6 6 6-6"></path></svg>
+              <span style="justify-self:start;font-size:12px;font-weight:600;color:{{ l.levelColor }};background:{{ l.levelBg }};border-radius:7px;padding:3px 10px;">{{ l.level }}</span>
+              <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;color:{{ mist }};">{{ l.time }}</span>
+              <span style="font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ l.service }}</span>
+              <span style="font-size:13.5px;color:{{ msgColor }};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ l.message }}</span>
+              <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;font-weight:600;color:{{ l.statusColor }};text-align:center;">{{ l.status }}</span>
+              <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;color:{{ mist }};text-align:right;">{{ l.duration }}</span>
+            </div>
+            <sc-if value="{{ l.expanded }}" hint-placeholder-val="{{ false }}">
+              <div style="margin:0 4px 14px 34px;padding:14px 16px;border:1px solid {{ cardBorder }};border-radius:10px;background:{{ inputBg }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.7;color:{{ text }};animation:fadein 0.2s ease;white-space:pre-wrap;">{{ l.detail }}</div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;justify-content:center;margin-top:16px;">
+          <button onClick="{{ toggleShowAll }}" style="display:flex;align-items:center;gap:8px;font-size:13px;border-radius:999px;padding:9px 20px;cursor:pointer;border:1px solid {{ cardBorder }};background:{{ inputBg }};color:{{ text }};" style-hover="border-color:{{ mist }};">
+            <span>{{ moreLabel }}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate({{ moreChev }});transition:transform 0.15s ease;"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+      </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ showClear }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.55);pointer-events:auto;">
+      <form onSubmit="{{ confirmClear }}" style="width:390px;max-width:calc(100vw - 48px);padding:28px 26px;border-radius:22px;background:{{ glassBg }};border:1px solid {{ glassBorder }};box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;">
+        <div style="position:absolute;inset:0;border-radius:22px;pointer-events:none;background:{{ glassSheen }};"></div>
+        <div style="position:relative;display:flex;flex-direction:column;gap:15px;">
+
+          <div style="display:flex;align-items:center;gap:10px;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D2545B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+            <h3 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;font-weight:600;color:{{ text }};">Clear all logs?</h3>
+          </div>
+
+          <div style="color:{{ mist }};font-size:12.5px;line-height:1.6;">{{ clearWarn }}</div>
+
+          <input type="password" autocomplete="off" placeholder="Admin password" value="{{ clearPass }}" onChange="{{ onClearPass }}" style="width:100%;box-sizing:border-box;background:{{ inputBg }};border:1px solid {{ cardBorder }};border-radius:10px;color:{{ text }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;padding:12px 14px;" style-focus="border-color:#0FA3A3;box-shadow:0 0 0 3px rgba(15,163,163,0.15);">
+
+          <sc-if value="{{ clearErr }}" hint-placeholder-val="{{ false }}">
+            <div style="color:#D2545B;font-size:12px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">{{ clearErr }}</div>
+          </sc-if>
+
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:2px;">
+            <button type="button" onClick="{{ cancelClear }}" style="border:1px solid {{ cardBorder }};border-radius:10px;padding:10px 18px;background:{{ inputBg }};color:{{ text }};cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;" style-hover="border-color:{{ mist }};">Cancel</button>
+            <button type="submit" disabled="{{ clearing }}" style="border:1px solid #D2545B;border-radius:10px;padding:10px 18px;background:rgba(210,84,91,0.14);color:#D2545B;cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:600;opacity:{{ clearOpacity }};" style-hover="background:rgba(210,84,91,0.24);">{{ clearBtnLabel }}</button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:5;background:{{ glassBg }};border:1px solid {{ glassBorder }};box-shadow:{{ glassShadow }};color:{{ text }};border-radius:20px;padding:9px 18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;animation:fadein 0.3s ease;">{{ toast }}</div>
+  </sc-if>
+</div>
+<footer style="position:relative;z-index:1;pointer-events:auto;padding:24px 40px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:{{ mist }};background:{{ glassBg }};border-top:1px solid {{ glassBorder }};">
+  <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite;"></span>
+  <span style="letter-spacing:0.2px;">© 2026 <strong style="font-weight:700;letter-spacing:2px;color:{{ brand }};">MEDIGATE</strong> · Federated Learning EHR Network · All rights reserved.</span>
+  <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite reverse;"></span>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;serverUrl&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;http://127.0.0.1:9000&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Data&quot;}
+}">
+class Component extends DCLogic {
+  state = {
+    theme: 'light',
+    live: false,
+    toast: '',
+    query: '',
+    levelFilter: 'All',
+    tab: 'rounds',
+    events: null,
+    expandedId: null,
+    showAll: false,
+    showClear: false,
+    clearPass: '',
+    clearErr: '',
+    clearing: false,
+  };
+
+  get SERVER() {
+    // Served over http(s) (e.g. via Tailscale from another device): talk
+    // to the same host that served this page. Opened as a local file
+    // (double-click): fall back to the configured/default server URL.
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') return window.location.origin;
+    return this.props.serverUrl ?? 'http://127.0.0.1:9000';
+  }
+
+  menuRef = React.createRef();
+
+  componentDidMount() {
+    this._onMsg = (e) => {
+      const nav = e.data && e.data.flNav;
+      if (!nav) return;
+      if (nav === 'dashboard') window.location.href = 'Dashboard.dc.html';
+      else if (nav === 'request') window.location.href = 'Request.dc.html';
+      else if (nav === 'audit') window.location.href = 'Audit.dc.html';
+      else if (nav === 'analytics') window.location.href = 'Analytics.dc.html';
+    };
+    window.addEventListener('message', this._onMsg);
+    this.initShared('Logs');
+    this.refresh();
+    this.refreshPending();
+    this._poll = setInterval(() => this.refresh(), 4000);
+    this._pendPoll = setInterval(() => this.refreshPending(), 6000);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('message', this._onMsg);
+    this.teardownShared();
+    clearInterval(this._poll);
+    clearInterval(this._pendPoll);
+    clearTimeout(this._toastT);
+  }
+
+  showToast(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => this.setState({ toast: '' }), 2500);
+  }
+
+  pushCount(n) {
+    if (typeof n === 'number') this._pending = n;
+    const w = this.menuRef.current && this.menuRef.current.contentWindow;
+    if (w) w.postMessage({ flRequestCount: this._pending || 0 }, '*');
+  }
+
+  async refreshPending() {
+    let key = '';
+    try { key = localStorage.getItem('flehr_admin_key') || ''; } catch (err) {}
+    if (key) {
+      try {
+        const res = await fetch(this.SERVER + '/admin/requests', { headers: { 'X-API-Key': key } });
+        if (res.ok) {
+          const data = await res.json();
+          this.pushCount((data.requests || []).filter((r) => r.status === 'PENDING' && !r.internal).length);
+          return;
+        }
+      } catch (err) {}
+    }
+    let stored = null;
+    try { stored = localStorage.getItem('flehr_pending_count'); } catch (err) {}
+    this.pushCount(stored != null ? (parseInt(stored, 10) || 0) : 0);
+  }
+
+  // ---- shared: audit trail, global theme, 5-min idle logout ----
+  audit(type, detail) {
+    try {
+      const a = JSON.parse(localStorage.getItem('flehr_audit') || '[]');
+      a.unshift({ t: Date.now(), type: type, detail: detail });
+      localStorage.setItem('flehr_audit', JSON.stringify(a.slice(0, 500)));
+    } catch (err) {}
+  }
+
+  closeSession(reason) {
+    try {
+      const s = JSON.parse(localStorage.getItem('flehr_sessions') || '[]');
+      if (s.length && !s[0].out) { s[0].out = Date.now(); s[0].reason = reason; }
+      localStorage.setItem('flehr_sessions', JSON.stringify(s));
+    } catch (err) {}
+  }
+
+  doLogout() {
+    clearInterval(this._idleTimer);
+    this.closeSession('LOGOUT');
+    this.audit('LOGOUT', 'Signed out');
+    try { localStorage.removeItem('flehr_auth'); } catch (err) {}
+    window.location.href = 'Login.dc.html';
+  }
+
+  autoLogout() {
+    clearInterval(this._idleTimer);
+    this.closeSession('AUTO LOGOUT');
+    this.audit('LOGOUT', 'Automatically signed out after 5 minutes of inactivity');
+    try { localStorage.removeItem('flehr_auth'); } catch (err) {}
+    window.location.href = 'Login.dc.html';
+  }
+
+  initShared(pageName) {
+    let authed = false;
+    try { authed = localStorage.getItem('flehr_auth') === '1'; } catch (err) {}
+    if (!authed) { window.location.replace('Login.dc.html'); return; }
+    let th = 'light';
+    try { th = localStorage.getItem('flehr_theme') || 'light'; } catch (err) {}
+    if (th !== this.state.theme) this.setState({ theme: th });
+    this._onStorage = (e) => { if (e.key === 'flehr_theme' && e.newValue) this.setState({ theme: e.newValue }); };
+    window.addEventListener('storage', this._onStorage);
+    this.audit('ACTIVITY', 'Opened ' + pageName + ' page');
+    this._idleAt = Date.now();
+    this._idleReset = () => { this._idleAt = Date.now(); };
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.addEventListener(ev, this._idleReset, { passive: true }));
+    this._idleTimer = setInterval(() => { if (Date.now() - this._idleAt > 300000) this.autoLogout(); }, 5000);
+  }
+
+  teardownShared() {
+    window.removeEventListener('storage', this._onStorage);
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.removeEventListener(ev, this._idleReset));
+    clearInterval(this._idleTimer);
+  }
+
+  // Training-round traffic vs everything else. Round activity is the
+  // hospital submit -> CTI scan -> risk index -> aggregate cycle; the rest
+  // is portal, admin and email traffic that used to be interleaved with it.
+  categoryFor(type) {
+    if (type === 'cti_alert' || type === 'auth_failed') return 'cti';
+    const rounds = [
+      'submission', 'cti_clean', 'risk_index', 'trust_score',
+      'aggregation', 'diagnosis_stats', 'session_started',
+    ];
+    return rounds.includes(type) ? 'rounds' : 'system';
+  }
+
+  levelFor(type) {
+    if (type === 'cti_alert') return 'Error';
+    if (type === 'disease_report' || type === 'third_party_model_request') return 'Warning';
+    return 'Info';
+  }
+
+  adminKey() {
+    try { return localStorage.getItem('flehr_admin_key') || ''; } catch (err) { return ''; }
+  }
+
+  async refresh() {
+    try {
+      const res = await fetch(this.SERVER + '/dashboard/activity', { headers: { 'X-API-Key': this.adminKey() } });
+      const data = await res.json();
+      const events = (data.events || []).map((ev, i) => ({
+        id: 'live-' + i + '-' + ev.timestamp,
+        // The server tags every event with its stream; categoryFor is only a
+        // fallback for an older server build that doesn't send one yet.
+        category: ev.category || this.categoryFor(ev.type),
+        level: this.levelFor(ev.type),
+        time: ev.timestamp,
+        // Display-only rename: the server still records trust_score exactly
+        // as before, we just label it Risk Index in the UI.
+        service: (ev.type === 'trust_score' ? 'risk-index' : (ev.type || 'server').replace(/_/g, '-')),
+        message: (ev.message || '').replace(/trust score/gi, 'risk index'),
+        status: this.levelFor(ev.type) === 'Error' ? 'alert' : 'ok',
+        duration: '',
+      }));
+      this.setState({ live: true, events: events });
+    } catch (err) {
+      if (!this.state.live) this.setState({ live: false });
+    }
+  }
+
+  // ---- clear logs (admin password required) ----
+  // The password is never checked here in the browser. It is sent to the
+  // central server as the X-API-Key header, and the server compares it to
+  // ADMIN_API_KEY. If someone edits this page in DevTools they still get a
+  // 401, because the real check happens server-side.
+  async doClear() {
+    if (this.state.clearing) return;
+    const pass = (this.state.clearPass || '').trim();
+    if (!pass) {
+      this.setState({ clearErr: 'Enter the admin password to continue' });
+      return;
+    }
+    this.setState({ clearing: true, clearErr: '' });
+    try {
+      const res = await fetch(this.SERVER + '/admin/clear-logs', {
+        method: 'POST',
+        headers: { 'X-API-Key': pass },
+      });
+      if (res.status === 401) {
+        this.audit('SECURITY', 'Failed log-clear attempt - incorrect password');
+        this.setState({ clearing: false, clearPass: '', clearErr: 'Incorrect password' });
+        return;
+      }
+      if (!res.ok) {
+        this.setState({ clearing: false, clearErr: 'Server refused the request (' + res.status + ')' });
+        return;
+      }
+      const data = await res.json();
+      const n = data.entries_removed || 0;
+      this.audit('ACTIVITY', 'Cleared activity logs (' + n + ' entries removed)');
+      this.setState({
+        clearing: false, showClear: false, clearPass: '', clearErr: '',
+        expandedId: null, showAll: false, query: '',
+      });
+      this.showToast('Logs cleared - ' + n + ' entries removed');
+      this.refresh();
+    } catch (err) {
+      this.setState({ clearing: false, clearErr: 'Could not reach the central server' });
+    }
+  }
+
+  glass() {
+    const dark = this.state.theme === 'dark';
+    return {
+      glassBg: dark ? '#13131A' : '#FFFFFF',
+      glassBorder: dark ? 'rgba(255,255,255,0.13)' : 'rgba(0,128,128,0.14)',
+      glassShadow: dark
+        ? '0 30px 70px rgba(0,0,0,0.55)'
+        : '0 10px 28px rgba(12,46,49,0.07), 0 1px 3px rgba(12,46,49,0.05)',
+      glassSheen: 'none',
+    };
+  }
+
+  palette() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? {
+          pageBg: '#0a0a0f', text: '#E8EDF2', mist: '#9BAAB5',
+          cardBg: 'rgba(10,12,16,0.55)', cardBorder: 'rgba(255,255,255,0.09)',
+          inputBg: 'rgba(255,255,255,0.05)',
+          rowLine: 'rgba(255,255,255,0.09)', rowHover: 'rgba(255,255,255,0.05)',
+          msg: '#C3CCD4', gridColor: 'rgba(255,255,255,0.10)',
+          brand: '#2FC0BC', brandSoft: 'rgba(47,192,188,0.12)', brandDeep: '#5FD3D0',
+          signal: '#3FD9A4', alert: '#FF6B75', amber: '#F0AE4E', blue: '#5FB3E0',
+          logoHalo: 'radial-gradient(circle, rgba(47,192,188,0.30) 0%, rgba(47,192,188,0) 70%)',
+          logoPlate: 'rgba(255,255,255,0.95)',
+          brandWash: 'radial-gradient(120% 90% at 8% -20%, rgba(47,192,188,0.14) 0%, rgba(47,192,188,0.04) 45%, rgba(47,192,188,0) 78%), radial-gradient(110% 85% at 104% 115%, rgba(47,192,188,0.10) 0%, rgba(47,192,188,0.03) 48%, rgba(47,192,188,0) 80%)',
+          cardHover: '0 22px 48px rgba(0,0,0,0.50), 0 0 0 1px rgba(47,192,188,0.34)',
+          railGrad: 'linear-gradient(90deg, rgba(47,192,188,0) 0%, rgba(47,192,188,0.7) 50%, rgba(47,192,188,0) 100%)',
+        }
+      : {
+          pageBg: '#FFFFFF', text: '#0C2E31', mist: '#5D8184',
+          cardBg: 'rgba(255,255,255,0.74)', cardBorder: 'rgba(0,128,128,0.16)',
+          inputBg: 'rgba(255,255,255,0.86)',
+          rowLine: 'rgba(0,128,128,0.12)', rowHover: 'rgba(0,128,128,0.05)',
+          msg: '#41666A', gridColor: 'rgba(0,128,128,0.16)',
+          brand: '#008080', brandSoft: 'rgba(0,128,128,0.10)', brandDeep: '#04585C',
+          signal: '#0E9E6E', alert: '#D2545B', amber: '#C0821F', blue: '#2F7FB5',
+          logoHalo: 'radial-gradient(circle, rgba(0,128,128,0.22) 0%, rgba(0,128,128,0) 70%)',
+          logoPlate: 'rgba(255,255,255,0.72)',
+          brandWash: 'radial-gradient(120% 90% at 8% -20%, rgba(0,128,128,0.15) 0%, rgba(0,128,128,0.045) 45%, rgba(0,128,128,0) 78%), radial-gradient(110% 85% at 104% 115%, rgba(0,128,128,0.11) 0%, rgba(0,128,128,0.03) 48%, rgba(0,128,128,0) 80%)',
+          cardHover: '0 18px 40px rgba(12,46,49,0.13), 0 0 0 1px rgba(0,128,128,0.28)',
+          railGrad: 'linear-gradient(90deg, rgba(0,128,128,0) 0%, rgba(0,128,128,0.55) 50%, rgba(0,128,128,0) 100%)',
+        };
+  }
+
+  renderVals() {
+    try { document.body.style.background = this.state.theme === 'dark' ? '#0a0a0f' : '#FFFFFF'; } catch (err) {}
+    const P = this.palette();
+    const theme = this.state.theme;
+    const every = this.state.events || [];
+    const tab = this.state.tab;
+    const all = every.filter((l) => (l.category || 'system') === tab);
+    const q = this.state.query.trim().toLowerCase();
+    const lf = this.state.levelFilter;
+
+    const filtered = all.filter((l) => {
+      if (lf !== 'All' && l.level !== lf) return false;
+      if (q && !((l.message || '').toLowerCase().includes(q) || (l.service || '').toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    const levelColors = { Info: P.blue, Warning: P.amber, Error: P.alert };
+    const PAGE = 10;
+    const hasMore = filtered.length > PAGE;
+    const shown = this.state.showAll ? filtered : filtered.slice(0, PAGE);
+    const logs = shown.map((l) => {
+      const lc = levelColors[l.level] || P.mist;
+      let sc = P.mist;
+      const st = String(l.status || '');
+      if (/^2/.test(st) || st === 'ok') sc = P.signal;
+      else if (/^[45]/.test(st) || st === 'alert') sc = P.alert;
+      else if (st === 'warning' || st === 'pending') sc = P.amber;
+      const expanded = this.state.expandedId === l.id;
+      return {
+        level: l.level, time: l.time, service: l.service, message: l.message,
+        status: st || '-', duration: l.duration || '-',
+        levelColor: lc, levelBg: lc + '22', statusColor: sc,
+        expanded: expanded,
+        chev: expanded ? '180deg' : '0deg',
+        toggle: () => this.setState({ expandedId: expanded ? null : l.id }),
+        detail: 'level:    ' + l.level + '\nservice:  ' + l.service + '\ntime:     ' + l.time + '\nstatus:   ' + (st || '-') + '\nduration: ' + (l.duration || '-') + '\nmessage:  ' + l.message,
+      };
+    });
+
+    return {
+      isDark: theme === 'dark',
+      isLight: theme === 'light',
+      pageBg: P.pageBg, brand: P.brand, brandSoft: P.brandSoft, brandDeep: P.brandDeep,
+      brandSoftLine: P.cardBorder, logoHalo: P.logoHalo, logoPlate: P.logoPlate, brandWash: P.brandWash,
+      cardHover: P.cardHover, railGrad: P.railGrad,
+      ...this.glass(),
+      text: P.text, mist: P.mist, cardBg: P.cardBg, cardBorder: P.cardBorder,
+      inputBg: P.inputBg, rowLine: P.rowLine, rowHover: P.rowHover, msgColor: P.msg,
+      bgSrc: 'assets/grid-background.html?theme=' + theme + '&hidetoggle=1',
+      menuSrc: 'assets/menu.html?theme=' + theme + '&active=2',
+      logoSrc: 'assets/server-logo.html?theme=' + theme,
+      menuRef: this.menuRef,
+      onMenuLoad: () => this.pushCount(),
+      liveLabel: this.state.live ? '● LIVE' : '○ DISCONNECTED',
+      liveColor: this.state.live ? P.signal : P.alert,
+      logout: () => this.doLogout(),
+      toggleTheme: () => {
+        const nt = theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('flehr_theme', nt); } catch (err) {}
+        this.audit('ACTIVITY', 'Switched to ' + nt + ' theme');
+        this.setState({ theme: nt });
+      },
+      toast: this.state.toast,
+      query: this.state.query,
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      cycleFilter: () => {
+        const order = ['All', 'Info', 'Warning', 'Error'];
+        const next = order[(order.indexOf(lf) + 1) % order.length];
+        this.setState({ levelFilter: next });
+      },
+      filterLabel: lf.toUpperCase(),
+      filterColor: lf === 'All' ? P.mist : (levelColors[lf] || P.mist),
+      filterBorder: lf === 'All' ? P.cardBorder : (levelColors[lf] || P.cardBorder),
+      countLabel: logs.length + ' of ' + all.length + ' ' + (tab === 'rounds' ? 'round' : tab === 'cti' ? 'flagged' : 'system') + ' entries · ' + every.length + ' total',
+      tabs: ['rounds', 'cti', 'system'].map((key) => {
+        const label = key === 'rounds' ? 'Training rounds' : key === 'cti' ? 'CTI flags' : 'System activity';
+        const count = every.filter((l) => (l.category || 'system') === key).length;
+        const on = tab === key;
+        const accent = key === 'cti' && count > 0 ? P.alert : P.brand;
+        const accentSoft = key === 'cti' && count > 0 ? P.alert + '1F' : P.brandSoft;
+        return {
+          label: label,
+          count: count,
+          border: on ? accent : P.cardBorder,
+          bg: on ? accentSoft : P.inputBg,
+          color: on ? accent : P.mist,
+          pillBg: on ? accent : accentSoft,
+          pillColor: on ? '#FFFFFF' : (key === 'cti' && count > 0 ? P.alert : P.mist),
+          select: () => this.setState({ tab: key, expandedId: null, showAll: false }),
+        };
+      }),
+      tabHint: tab === 'rounds'
+        ? 'Submissions, clean CTI scans, risk index results and round aggregation - the federated training cycle only.'
+        : tab === 'cti'
+          ? 'Threats the CTI module flagged: poisoned or oversized submissions, and failed hospital authentication.'
+          : 'Sign-ups, approvals, revocations, portal sessions, emails, disease reports and admin actions.',
+      logs: logs,
+      empty: logs.length === 0,
+      hasMore: hasMore,
+      moreLabel: this.state.showAll ? 'Show less' : 'Show ' + (filtered.length - PAGE) + ' more',
+      moreChev: this.state.showAll ? '180deg' : '0deg',
+      toggleShowAll: () => this.setState({ showAll: !this.state.showAll }),
+
+      // ---- clear logs modal ----
+      showClear: this.state.showClear,
+      clearPass: this.state.clearPass,
+      clearErr: this.state.clearErr,
+      clearing: this.state.clearing,
+      clearOpacity: this.state.clearing ? '0.6' : '1',
+      clearBtnLabel: this.state.clearing ? 'Clearing...' : 'Clear logs',
+      clearWarn: 'This permanently removes all ' + every.length + ' entries from the live activity feed - both tabs. Training history, risk index results and CTI alerts in the database are not affected. Enter the admin password to confirm.',
+      openClear: () => this.setState({ showClear: true, clearPass: '', clearErr: '' }),
+      cancelClear: () => this.setState({ showClear: false, clearPass: '', clearErr: '' }),
+      onClearPass: (e) => this.setState({ clearPass: e.target.value, clearErr: '' }),
+      confirmClear: (e) => { e.preventDefault(); this.doClear(); },
+    };
+  }
+}
+</script>
+</body>
+</html>

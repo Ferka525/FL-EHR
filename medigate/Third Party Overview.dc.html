@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#0a0a0f;}
+    a{color:#008080;text-decoration:none;}
+    a:hover{color:#00A9A5;}
+    @keyframes fadein{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes barfill{from{width:0;}}
+    @keyframes growcol{from{height:0;}}
+    @keyframes cardin{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+    @keyframes ringpulse{0%,100%{transform:scale(1);opacity:0.55;}50%{transform:scale(1.07);opacity:0.18;}}
+    @keyframes sheen{0%{transform:translateX(-120%);}55%,100%{transform:translateX(320%);}}
+    @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+    @keyframes underline{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+  </style>
+  <script src="./auth-guard.js" data-page="Overview"></script>
+</helmet>
+
+<div data-screen-label="Third Party Overview" style="position:relative;min-height:100vh;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:{{ text }};">
+
+  <div style="position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:{{ progressTrack }};pointer-events:none;">
+    <div id="mg-progress" style="height:100%;width:0%;background:linear-gradient(90deg,#008080,#00B3AE 60%,#7FD8D4);box-shadow:0 0 12px rgba(0,128,128,0.6);position:relative;overflow:hidden;">
+      <div style="position:absolute;inset:0;width:60px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.85),rgba(255,255,255,0));animation:sheen 2.6s ease-in-out infinite;"></div>
+    </div>
+  </div>
+
+  <iframe src="{{ bgSrc }}" title="background" style="position:fixed;inset:0;width:100vw;height:100vh;border:none;display:block;z-index:0;"></iframe>
+
+  <div style="position:relative;z-index:1;padding:20px clamp(14px,3vw,32px) 70px;display:flex;flex-direction:column;gap:20px;pointer-events:none;max-width:1400px;margin:0 auto;">
+
+    <header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;pointer-events:auto;">
+        <div style="position:relative;width:84px;height:84px;flex-shrink:0;transition:transform 0.35s cubic-bezier(0.2,0.8,0.3,1);" style-hover="transform:rotate(-6deg) scale(1.05);">
+          <div style="position:absolute;inset:-6px;border-radius:50%;border:1px solid {{ brandRing }};animation:ringpulse 4.5s ease-in-out infinite;"></div>
+          <img src="assets/medigate-logo.png" alt="MEDIGATE logo" style="width:84px;height:84px;object-fit:contain;display:block;position:relative;">
+        </div>
+        <div>
+          <h1 style="margin:0;font-family:'Sora',sans-serif;letter-spacing:-0.3px;font-size:22px;font-weight:600;">MEDIGATE</h1>
+          <div style="font-family:'Sora',sans-serif;font-size:10px;color:{{ brand }};font-weight:600;letter-spacing:1.3px;margin-top:4px;">NO DATA LEAVES. THE KNOWLEDGE DOES.</div>
+        </div>
+      </div>
+
+      <div style="flex:1;display:flex;justify-content:center;pointer-events:auto;min-width:min(320px,100%);">
+        <iframe src="{{ menuSrc }}" title="menu" scrolling="no" style="width:560px;max-width:100%;height:76px;border:none;background:transparent;"></iframe>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;pointer-events:auto;">
+        <button onClick="{{ toggleTheme }}" title="Toggle light / dark" style="width:38px;height:38px;border-radius:50%;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;transition:transform 0.3s ease,color 0.25s ease,border-color 0.25s ease;" style-hover="border-color:{{ brand }};color:{{ brand }};transform:rotate(25deg);">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          </sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </sc-if>
+        </button>
+        <button onClick="{{ doLogout }}" title="Log out" style="width:38px;height:38px;border-radius:50%;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;transition:transform 0.3s ease,color 0.25s ease,border-color 0.25s ease;" style-hover="border-color:{{ alert }};color:{{ alert }};">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;">
+
+      <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:18px 20px;backdrop-filter:blur(36px) saturate(210%);box-shadow:{{ glassShadow }};position:relative;overflow:hidden;animation:cardin 0.6s cubic-bezier(0.2,0.8,0.3,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+        <div style="color:{{ brand }};font-family:'Sora',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:1.6px;">CONNECTION</div>
+        <div style="font-family:'Sora',sans-serif;font-size:25px;font-weight:700;letter-spacing:-0.6px;margin-top:10px;color:{{ connColor }};animation:pulse 2s ease infinite;">{{ connLabel }}</div>
+        <div style="color:{{ mist }};font-size:12px;margin-top:5px;">{{ connDetail }}</div>
+      </div>
+
+      <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:18px 20px;backdrop-filter:blur(36px) saturate(210%);box-shadow:{{ glassShadow }};position:relative;overflow:hidden;animation:cardin 0.6s cubic-bezier(0.2,0.8,0.3,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+        <div style="color:{{ brand }};font-family:'Sora',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:1.6px;">DATA POLICY</div>
+        <div style="font-size:14px;line-height:1.55;margin-top:8px;">National totals are decrypted server-side. Per-hospital breakdowns are only decrypted when you explicitly request them.</div>
+        <a href="Third Party Policy.dc.html" style="display:inline-flex;align-items:center;gap:7px;font-family:'Sora',sans-serif;font-size:12px;font-weight:600;margin-top:12px;border:1px solid {{ brandBorder }};background:{{ brandSoft }};border-radius:999px;padding:8px 14px;transition:background 0.25s ease,color 0.25s ease;">Read our full privacy policy <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:18px 20px;backdrop-filter:blur(36px) saturate(210%);box-shadow:{{ glassShadow }};position:relative;overflow:hidden;animation:cardin 0.6s cubic-bezier(0.2,0.8,0.3,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+        <div style="color:{{ brand }};font-family:'Sora',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:1.6px;">DIAGNOSES AVAILABLE</div>
+        <div style="font-family:'Sora',sans-serif;font-size:25px;font-weight:700;letter-spacing:-0.6px;margin-top:10px;">{{ diagCount }}</div>
+        <div style="color:{{ mist }};font-size:12px;margin-top:5px;">currently reported by hospitals</div>
+      </div>
+    </div>
+
+    <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:20px 22px;backdrop-filter:blur(36px) saturate(210%);box-shadow:{{ glassShadow }};position:relative;overflow:hidden;animation:cardin 0.6s cubic-bezier(0.2,0.8,0.3,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#008080,#00B3AE,rgba(0,128,128,0));"></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;position:relative;">
+        <h2 style="margin:0 0 12px;font-family:'Sora',sans-serif;letter-spacing:-0.3px;font-size:15px;font-weight:600;">National Overview - Top Diagnoses</h2>
+        
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(20px,3vw,28px);align-items:center;position:relative;">
+        <div style="display:flex;align-items:flex-end;gap:14px;padding-top:6px;">
+          <sc-for list="{{ topList }}" as="d" hint-placeholder-count="6">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;" title="{{ d.tip }}">
+              <div style="font-size:12.5px;font-weight:600;">{{ d.totalFmt }}</div>
+              <div style="width:100%;max-width:54px;height:{{ d.hpx }};border-radius:8px 8px 3px 3px;background:{{ d.barColor }};margin-top:6px;animation:growcol 0.9s cubic-bezier(0.2,0.8,0.3,1) both;animation-delay:{{ d.delay }};"></div>
+              <div style="font-family:'Sora',sans-serif;font-size:11.5px;font-weight:600;color:{{ text }};margin-top:9px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;">{{ d.name }}</div>
+              <div style="font-size:10.5px;color:{{ mist }};margin-top:2px;">{{ d.pct }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <div style="position:relative;width:min(240px,60vw);aspect-ratio:1;display:flex;align-items:center;justify-content:center;">
+            <div style="position:absolute;inset:0;border-radius:50%;border:1.5px dashed {{ brandRing }};animation:spin 34s linear infinite;"></div>
+            <div style="position:absolute;inset:22px;border-radius:50%;background:radial-gradient(circle,{{ brandGlow }} 0%,rgba(0,128,128,0) 72%);"></div>
+            <img src="assets/ghana-flag.png" alt="Ghana flag" style="width:76%;height:76%;object-fit:contain;display:block;position:relative;filter:drop-shadow(0 18px 30px rgba(0,0,0,0.35));">
+          </div>
+          <div style="text-align:center;">
+            <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:600;letter-spacing:-0.2px;">Republic of Ghana</div>
+            <div style="color:{{ mist }};font-size:12px;margin-top:3px;">National aggregate · {{ caseTotalFmt }} reported cases</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<footer style="position:relative;z-index:1;pointer-events:auto;margin-top:0;padding:22px clamp(14px,3vw,32px);text-align:center;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;color:{{ mist }};background:{{ glassBg }};border-top:1px solid {{ glassBorder }};backdrop-filter:blur(36px) saturate(210%);">© 2026 MEDIGATE | No Data Leaves. The Knowledge Does. | All Rights Reserved. · <a href="Third Party Team.dc.html">Team &amp; Contact</a> · <a href="Third Party Policy.dc.html">Privacy Policy</a></footer>
+<button id="mg-fab" onClick="{{ toTop }}" title="Back to top" style="position:fixed;right:22px;bottom:22px;z-index:20;width:46px;height:46px;border-radius:50%;border:1px solid {{ brandBorder }};background:{{ brand }};color:#ffffff;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,128,128,0.42);padding:0;transition:transform 0.25s ease,box-shadow 0.25s ease;" style-hover="transform:translateY(-4px);box-shadow:0 20px 38px rgba(0,128,128,0.55);">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;serverUrl&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;http://central-server.tail0e87af.ts.net:9000&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Data&quot;}
+}">
+class Component extends DCLogic {
+  state = {
+    theme: 'light',
+    live: false,
+    connected: false,
+    email: '',
+    diagnoses: null,
+    totals: null,
+  };
+
+  get SERVER() {
+    // ?server=http://100.124.89.63:9000 overrides the default. MagicDNS has
+    // to be enabled on the tailnet AND the server laptop actually named
+    // 'central-server' for the hostname below to resolve; the override is the
+    // escape hatch if it does not, without re-editing five files.
+    try {
+      const q = new URL(window.location.href).searchParams.get('server');
+      if (q) return q.replace(/\/+$/, '');
+    } catch (err) {}
+    return this.props.serverUrl ?? 'http://central-server.tail0e87af.ts.net:9000';
+  }
+
+  componentDidMount() {
+    this._mgScroll = () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+      const bar = document.getElementById('mg-progress');
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      const fab = document.getElementById('mg-fab');
+      if (fab) fab.style.display = pct > 6 ? 'flex' : 'none';
+    };
+    window.addEventListener('scroll', this._mgScroll, { passive: true });
+    this._mgScroll();
+    this._onMsg = (e) => {
+      const nav = e.data && e.data.flNav;
+      if (!nav || nav === 'overview') return;
+      const map = { reports: 'Third Party Reports.dc.html', team: 'Third Party Team.dc.html', policy: 'Third Party Policy.dc.html' };
+      if (map[nav]) window.location.href = map[nav];
+    };
+    window.addEventListener('message', this._onMsg);
+    this.initShared('Overview');
+    this.refresh();
+    this._poll = setInterval(() => this.refresh(), 6000);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._mgScroll);
+    window.removeEventListener('message', this._onMsg);
+    this.teardownShared();
+    clearInterval(this._poll);
+  }
+
+  audit(type, detail) {
+    // Local copy (this browser only - kept as an offline fallback).
+    try {
+      const a = JSON.parse(localStorage.getItem('fltp_audit') || '[]');
+      let email = '', name = '';
+      try {
+        if (window.MEDIGATE_IDENTITY && window.MEDIGATE_IDENTITY.email) { email = window.MEDIGATE_IDENTITY.email; name = window.MEDIGATE_IDENTITY.name || ''; }
+        else if (localStorage.getItem('fltp_id_src') === 'server') { email = localStorage.getItem('fltp_email') || ''; name = localStorage.getItem('fltp_name') || ''; }
+      } catch (err) {}
+      a.unshift({ t: Date.now(), type: type, detail: detail, email: email || 'unknown', name: name });
+      localStorage.setItem('fltp_audit', JSON.stringify(a.slice(0, 500)));
+    } catch (err) {}
+    // Server copy - THIS is what the admin Audit page actually reads.
+    // localStorage never crosses machine boundaries, so every event is
+    // also reported to the central server. Identity is derived from the
+    // API key server-side; before sign-in there is no key, so pre-login
+    // events stay local by design.
+    try {
+      const key = localStorage.getItem('fltp_api_key') || '';
+      if (key) {
+        fetch(this.SERVER + '/portal-activity/event', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-API-Key': key, 'X-Session-Token': (localStorage.getItem('fltp_session_token') || '') },
+          body: JSON.stringify({ type: type, detail: detail, page: this._pageName || '' })
+        }).catch(() => {});
+      }
+    } catch (err) {}
+  }
+
+  initShared(pageName) {
+    this._pageName = pageName;
+    let th = 'light';
+    try { th = localStorage.getItem('fltp_theme') || 'light'; } catch (err) {}
+    if (th !== this.state.theme) this.setState({ theme: th });
+    this._onStorage = (e) => { if (e.key === 'fltp_theme' && e.newValue) this.setState({ theme: e.newValue }); };
+    window.addEventListener('storage', this._onStorage);
+    // The auth guard confirms with the server which account this API key belongs
+    // to and announces it here, so the connection card can correct itself.
+    this._onIdentity = (e) => { if (e.detail && e.detail.email) this.setState({ email: e.detail.email }); };
+    window.addEventListener('mg-identity', this._onIdentity);
+    this.audit('ACTIVITY', 'Opened ' + pageName + ' page');
+    this._beat = () => {
+      try {
+        const email = (window.MEDIGATE_AUTH && window.MEDIGATE_AUTH.email && window.MEDIGATE_AUTH.email()) || 'Unknown user';
+        const p = JSON.parse(localStorage.getItem('fltp_presence') || '{}');
+        p[email] = { page: pageName, last: Date.now() };
+        localStorage.setItem('fltp_presence', JSON.stringify(p));
+      } catch (err) {}
+      // Heartbeat to the central server so the admin's Audit page can
+      // show who is on the portal RIGHT NOW, across machines.
+      try {
+        const key = localStorage.getItem('fltp_api_key') || '';
+        if (key) {
+          fetch(this.SERVER + '/portal-activity/heartbeat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-API-Key': key, 'X-Session-Token': (localStorage.getItem('fltp_session_token') || '') },
+            body: JSON.stringify({ page: pageName })
+          }).catch(() => {});
+        }
+      } catch (err) {}
+    };
+    this._beat();
+    this._beatT = setInterval(this._beat, 10000);
+    this._idleReset = () => { this._lastActive = Date.now(); };
+    this._lastActive = Date.now();
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.addEventListener(ev, this._idleReset));
+    this._idleT = setInterval(() => {
+      let key = '';
+      try { key = localStorage.getItem('fltp_api_key') || ''; } catch (err) {}
+      if (!key) return;
+      if (Date.now() - this._lastActive > 5 * 60 * 1000) {
+        this.audit('LOGOUT', 'Auto-logout after 5 minutes of inactivity');
+        if (window.MEDIGATE_AUTH) window.MEDIGATE_AUTH.endSession();
+        else { try { localStorage.removeItem('fltp_api_key'); } catch (err) {} }
+        window.location.href = 'Third Party Signup.dc.html';
+      }
+    }, 5000);
+  }
+
+  teardownShared() {
+    window.removeEventListener('storage', this._onStorage);
+    window.removeEventListener('mg-identity', this._onIdentity);
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.removeEventListener(ev, this._idleReset));
+    clearInterval(this._idleT);
+    clearInterval(this._beatT);
+  }
+
+  key() {
+    try { return localStorage.getItem('fltp_api_key') || ''; } catch (err) { return ''; }
+  }
+
+  async refresh() {
+    const key = this.key();
+    let email = '';
+    // window.MEDIGATE_IDENTITY is the server's answer for this API key, so it
+    // wins over anything cached in this browser by an earlier account.
+    try { email = (window.MEDIGATE_IDENTITY && window.MEDIGATE_IDENTITY.email) || (localStorage.getItem('fltp_id_src') === 'server' ? (localStorage.getItem('fltp_email') || '') : ''); } catch (err) {}
+    if (email !== this.state.email) this.setState({ email: email });
+    if (!key) { this.setState({ connected: false, connReason: 'No API key - sign in via the Signup page' }); return; }
+    try {
+      const res = await fetch(this.SERVER + '/available-diagnoses', { headers: { 'X-API-Key': key } });
+      if (!res.ok) {
+        const why = res.status === 401 ? 'API key rejected by server' : 'Server error (HTTP ' + res.status + ')';
+        this.setState({ connected: false, live: false, connReason: why });
+        return;
+      }
+      const data = await res.json();
+      let totals = null;
+      try {
+        const r2 = await fetch(this.SERVER + '/disease-report', { headers: { 'X-API-Key': key } });
+        if (r2.ok) {
+          const d2 = await r2.json();
+          totals = Object.entries(d2.national_totals || {}).map(([name, total]) => ({ name, total })).sort((a, b) => b.total - a.total).slice(0, 10);
+        }
+      } catch (err) {}
+      this.setState({ connected: true, live: true, diagnoses: data.diagnoses || [], totals: totals, connReason: '' });
+    } catch (err) {
+      this.setState({ connected: false, live: false, connReason: 'Server unreachable at ' + this.SERVER });
+    }
+  }
+
+  glass() {
+    const dark = this.state.theme === 'dark';
+    return {
+      glassBg: dark
+        ? 'linear-gradient(120deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 35%, rgba(255,255,255,0.02) 60%, rgba(255,255,255,0.10) 100%)'
+        : 'linear-gradient(120deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.40) 40%, rgba(255,255,255,0.30) 65%, rgba(255,255,255,0.60) 100%)',
+      glassBorder: dark ? 'rgba(255,255,255,0.30)' : 'rgba(255,255,255,0.95)',
+      glassShadow: dark
+        ? 'inset 0 1.5px 1px rgba(255,255,255,0.40), inset 0 -1px 1px rgba(255,255,255,0.14), inset 1.5px 0 1px rgba(255,255,255,0.18), inset -1.5px 0 1px rgba(255,255,255,0.12), inset 0 18px 30px -18px rgba(255,255,255,0.18), 0 30px 70px rgba(0,0,0,0.55)'
+        : 'inset 0 1.5px 1px rgba(255,255,255,1), inset 0 -1px 1px rgba(255,255,255,0.65), inset 1.5px 0 1px rgba(255,255,255,0.85), inset -1.5px 0 1px rgba(255,255,255,0.6), 0 30px 70px rgba(17,24,39,0.18)',
+      glassSheen: dark
+        ? 'radial-gradient(140% 70% at 12% -8%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 55%), radial-gradient(120% 55% at 88% 112%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 55%)'
+        : 'radial-gradient(140% 70% at 12% -8%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0) 55%), radial-gradient(120% 55% at 88% 112%, rgba(255,255,255,0.40) 0%, rgba(255,255,255,0) 55%)',
+    };
+  }
+
+  palette() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? { text: '#E8EDF2', mist: '#93A1AD', cardBg: 'rgba(10,12,16,0.55)', cardBorder: 'rgba(255,255,255,0.09)', signal: '#2FC0BC', alert: '#FF5C5C', amber: '#FFB454' }
+      : { text: '#111827', mist: '#6b7280', cardBg: 'rgba(255,255,255,0.72)', cardBorder: 'rgba(17,24,39,0.1)', signal: '#008080', alert: '#E5484D', amber: '#D97706' };
+  }
+
+  brandTokens() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? { brand: '#2FC0BC', brandSoft: 'rgba(47,192,188,0.12)', brandBorder: 'rgba(47,192,188,0.34)', brandRing: 'rgba(47,192,188,0.30)',
+          brandGlow: 'rgba(47,192,188,0.22)', liftShadow: 'rgba(0,0,0,0.45)', progressTrack: 'rgba(255,255,255,0.08)',
+          panelBg: 'linear-gradient(135deg,#004C4F 0%,#00696B 55%,#008080 100%)', panelBorder: 'rgba(95,211,208,0.34)' }
+      : { brand: '#008080', brandSoft: 'rgba(0,128,128,0.08)', brandBorder: 'rgba(0,128,128,0.28)', brandRing: 'rgba(0,128,128,0.32)',
+          brandGlow: 'rgba(0,128,128,0.18)', liftShadow: 'rgba(17,24,39,0.16)', progressTrack: 'rgba(17,24,39,0.07)',
+          panelBg: 'linear-gradient(135deg,#00595C 0%,#007377 52%,#008D8A 100%)', panelBorder: 'rgba(0,128,128,0.4)' };
+  }
+
+  renderVals() {
+    try { document.body.style.background = this.state.theme === 'dark' ? '#0a0a0f' : '#eef1f5'; } catch (err) {}
+    const P = this.palette();
+    const theme = this.state.theme;
+    // Live figures only. When we are not connected, or connected with
+    // nothing submitted yet, the surface goes empty and says so - it never
+    // stands in a sample dataset that a viewer could mistake for real.
+    const totals = (this.state.connected && this.state.totals && this.state.totals.length)
+      ? this.state.totals
+      : [];
+    const maxTotal = Math.max.apply(null, totals.map((d) => d.total)) || 1;
+    const HOTSPOTS = [
+      { region: 'NORTHERN - TAMALE', cx: 200, cy: 145 },
+      { region: 'ASHANTI - KUMASI', cx: 185, cy: 375 },
+      { region: 'GREATER ACCRA - ACCRA', cx: 285, cy: 435 },
+      { region: 'WESTERN - TAKORADI', cx: 150, cy: 455 },
+      { region: 'VOLTA - HO', cx: 305, cy: 370 },
+      { region: 'UPPER EAST - BOLGATANGA', cx: 232, cy: 55 },
+      { region: 'BONO - SUNYANI', cx: 125, cy: 300 },
+      { region: 'CENTRAL - CAPE COAST', cx: 220, cy: 452 },
+    ];
+    const spots = totals.slice(0, 8).map((d, i) => {
+      const h = HOTSPOTS[i % HOTSPOTS.length];
+      const r = 11 + Math.round((d.total / maxTotal) * 15);
+      return { num: String(i + 1), cx: h.cx, cy: h.cy, r: r, halo: r + 10, ty: h.cy + 4, name: d.name, region: h.region, total: d.total };
+    });
+    const connected = this.state.connected;
+    return {
+      ...this.glass(),
+      ...this.brandTokens(),
+      toTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+      isDark: theme === 'dark',
+      isLight: theme === 'light',
+      text: P.text, mist: P.mist, cardBg: P.cardBg, cardBorder: P.cardBorder,
+      signal: P.signal, amber: P.amber,
+      bgSrc: 'assets/tp-globe-background.html?theme=' + theme,
+      menuSrc: 'assets/tp-menu.html?theme=' + theme,
+      logoSrc: 'assets/tp-globe-background.html?theme=' + theme + '&logo=1',
+      alert: P.alert,
+      doLogout: () => {
+        this.audit('LOGOUT', 'Logged out');
+        // Releases the key's single session server-side too, so the next
+        // machine can sign in cleanly.
+        if (window.MEDIGATE_AUTH) window.MEDIGATE_AUTH.endSession();
+        else { try { localStorage.removeItem('fltp_api_key'); } catch (err) {} }
+        window.location.href = 'Third Party Signup.dc.html';
+      },
+      toggleTheme: () => {
+        const nt = theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('fltp_theme', nt); } catch (err) {}
+        this.audit('ACTIVITY', 'Switched to ' + nt + ' theme');
+        this.setState({ theme: nt });
+      },
+      connLabel: connected ? 'CONNECTED' : 'NOT CONNECTED',
+      connColor: connected ? P.signal : P.amber,
+      connDetail: connected ? (this.state.email || 'API key verified') : (this.state.connReason || ''),
+      diagCount: this.state.diagnoses ? String(this.state.diagnoses.length) : '-',
+      liveLabel: connected
+        ? (totals.length ? '● LIVE' : '● LIVE - no diagnosis data submitted yet')
+        : '◌ NOT CONNECTED - no data',
+      liveColor: connected ? P.signal : P.amber,
+      spots: spots,
+      trackBg: theme === 'dark' ? 'rgba(255,255,255,0.10)' : 'rgba(17,24,39,0.08)',
+      caseTotalFmt: totals.reduce((s, d) => s + d.total, 0).toLocaleString(),
+      topList: totals.slice(0, 8).map((d, i) => {
+        const sum = totals.reduce((s, x) => s + x.total, 0) || 1;
+        const pct = ((d.total / sum) * 100).toFixed(1) + '%';
+        return {
+          name: d.name,
+          totalFmt: d.total.toLocaleString(),
+          pct: pct,
+          hpx: Math.max(8, Math.round((d.total / maxTotal) * 170)) + 'px',
+          delay: (i * 0.08).toFixed(2) + 's',
+          tip: d.name + ' - ' + d.total.toLocaleString() + ' cases (' + pct + ' of national total)',
+          barColor: (theme === 'dark'
+            ? ['#2FC0BC', '#7AA2F7', '#FFB454', '#BB9AF7', '#5FB4D9', '#FF9E64', '#FF5C5C', '#93A1AD']
+            : ['#008080', '#3B82F6', '#D97706', '#7C3AED', '#0E7490', '#EA580C', '#E5484D', '#6b7280'])[i % 8],
+        };
+      }),
+      markerLabels: React.createElement('g', { key: 'ml' }, spots.map((s) =>
+        React.createElement('text', {
+          key: s.num, x: s.cx, y: s.ty, textAnchor: 'middle',
+          fontSize: 12, fontWeight: 600, fontFamily: "'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif", fill: '#0a0a0f'
+        }, s.num)
+      )),
+      mapFill: theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(17,24,39,0.06)',
+      mapStroke: theme === 'dark' ? 'rgba(255,255,255,0.35)' : 'rgba(17,24,39,0.30)',
+    };
+  }
+}
+</script>
+</body>
+</html>

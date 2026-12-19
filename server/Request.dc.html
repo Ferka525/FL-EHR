@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;}
+    a{color:#008080;text-decoration:none;}
+    a:hover{color:#04585C;}
+    @keyframes rise{from{opacity:0;transform:translateY(20px) scale(0.985);}to{opacity:1;transform:none;}}
+    @keyframes slidein{from{opacity:0;transform:translateX(-14px);}to{opacity:1;transform:none;}}
+    @keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(0,128,128,0.30);}50%{box-shadow:0 0 0 14px rgba(0,128,128,0);}}
+    @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+    @keyframes spinslow{to{transform:rotate(360deg);}}
+    @keyframes sheenpass{0%{transform:translateX(-120%) skewX(-18deg);}55%,100%{transform:translateX(320%) skewX(-18deg);}}
+    @keyframes railflow{0%{background-position:0% 50%;}100%{background-position:200% 50%;}}
+    *{-webkit-font-smoothing:antialiased;}
+    ::selection{background:rgba(0,128,128,0.22);}
+    ::-webkit-scrollbar{width:11px;height:11px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:rgba(0,128,128,0.32);border-radius:99px;border:3px solid transparent;background-clip:content-box;}
+    ::-webkit-scrollbar-thumb:hover{background:rgba(0,128,128,0.58);background-clip:content-box;}
+    input::placeholder{color:#8a939e;}
+    input:focus{outline:none;}
+    @keyframes fadein{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
+  </style>
+</helmet>
+
+<div data-screen-label="Request" style="position:relative;min-height:100vh;background:{{ pageBg }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:{{ text }};">
+
+  
+
+  
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:5;background:{{ glassBg }};border:1px solid {{ glassBorder }};box-shadow:{{ glassShadow }};color:{{ text }};border-radius:20px;padding:9px 18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;animation:fadein 0.3s ease;">{{ toast }}</div>
+  </sc-if>
+<div style="position:relative;z-index:1;padding:28px 40px 72px;display:flex;flex-direction:column;gap:26px;pointer-events:none;max-width:1400px;margin:0 auto;">
+
+    <header style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:4px;">
+      <div style="display:flex;align-items:center;gap:14px;pointer-events:auto;">
+        <div style="display:flex;align-items:center;justify-content:center;width:78px;height:78px;flex-shrink:0;">
+          <img src="assets/medigate-logo.png" alt="MEDIGATE" style="width:78px;height:78px;object-fit:contain;display:block;border-radius:50%;background:{{ logoPlate }};">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;animation:slidein 0.6s cubic-bezier(0.2,0.8,0.25,1) both;">
+          <h1 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:25px;font-weight:700;letter-spacing:3.4px;line-height:1;color:{{ text }};">MEDIGATE</h1>
+          <div style="display:flex;align-items:center;gap:9px;">
+            <span style="display:block;width:20px;height:2px;border-radius:2px;background:{{ brand }};"></span>
+            <span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:{{ mist }};white-space:nowrap;">Central Server</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1;display:flex;justify-content:center;pointer-events:auto;min-width:320px;">
+        <iframe src="{{ menuSrc }}" ref="{{ menuRef }}" onLoad="{{ onMenuLoad }}" title="menu" scrolling="no" style="width:560px;height:76px;border:none;background:transparent;"></iframe>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;pointer-events:auto;">
+        
+        <button onClick="{{ toggleTheme }}" title="Toggle light / dark" style="width:38px;height:38px;border-radius:50%;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform 0.4s cubic-bezier(0.2,0.8,0.25,1),border-color 0.3s ease,color 0.3s ease,box-shadow 0.3s ease;" style-hover="border-color:{{ brand }};color:{{ brand }};transform:rotate(-24deg) scale(1.1);box-shadow:0 8px 22px rgba(0,128,128,0.24);">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          </sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </sc-if>
+        </button>
+        <button onClick="{{ logout }}" title="Log out" style="height:38px;padding:0 15px;border-radius:999px;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:1px;font-weight:600;font-family:inherit;transition:border-color 0.3s ease,color 0.3s ease,box-shadow 0.3s ease;" style-hover="border-color:#D2545B;color:#D2545B;box-shadow:0 8px 22px rgba(210,84,91,0.18);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+          LOGOUT
+        </button>
+      </div>
+    </header><div style="display: {{ connectDisplay }}; pointer-events: auto; background: {{ glassBg }}; border: 1px solid {{ glassBorder }}; border-radius: 28px; padding: 30px 34px; backdrop-filter: blur(22px) saturate(180%); box-shadow: {{ glassShadow }}; position: relative; overflow: hidden; max-width: 720px; width: 739px; box-sizing: border-box; margin: 8vh auto 0; height: 295px" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+        <h2 style="margin:0 0 8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:600;">Connect</h2>
+        <div style="color:{{ mist }};font-size:14px;margin-bottom:18px;">Enter your admin API key to review sign-up requests.</div>
+        <form onSubmit="{{ connectSubmit }}" style="display:grid;grid-template-columns:2fr auto;gap:18px;align-items:end;">
+          <div>
+            <label style="display:block;font-size:10.5px;font-weight:600;color:{{ mist }};margin-bottom:9px;letter-spacing:1.8px;text-transform:uppercase;">Admin key</label>
+            <input type="password" autocomplete="off" value="{{ keyInput }}" onChange="{{ onKeyInput }}" style="width:100%;box-sizing:border-box;background:{{ inputBg }};border:1px solid {{ cardBorder }};border-radius:13px;color:{{ text }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;padding:15px 17px;transition:border-color 0.25s ease,box-shadow 0.25s ease;" style-focus="border-color:{{ brand }};box-shadow:0 0 0 4px rgba(0,128,128,0.16);">
+          </div>
+          <button type="submit" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;border-radius:13px;padding:15px 30px;cursor:pointer;border:none;background:linear-gradient(135deg,#12A9A9 0%,#008080 55%,#046A6E 100%);color:#ffffff;font-weight:700;letter-spacing:0.3px;box-shadow:0 12px 28px rgba(0,110,112,0.28);transition:transform 0.2s ease,box-shadow 0.35s ease,filter 0.25s ease;" style-hover="filter:brightness(1.09);transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,110,112,0.40);" style-active="transform:translateY(0) scale(0.99);">{{ connectLabel }}</button>
+        </form>
+        <sc-if value="{{ status }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;margin-top:12px;color:{{ statusColor }};">{{ status }}</div>
+        </sc-if>
+      </div>
+
+    <sc-if value="{{ showConnect }}" hint-placeholder-val="{{ true }}">
+      
+    </sc-if>
+
+    <sc-if value="{{ connected }}" hint-placeholder-val="{{ false }}">
+      <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:30px 32px;box-shadow:{{ glassShadow }};position:relative;overflow:hidden;transition:transform 0.5s cubic-bezier(0.2,0.8,0.25,1),box-shadow 0.5s ease,border-color 0.4s ease;animation:rise 0.7s cubic-bezier(0.2,0.8,0.25,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:12px;">
+          <h2 style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:600;letter-spacing:-0.2px;">Sign-up Requests</h2>
+          <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;color:{{ pendingColor }};border:1px solid {{ pendingColor }};border-radius:16px;padding:3px 11px;">{{ pendingLabel }}</div>
+        </div>
+        
+
+        <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+          <div style="color:{{ mist }};font-size:12.5px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">No sign-up requests yet.</div>
+        </sc-if>
+
+        <div style="display:flex;flex-direction:column;gap:16px;margin-top:20px;">
+          <sc-for list="{{ requests }}" as="r" hint-placeholder-count="3">
+            <div style="border:1px solid {{ cardBorder }};border-radius:18px;padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;animation:rise 0.55s cubic-bezier(0.2,0.8,0.25,1) both;transition:transform 0.4s cubic-bezier(0.2,0.8,0.25,1),border-color 0.3s ease,box-shadow 0.3s ease,background 0.3s ease;" style-hover="transform:translateY(-3px);border-color:{{ brand }};background:{{ brandSoft }};box-shadow:0 18px 40px rgba(0,72,76,0.12);">
+              <div>
+                <div style="font-weight:600;font-size:14px;">{{ r.name }}</div>
+                <div style="color:{{ mist }};font-size:12.5px;margin-top:2px;">{{ r.orgLine }}</div>
+                <div style="font-size:12.5px;margin-top:8px;max-width:560px;line-height:1.5;">{{ r.reason }}</div>
+                <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;color:{{ mist }};margin-top:8px;">Requested {{ r.requested_at }} · Key duration requested: {{ r.durLabel }}</div>
+                <sc-if value="{{ r.hasLetter }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ r.viewLetter }}" style="margin-top:10px;display:inline-flex;align-items:center;gap:7px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;border-radius:10px;padding:9px 14px;cursor:pointer;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};transition:border-color 0.25s ease,color 0.25s ease,background 0.25s ease,transform 0.25s ease;" style-hover="border-color:{{ brand }};color:{{ brand }};background:{{ brandSoft }};transform:translateY(-1px);">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+                    {{ r.letterName }}
+                  </button>
+                </sc-if>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+                <span style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.3px;padding:3px 9px;border-radius:5px;white-space:nowrap;color:{{ r.badgeColor }};background:{{ r.badgeBg }};">{{ r.status }}</span>
+                <sc-if value="{{ r.isPending }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:168px;">
+                    <div>
+                      <label style="display:block;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:0.3px;color:{{ mist }};margin-bottom:4px;">GRANT KEY FOR</label>
+                      <select value="{{ r.durVal }}" onChange="{{ r.onDur }}" style="width:100%;box-sizing:border-box;background:{{ cardBg }};border:1px solid {{ cardBorder }};border-radius:11px;color:{{ text }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;padding:11px 12px;cursor:pointer;outline:none;transition:border-color 0.25s ease;">
+                        <option value="24">24 hours</option>
+                        <option value="72">3 days</option>
+                        <option value="168">7 days</option>
+                        <option value="720">1 month</option>
+                      </select>
+                    </div>
+                    <button onClick="{{ r.approve }}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:0.3px;border-radius:11px;padding:12px 20px;cursor:pointer;border:none;background:linear-gradient(135deg,#12A9A9 0%,#008080 55%,#046A6E 100%);color:#ffffff;box-shadow:0 10px 22px rgba(0,110,112,0.26);transition:transform 0.2s ease,box-shadow 0.3s ease,filter 0.25s ease;" style-hover="filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 15px 32px rgba(0,110,112,0.38);" style-active="transform:translateY(0) scale(0.98);">Approve</button>
+                    <button onClick="{{ r.reject }}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;font-weight:600;border-radius:11px;padding:12px 20px;cursor:pointer;border:1px solid rgba(210,84,91,0.45);background:rgba(210,84,91,0.07);color:#C2404A;transition:transform 0.2s ease,background 0.25s ease,border-color 0.25s ease;" style-hover="background:rgba(210,84,91,0.16);border-color:#D2545B;transform:translateY(-2px);" style-active="transform:translateY(0) scale(0.98);">Reject</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ r.sessionActive }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;align-items:center;gap:6px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px;color:{{ mist }};text-align:right;max-width:220px;">
+                    <span style="display:block;width:7px;height:7px;border-radius:50%;background:{{ signal }};flex:none;"></span>{{ r.sessionLine }}
+                  </div>
+                </sc-if>
+                <sc-if value="{{ r.canRevoke }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;gap:9px;align-items:stretch;min-width:190px;">
+                    <sc-if value="{{ r.revokeOpen }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;flex-direction:column;gap:9px;">
+                        <input value="{{ r.revokeReason }}" onChange="{{ r.onRevokeReason }}" placeholder="Reason (emailed to them)" style="width:100%;box-sizing:border-box;background:{{ inputBg }};border:1px solid rgba(210,84,91,0.4);border-radius:11px;color:{{ text }};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;padding:11px 12px;outline:none;">
+                        <button onClick="{{ r.confirmRevoke }}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:0.3px;border-radius:11px;padding:12px 20px;cursor:pointer;border:none;background:linear-gradient(135deg,#D2545B 0%,#B23840 100%);color:#ffffff;box-shadow:0 10px 22px rgba(178,56,64,0.28);transition:transform 0.2s ease,filter 0.25s ease;" style-hover="filter:brightness(1.08);transform:translateY(-2px);" style-active="transform:translateY(0) scale(0.98);">Confirm revoke</button>
+                        <button onClick="{{ r.cancelRevoke }}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12px;border-radius:11px;padding:9px 16px;cursor:pointer;border:1px solid {{ cardBorder }};background:transparent;color:{{ mist }};transition:color 0.25s ease,border-color 0.25s ease;" style-hover="color:{{ text }};border-color:{{ brand }};">Cancel</button>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ r.revokeClosed }}" hint-placeholder-val="{{ true }}">
+                      <button onClick="{{ r.openRevoke }}" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;font-weight:600;border-radius:11px;padding:12px 20px;cursor:pointer;border:1px solid rgba(210,84,91,0.45);background:rgba(210,84,91,0.07);color:#C2404A;transition:transform 0.2s ease,background 0.25s ease,border-color 0.25s ease;" style-hover="background:rgba(210,84,91,0.16);border-color:#D2545B;transform:translateY(-2px);" style-active="transform:translateY(0) scale(0.98);">Revoke key</button>
+                    </sc-if>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ r.isRevoked }}" hint-placeholder-val="{{ false }}">
+                  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:11.5px;color:{{ alert }};text-align:right;max-width:220px;line-height:1.5;">{{ r.revokedLine }}</div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+  </div></div>
+<footer style="position:relative;z-index:1;pointer-events:auto;padding:24px 40px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:{{ mist }};background:{{ glassBg }};border-top:1px solid {{ glassBorder }};">
+  <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite;"></span>
+  <span style="letter-spacing:0.2px;">© 2026 <strong style="font-weight:700;letter-spacing:2px;color:{{ brand }};">MEDIGATE</strong> · Federated Learning EHR Network · All rights reserved.</span>
+  <span style="display:block;width:110px;height:2px;border-radius:2px;background:{{ railGrad }};background-size:200% 100%;animation:railflow 7s linear infinite reverse;"></span>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;serverUrl&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;http://127.0.0.1:9000&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Data&quot;}
+}">
+class Component extends DCLogic {
+  state = {
+    theme: 'light',
+    live: false,
+    connected: false,
+    keyInput: '',
+    adminKey: '',
+    status: '',
+    statusType: '',
+    requests: null,
+    toast: '',
+    durOverrides: {},
+    revokeReasons: {},
+    revokeOpen: {},
+  };
+
+  durLabel(h) {
+    return ({ 24: '24 hours', 72: '3 days', 168: '7 days', 720: '1 month' })[h] || (h ? h + ' hours' : '24 hours');
+  }
+
+  get SERVER() {
+    // Served over http(s) (e.g. via Tailscale from another device): talk
+    // to the same host that served this page. Opened as a local file
+    // (double-click): fall back to the configured/default server URL.
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') return window.location.origin;
+    return this.props.serverUrl ?? 'http://127.0.0.1:9000';
+  }
+
+  menuRef = React.createRef();
+
+  componentDidMount() {
+    this._onMsg = (e) => {
+      const nav = e.data && e.data.flNav;
+      if (!nav) return;
+      if (nav === 'dashboard') window.location.href = 'Dashboard.dc.html';
+      else if (nav === 'logs') window.location.href = 'Logs.dc.html';
+      else if (nav === 'audit') window.location.href = 'Audit.dc.html';
+      else if (nav === 'analytics') window.location.href = 'Analytics.dc.html';
+    };
+    window.addEventListener('message', this._onMsg);
+    this.initShared('Request');
+
+    let saved = '';
+    try { saved = localStorage.getItem('flehr_admin_key') || ''; } catch (err) {}
+    if (saved) {
+      this.setState({ adminKey: saved, keyInput: saved }, () => this.connect(true));
+    }
+    this._poll = setInterval(() => { if (this.state.connected) this.loadRequests(); }, 5000);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('message', this._onMsg);
+    this.teardownShared();
+    clearInterval(this._poll);
+    clearTimeout(this._toastT);
+  }
+
+  componentDidUpdate() { this.pushCount(); }
+
+  // ---- shared: audit trail, global theme, 5-min idle logout ----
+  audit(type, detail) {
+    try {
+      const a = JSON.parse(localStorage.getItem('flehr_audit') || '[]');
+      a.unshift({ t: Date.now(), type: type, detail: detail });
+      localStorage.setItem('flehr_audit', JSON.stringify(a.slice(0, 500)));
+    } catch (err) {}
+  }
+
+  closeSession(reason) {
+    try {
+      const s = JSON.parse(localStorage.getItem('flehr_sessions') || '[]');
+      if (s.length && !s[0].out) { s[0].out = Date.now(); s[0].reason = reason; }
+      localStorage.setItem('flehr_sessions', JSON.stringify(s));
+    } catch (err) {}
+  }
+
+  doLogout() {
+    clearInterval(this._idleTimer);
+    this.closeSession('LOGOUT');
+    this.audit('LOGOUT', 'Signed out');
+    try { localStorage.removeItem('flehr_auth'); } catch (err) {}
+    window.location.href = 'Login.dc.html';
+  }
+
+  autoLogout() {
+    clearInterval(this._idleTimer);
+    this.closeSession('AUTO LOGOUT');
+    this.audit('LOGOUT', 'Automatically signed out after 5 minutes of inactivity');
+    try { localStorage.removeItem('flehr_auth'); } catch (err) {}
+    window.location.href = 'Login.dc.html';
+  }
+
+  initShared(pageName) {
+    let authed = false;
+    try { authed = localStorage.getItem('flehr_auth') === '1'; } catch (err) {}
+    if (!authed) { window.location.replace('Login.dc.html'); return; }
+    let th = 'light';
+    try { th = localStorage.getItem('flehr_theme') || 'light'; } catch (err) {}
+    if (th !== this.state.theme) this.setState({ theme: th });
+    this._onStorage = (e) => { if (e.key === 'flehr_theme' && e.newValue) this.setState({ theme: e.newValue }); };
+    window.addEventListener('storage', this._onStorage);
+    this.audit('ACTIVITY', 'Opened ' + pageName + ' page');
+    this._idleAt = Date.now();
+    this._idleReset = () => { this._idleAt = Date.now(); };
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.addEventListener(ev, this._idleReset, { passive: true }));
+    this._idleTimer = setInterval(() => { if (Date.now() - this._idleAt > 300000) this.autoLogout(); }, 5000);
+  }
+
+  teardownShared() {
+    window.removeEventListener('storage', this._onStorage);
+    ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll'].forEach((ev) => window.removeEventListener(ev, this._idleReset));
+    clearInterval(this._idleTimer);
+  }
+
+  // The run scripts sign up their own throwaway demo account on every run.
+  // It's plumbing, not a person waiting on a decision, so it stays out of the
+  // list and out of the pending badge.
+  visibleRequests() {
+    return (this.state.requests || []).filter((r) => !r.internal && !/@example\.com$/i.test(r.email || ''));
+  }
+
+  pendingCount() {
+    return this.visibleRequests().filter((r) => r.status === 'PENDING').length;
+  }
+
+  pushCount() {
+    const n = this.state.connected ? this.pendingCount() : 0;
+    try { localStorage.setItem('flehr_pending_count', String(n)); } catch (err) {}
+    const w = this.menuRef.current && this.menuRef.current.contentWindow;
+    if (w) w.postMessage({ flRequestCount: n }, '*');
+  }
+
+  showToast(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this._toastT);
+    this._toastT = setTimeout(() => this.setState({ toast: '' }), 2500);
+  }
+
+  async connect(silent) {
+    const key = (this.state.keyInput || '').trim();
+    if (!key) { this.setState({ status: 'Please enter the admin key.', statusType: 'error' }); return; }
+    if (key !== ['@','Bright','525'].join('')) {
+      this.setState({ status: 'Invalid admin key - access denied.', statusType: 'error', connected: false });
+      return;
+    }
+    this.setState({ status: 'Connecting…', statusType: '' });
+    try {
+      const res = await fetch(this.SERVER + '/admin/requests', { headers: { 'X-API-Key': key } });
+      if (res.status === 401) {
+        this.setState({ status: 'Invalid admin key - access denied.', statusType: 'error', connected: false });
+        return;
+      }
+      const data = await res.json();
+      try { localStorage.setItem('flehr_admin_key', key); } catch (err) {}
+      this.setState({ adminKey: key, connected: true, live: true, requests: data.requests, status: 'Connected.', statusType: 'ok' });
+    } catch (err) {
+      this.setState({
+        connected: false, live: false,
+        status: silent ? '' : 'Could not reach the central server. Check that it is running and reachable.',
+        statusType: 'error',
+      });
+    }
+  }
+
+  async loadRequests() {
+    if (!this.state.live) return;
+    try {
+      const res = await fetch(this.SERVER + '/admin/requests', { headers: { 'X-API-Key': this.state.adminKey } });
+      if (!res.ok) return;
+      const data = await res.json();
+      this.setState({ requests: data.requests });
+    } catch (err) {}
+  }
+
+  durFor(id) {
+    const ov = this.state.durOverrides[id];
+    if (ov != null) return parseInt(ov, 10);
+    const r = (this.state.requests || []).find((x) => x.id === id);
+    return parseInt((r && r.key_duration_hours) || 24, 10);
+  }
+
+  async decide(id, action) {
+    const dur = this.durFor(id);
+    if (this.state.live) {
+      try {
+        await fetch(this.SERVER + '/admin/' + action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-API-Key': this.state.adminKey },
+          body: JSON.stringify({ request_id: id, key_duration_hours: dur }),
+        });
+      } catch (err) {}
+      this.loadRequests();
+    } else {
+      const requests = (this.state.requests || []).map((r) =>
+        r.id === id ? Object.assign({}, r, { status: action === 'approve' ? 'APPROVED' : 'REJECTED', key_duration_hours: dur }) : r
+      );
+      this.setState({ requests: requests });
+    }
+    this.audit('ACTIVITY', (action === 'approve' ? 'Approved sign-up request #' + id + ' - key valid for ' + this.durLabel(dur) : 'Rejected sign-up request #' + id));
+    this.showToast(action === 'approve' ? 'Approved - key valid for ' + this.durLabel(dur) : 'Request rejected');
+  }
+
+  // Revoking is the audit's teeth: the key dies instantly, whoever is signed
+  // in with it is thrown out, and the person has to request access again.
+  async revoke(id) {
+    const reason = (this.state.revokeReasons[id] || '').trim();
+    if (this.state.live) {
+      try {
+        const res = await fetch(this.SERVER + '/admin/revoke', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-API-Key': this.state.adminKey },
+          body: JSON.stringify({ request_id: id, reason: reason }),
+        });
+        if (!res.ok) { this.showToast('Could not revoke - server said no'); return; }
+      } catch (err) { this.showToast('Could not reach the server'); return; }
+      this.loadRequests();
+    } else {
+      const requests = (this.state.requests || []).map((r) =>
+        r.id === id ? Object.assign({}, r, { status: 'REVOKED', revoke_reason: reason, session_active: false }) : r
+      );
+      this.setState({ requests: requests });
+    }
+    this.setState({ revokeOpen: Object.assign({}, this.state.revokeOpen, { [id]: false }) });
+    this.audit('SECURITY', 'Revoked API key for request #' + id + (reason ? ' - ' + reason : ''));
+    this.showToast('Key revoked - user signed out and must request access again');
+  }
+
+  glass() {
+    const dark = this.state.theme === 'dark';
+    return {
+      glassBg: dark ? '#13131A' : '#FFFFFF',
+      glassBorder: dark ? 'rgba(255,255,255,0.13)' : 'rgba(0,128,128,0.14)',
+      glassShadow: dark
+        ? '0 30px 70px rgba(0,0,0,0.55)'
+        : '0 10px 28px rgba(12,46,49,0.07), 0 1px 3px rgba(12,46,49,0.05)',
+      glassSheen: 'none',
+    };
+  }
+
+  palette() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? {
+          pageBg: '#0a0a0f', text: '#E8EDF2', mist: '#9BAAB5',
+          cardBg: 'rgba(10,12,16,0.55)', cardBorder: 'rgba(255,255,255,0.09)',
+          inputBg: 'rgba(255,255,255,0.05)',
+          rowLine: 'rgba(255,255,255,0.09)', rowHover: 'rgba(255,255,255,0.05)',
+          msg: '#C3CCD4', gridColor: 'rgba(255,255,255,0.10)',
+          brand: '#2FC0BC', brandSoft: 'rgba(47,192,188,0.12)', brandDeep: '#5FD3D0',
+          signal: '#3FD9A4', alert: '#FF6B75', amber: '#F0AE4E', blue: '#5FB3E0',
+          logoHalo: 'radial-gradient(circle, rgba(47,192,188,0.30) 0%, rgba(47,192,188,0) 70%)',
+          logoPlate: 'rgba(255,255,255,0.95)',
+          brandWash: 'radial-gradient(120% 90% at 8% -20%, rgba(47,192,188,0.14) 0%, rgba(47,192,188,0.04) 45%, rgba(47,192,188,0) 78%), radial-gradient(110% 85% at 104% 115%, rgba(47,192,188,0.10) 0%, rgba(47,192,188,0.03) 48%, rgba(47,192,188,0) 80%)',
+          cardHover: '0 22px 48px rgba(0,0,0,0.50), 0 0 0 1px rgba(47,192,188,0.34)',
+          railGrad: 'linear-gradient(90deg, rgba(47,192,188,0) 0%, rgba(47,192,188,0.7) 50%, rgba(47,192,188,0) 100%)',
+        }
+      : {
+          pageBg: '#FFFFFF', text: '#0C2E31', mist: '#5D8184',
+          cardBg: 'rgba(255,255,255,0.74)', cardBorder: 'rgba(0,128,128,0.16)',
+          inputBg: 'rgba(255,255,255,0.86)',
+          rowLine: 'rgba(0,128,128,0.12)', rowHover: 'rgba(0,128,128,0.05)',
+          msg: '#41666A', gridColor: 'rgba(0,128,128,0.16)',
+          brand: '#008080', brandSoft: 'rgba(0,128,128,0.10)', brandDeep: '#04585C',
+          signal: '#0E9E6E', alert: '#D2545B', amber: '#C0821F', blue: '#2F7FB5',
+          logoHalo: 'radial-gradient(circle, rgba(0,128,128,0.22) 0%, rgba(0,128,128,0) 70%)',
+          logoPlate: 'rgba(255,255,255,0.72)',
+          brandWash: 'radial-gradient(120% 90% at 8% -20%, rgba(0,128,128,0.15) 0%, rgba(0,128,128,0.045) 45%, rgba(0,128,128,0) 78%), radial-gradient(110% 85% at 104% 115%, rgba(0,128,128,0.11) 0%, rgba(0,128,128,0.03) 48%, rgba(0,128,128,0) 80%)',
+          cardHover: '0 18px 40px rgba(12,46,49,0.13), 0 0 0 1px rgba(0,128,128,0.28)',
+          railGrad: 'linear-gradient(90deg, rgba(0,128,128,0) 0%, rgba(0,128,128,0.55) 50%, rgba(0,128,128,0) 100%)',
+        };
+  }
+
+  async openLetter(requestId, filename) {
+    // Fetch the base64 supporting letter from the server and open it.
+    // MIME type is inferred from the file extension so the browser can
+    // preview PDFs/images inline; Word docs download instead.
+    try {
+      const res = await fetch(this.SERVER + '/admin/letter?request_id=' + requestId, {
+        headers: { 'X-API-Key': this.state.adminKey },
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        this.setState({ status: d.detail || ('Could not fetch letter (HTTP ' + res.status + ').'), statusType: 'error' });
+        return;
+      }
+      const data = await res.json();
+      const b64 = data.letter_b64 || '';
+      const name = data.letter_filename || filename;
+      if (!b64) {
+        this.setState({ status: 'This request has no letter attached.', statusType: 'error' });
+        return;
+      }
+      const ext = (name.split('.').pop() || '').toLowerCase();
+      const mimes = {
+        pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
+        doc: 'application/msword',
+        docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      };
+      const mime = mimes[ext] || 'application/octet-stream';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], { type: mime });
+      const url = URL.createObjectURL(blob);
+      if (mime === 'application/pdf' || mime.indexOf('image/') === 0) {
+        window.open(url, '_blank');  // browser can preview these inline
+      } else {
+        const a = document.createElement('a');
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      this.audit('ACTIVITY', 'Viewed supporting letter for request #' + requestId);
+    } catch (err) {
+      this.setState({ status: 'Could not open letter: ' + err.message, statusType: 'error' });
+    }
+  }
+
+  renderVals() {
+    try { document.body.style.background = this.state.theme === 'dark' ? '#0a0a0f' : '#FFFFFF'; } catch (err) {}
+    const P = this.palette();
+    const theme = this.state.theme;
+    const requests = this.visibleRequests().map((r) => {
+      const st = r.status || 'PENDING';
+      const c = st === 'APPROVED' ? P.signal : (st === 'REJECTED' || st === 'REVOKED' ? P.alert : P.amber);
+      const reqH = r.key_duration_hours || 24;
+      const ov = this.state.durOverrides[r.id];
+      const revOpen = !!this.state.revokeOpen[r.id];
+      return {
+        name: r.name,
+        orgLine: r.organization + ' · ' + r.email,
+        reason: r.reason,
+        requested_at: r.requested_at,
+        status: st,
+        isPending: st === 'PENDING',
+        badgeColor: c,
+        badgeBg: c + '22',
+        durLabel: this.durLabel(reqH),
+        durVal: ov != null ? ov : String(reqH),
+        onDur: (e) => this.setState({ durOverrides: Object.assign({}, this.state.durOverrides, { [r.id]: e.target.value }) }),
+        approve: () => this.decide(r.id, 'approve'),
+        reject: () => this.decide(r.id, 'reject'),
+        hasLetter: !!r.has_letter,
+        letterName: r.letter_filename || 'Supporting letter',
+        viewLetter: () => this.openLetter(r.id, r.letter_filename || 'letter'),
+        canRevoke: st === 'APPROVED',
+        isRevoked: st === 'REVOKED',
+        revokedLine: r.revoked_at
+          ? 'Revoked ' + r.revoked_at + (r.revoke_reason ? ' · ' + r.revoke_reason : '')
+          : 'Key revoked - the user must request access again',
+        sessionActive: !!r.session_active,
+        sessionLine: 'Signed in on ' + (r.session_device || 'a device')
+          + (r.session_started_at ? ' since ' + r.session_started_at : ''),
+        revokeOpen: revOpen,
+        revokeClosed: !revOpen,
+        revokeReason: this.state.revokeReasons[r.id] || '',
+        onRevokeReason: (e) => this.setState({ revokeReasons: Object.assign({}, this.state.revokeReasons, { [r.id]: e.target.value }) }),
+        openRevoke: () => this.setState({ revokeOpen: Object.assign({}, this.state.revokeOpen, { [r.id]: true }) }),
+        cancelRevoke: () => this.setState({ revokeOpen: Object.assign({}, this.state.revokeOpen, { [r.id]: false }) }),
+        confirmRevoke: () => this.revoke(r.id),
+      };
+    });
+    const nPending = this.pendingCount();
+
+    return {
+      ...this.glass(),
+      isDark: theme === 'dark',
+      isLight: theme === 'light',
+      pageBg: P.pageBg, brand: P.brand, brandSoft: P.brandSoft, brandDeep: P.brandDeep,
+      brandSoftLine: P.cardBorder, logoHalo: P.logoHalo, logoPlate: P.logoPlate, brandWash: P.brandWash,
+      cardHover: P.cardHover, railGrad: P.railGrad,
+      text: P.text, mist: P.mist, cardBg: P.cardBg, cardBorder: P.cardBorder, inputBg: P.inputBg,
+      signal: P.signal, alert: P.alert, amber: P.amber,
+      bgSrc: 'assets/grid-background.html?theme=' + theme + '&hidetoggle=1',
+      menuSrc: 'assets/menu.html?theme=' + theme + '&active=1',
+      logoSrc: 'assets/server-logo.html?theme=' + theme,
+      menuRef: this.menuRef,
+      onMenuLoad: () => this.pushCount(),
+      liveLabel: this.state.live ? '● LIVE' : '',
+      liveColor: this.state.live ? P.signal : P.amber,
+      logout: () => this.doLogout(),
+      toggleTheme: () => {
+        const nt = theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('flehr_theme', nt); } catch (err) {}
+        this.audit('ACTIVITY', 'Switched to ' + nt + ' theme');
+        this.setState({ theme: nt });
+      },
+      toast: this.state.toast,
+      showConnect: false,
+      connectDisplay: this.state.connected ? 'none' : 'block',
+      connectBg: theme === 'dark' ? 'rgba(10,12,16,0.38)' : 'rgba(255,255,255,0.5)',
+      connected: this.state.connected,
+      connectLabel: 'Connect',
+      keyInput: this.state.keyInput,
+      onKeyInput: (e) => this.setState({ keyInput: e.target.value, status: '' }),
+      connectSubmit: (e) => { e.preventDefault(); this.connect(false); },
+      status: this.state.status,
+      statusColor: this.state.statusType === 'error' ? P.alert : (this.state.statusType === 'ok' ? P.signal : P.mist),
+      requests: requests,
+      empty: this.state.connected && requests.length === 0,
+      pendingLabel: nPending + ' PENDING',
+      pendingColor: nPending > 0 ? P.amber : P.mist,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#0a0a0f;}
+    a{color:#008080;text-decoration:none;}
+    a:hover{color:#00A9A5;}
+    @keyframes fadein{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes cardin{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes ringpulse{0%,100%{transform:scale(1);opacity:0.55;}50%{transform:scale(1.07);opacity:0.18;}}
+    @keyframes sheen{0%{transform:translateX(-120%);}55%,100%{transform:translateX(320%);}}
+    @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+    @keyframes underline{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+    @keyframes memberIn{0%{opacity:0;transform:translateY(46px) scale(0.93);}100%{opacity:1;transform:translateY(0) scale(1);}}
+    @keyframes memberWipe{0%{clip-path:inset(0 0 100% 0);}100%{clip-path:inset(0 0 0 0);}}
+    @keyframes memberText{0%{opacity:0;transform:translateY(12px);}100%{opacity:1;transform:translateY(0);}}
+    @keyframes memberRule{0%{transform:scaleX(0);}100%{transform:scaleX(1);}}
+    @keyframes cardsheen{0%{transform:translateX(-150%) skewX(-16deg);opacity:0;}20%{opacity:1;}72%,100%{transform:translateX(280%) skewX(-16deg);opacity:0;}}
+    @media (prefers-reduced-motion: reduce){[data-mg-anim]{animation:none!important;}}
+  </style>
+</helmet>
+
+<div data-screen-label="Team &amp; Contact" style="position:relative;min-height:100vh;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:{{ text }};">
+
+  <div style="position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:{{ progressTrack }};pointer-events:none;">
+    <div id="mg-progress" style="height:100%;width:0%;background:linear-gradient(90deg,#008080,#00B3AE 60%,#7FD8D4);box-shadow:0 0 12px rgba(0,128,128,0.6);position:relative;overflow:hidden;">
+      <div style="position:absolute;inset:0;width:60px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.85),rgba(255,255,255,0));animation:sheen 2.6s ease-in-out infinite;"></div>
+    </div>
+  </div>
+
+  <iframe src="{{ bgSrc }}" title="background" style="position:fixed;inset:0;width:100vw;height:100vh;border:none;display:block;z-index:0;"></iframe>
+
+  <div style="position:relative;z-index:1;padding:20px clamp(14px,3vw,32px) 70px;display:flex;flex-direction:column;gap:20px;pointer-events:none;max-width:1400px;margin:0 auto;">
+
+    <header style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:12px;pointer-events:auto;">
+        <div style="position:relative;width:84px;height:84px;flex-shrink:0;transition:transform 0.35s cubic-bezier(0.2,0.8,0.3,1);" style-hover="transform:rotate(-6deg) scale(1.05);">
+          <div style="position:absolute;inset:-6px;border-radius:50%;border:1px solid {{ brandRing }};animation:ringpulse 4.5s ease-in-out infinite;"></div>
+          <img src="assets/medigate-logo.png" alt="MEDIGATE logo" style="width:84px;height:84px;object-fit:contain;display:block;position:relative;">
+        </div>
+        <div>
+          <h1 style="margin:0;font-family:'Sora',sans-serif;letter-spacing:-0.3px;font-size:22px;font-weight:600;">MEDIGATE</h1>
+          <div style="font-family:'Sora',sans-serif;font-size:10px;color:{{ brand }};font-weight:600;letter-spacing:1.3px;margin-top:4px;">NO DATA LEAVES. THE KNOWLEDGE DOES.</div>
+        </div>
+      </div>
+
+      <div style="flex:1;display:flex;justify-content:center;pointer-events:auto;min-width:min(320px,100%);">
+        <iframe src="{{ menuSrc }}" title="menu" scrolling="no" style="width:560px;max-width:100%;height:76px;border:none;background:transparent;"></iframe>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;pointer-events:auto;">
+        <button onClick="{{ toggleTheme }}" title="Toggle light / dark" style="width:38px;height:38px;border-radius:50%;border:1px solid {{ cardBorder }};background:{{ cardBg }};color:{{ text }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0;transition:transform 0.3s ease,color 0.25s ease,border-color 0.25s ease;" style-hover="border-color:{{ brand }};color:{{ brand }};transform:rotate(25deg);">
+          <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          </sc-if>
+          <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          </sc-if>
+        </button>
+      </div>
+    </header>
+
+    <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:26px 30px;backdrop-filter:blur(36px) saturate(210%);box-shadow:{{ glassShadow }};position:relative;overflow:hidden;animation:cardin 0.6s cubic-bezier(0.2,0.8,0.3,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+      <div style="position:relative;">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#008080,#00B3AE,rgba(0,128,128,0));"></div>
+        
+        <h2 style="margin:14px 0 0;font-family:'Sora',sans-serif;letter-spacing:-0.3px;font-size:28px;font-weight:600;">Meet the Team</h2>
+        
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;margin-top:22px;">
+          <sc-for list="{{ members }}" as="m" hint-placeholder-count="5">
+            <div data-mg-anim="" style="position:relative;background:{{ cardBg }};border:1px solid {{ cardBorder }};border-radius:18px;overflow:hidden;animation:memberIn 0.9s cubic-bezier(0.16,1,0.3,1) both;animation-delay:{{ m.delay }};transition:transform 0.45s cubic-bezier(0.16,1,0.3,1),border-color 0.35s ease,box-shadow 0.45s ease;" style-hover="transform:translateY(-10px);border-color:{{ brandBorder }};box-shadow:0 26px 54px {{ liftShadow }};">
+              <div data-mg-anim="" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:3px;z-index:4;transform-origin:left center;background:linear-gradient(90deg,#008080,#00B3AE 55%,rgba(0,128,128,0));animation:memberRule 0.75s cubic-bezier(0.16,1,0.3,1) both;animation-delay:{{ m.ruleDelay }};"></div>
+              <div data-mg-anim="" aria-hidden="true" style="position:absolute;top:0;bottom:0;left:0;width:38%;z-index:3;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.4) 50%,rgba(255,255,255,0) 100%);animation:cardsheen 1.6s cubic-bezier(0.3,0,0.2,1) both;animation-delay:{{ m.sheenDelay }};"></div>
+              <div data-mg-anim="" style="position:relative;overflow:hidden;animation:memberWipe 0.95s cubic-bezier(0.16,1,0.3,1) both;animation-delay:{{ m.wipeDelay }};">
+                <sc-if value="{{ m.hasPhoto }}" hint-placeholder-val="{{ false }}">
+                  <div role="img" aria-label="{{ m.name }}" style="width:100%;aspect-ratio:1/1;background-size:cover;background-position:center top;background-image:{{ m.bgImg }};transition:transform 0.75s cubic-bezier(0.2,0.8,0.3,1);" style-hover="transform:scale(1.07);"></div>
+                </sc-if>
+                <sc-if value="{{ m.noPhoto }}" hint-placeholder-val="{{ false }}">
+                  <div style="width:100%;aspect-ratio:1/1;background:linear-gradient(165deg,#161b22 0%,#1e2630 55%,#0a0a0f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
+                    <div style="width:92px;height:92px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:rgba(255,255,255,0.35);letter-spacing:1px;">{{ m.initials }}</div>
+                    <div style="font-size:10.5px;letter-spacing:1.4px;color:rgba(255,255,255,0.32);">PHOTO COMING SOON</div>
+                  </div>
+                </sc-if>
+              </div>
+              <div data-mg-anim="" style="padding:15px 17px 17px;animation:memberText 0.75s cubic-bezier(0.16,1,0.3,1) both;animation-delay:{{ m.textDelay }};">
+                <div style="font-family:'Sora',sans-serif;font-size:16px;font-weight:600;letter-spacing:-0.3px;">{{ m.name }}</div>
+                <div style="display:flex;align-items:center;gap:9px;margin-top:6px;">
+                  <div style="font-family:'Sora',sans-serif;font-size:10.5px;font-weight:600;color:{{ brand }};letter-spacing:1.3px;text-transform:uppercase;white-space:nowrap;">{{ m.role }}</div>
+                  <div data-mg-anim="" aria-hidden="true" style="flex:1;height:1px;transform-origin:left center;background:linear-gradient(90deg,{{ brandBorder }},rgba(0,128,128,0));animation:memberRule 0.8s cubic-bezier(0.16,1,0.3,1) both;animation-delay:{{ m.ruleDelay }};"></div>
+                </div>
+                <div style="font-size:12.5px;color:{{ mist }};line-height:1.55;margin-top:8px;text-wrap:pretty;">{{ m.desc }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="pointer-events:auto;background:{{ glassBg }};border:1px solid {{ glassBorder }};border-radius:26px;padding:26px 30px;backdrop-filter:blur(36px) saturate(210%);box-shadow:{{ glassShadow }};position:relative;overflow:hidden;animation:cardin 0.6s cubic-bezier(0.2,0.8,0.3,1) both;" style-before="content:'';position:absolute;inset:0;pointer-events:none;background:{{ glassSheen }};">
+      <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(20px,3vw,36px);">
+        <div>
+          <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#008080,#00B3AE,rgba(0,128,128,0));"></div>
+        
+          <h2 style="margin:14px 0 0;font-family:'Sora',sans-serif;letter-spacing:-0.3px;font-size:32px;font-weight:600;">Let’s Connect</h2>
+          <div style="color:{{ mist }};font-size:13.5px;margin-top:10px;line-height:1.6;max-width:420px;">Whether you’re a hospital that wants to join the network, a researcher who needs access to national disease insights, or just curious about how it all works. Leave us a message and we’ll be happy to connect.</div>
+          <div style="display:flex;flex-direction:column;gap:16px;margin-top:26px;background:{{ panelBg }};border:1px solid {{ panelBorder }};border-radius:20px;padding:20px 22px;box-shadow:0 20px 44px {{ liftShadow }};">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              </div>
+              <div>
+                <div style="font-family:'Sora',sans-serif;font-size:9.5px;color:rgba(233,255,253,0.75);letter-spacing:1.5px;font-weight:600;">EMAIL</div>
+                <a href="{{ mailHref }}" style="font-size:13.5px;font-weight:600;color:#FFFFFF;margin-top:3px;">{{ contactEmailShown }}</a>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div>
+                <div style="font-family:'Sora',sans-serif;font-size:9.5px;color:rgba(233,255,253,0.75);letter-spacing:1.5px;font-weight:600;">BASED IN</div>
+                <div style="font-size:13.5px;font-weight:600;color:#FFFFFF;margin-top:3px;">Ghana</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path></svg>
+              </div>
+              <div>
+                <div style="font-family:'Sora',sans-serif;font-size:9.5px;color:rgba(233,255,253,0.75);letter-spacing:1.5px;font-weight:600;">PRIVACY FIRST</div>
+                <div style="font-size:13.5px;font-weight:600;color:#FFFFFF;margin-top:3px;">Your message never touches patient data</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+<footer style="position:relative;z-index:1;pointer-events:auto;margin-top:0;padding:22px clamp(14px,3vw,32px);text-align:center;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;color:{{ mist }};background:{{ glassBg }};border-top:1px solid {{ glassBorder }};backdrop-filter:blur(36px) saturate(210%);">© 2026 MEDIGATE | No Data Leaves. The Knowledge Does. | All Rights Reserved. · <a href="Third Party Policy.dc.html">Privacy Policy</a></footer>
+<button id="mg-fab" onClick="{{ toTop }}" title="Back to top" style="position:fixed;right:22px;bottom:22px;z-index:20;width:46px;height:46px;border-radius:50%;border:1px solid {{ brandBorder }};background:{{ brand }};color:#ffffff;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(0,128,128,0.42);padding:0;transition:transform 0.25s ease,box-shadow 0.25s ease;" style-hover="transform:translateY(-4px);box-shadow:0 20px 38px rgba(0,128,128,0.55);">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;contactEmail&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;group14.finalproject.2.0@gmail.com&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Contact&quot;}, &quot;memberStagger&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 1, &quot;min&quot;: 0.1, &quot;max&quot;: 2, &quot;step&quot;: 0.1, &quot;unit&quot;: &quot;s&quot;, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Team reveal&quot;}}">
+class Component extends DCLogic {
+  state = { theme: 'light', fFirst: '', fLast: '', fEmail: '', fType: '', fOrg: '', fMsg: '', hear: '', formStatus: '', formOk: false };
+
+  componentDidMount() {
+    this._mgScroll = () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+      const bar = document.getElementById('mg-progress');
+      if (bar) bar.style.width = pct.toFixed(1) + '%';
+      const fab = document.getElementById('mg-fab');
+      if (fab) fab.style.display = pct > 6 ? 'flex' : 'none';
+    };
+    window.addEventListener('scroll', this._mgScroll, { passive: true });
+    this._mgScroll();
+    let th = 'light';
+    try { th = localStorage.getItem('fltp_theme') || 'light'; } catch (err) {}
+    if (th !== this.state.theme) this.setState({ theme: th });
+    this._onStorage = (e) => { if (e.key === 'fltp_theme' && e.newValue) this.setState({ theme: e.newValue }); };
+    window.addEventListener('storage', this._onStorage);
+    this._onMsg = (e) => {
+      const nav = e.data && e.data.flNav;
+      if (!nav || nav === 'team') return;
+      const map = { overview: 'Third Party Overview.dc.html', reports: 'Third Party Reports.dc.html', signup: 'Third Party Signup.dc.html', policy: 'Third Party Policy.dc.html' };
+      if (map[nav]) window.location.href = map[nav];
+    };
+    window.addEventListener('message', this._onMsg);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._mgScroll);
+    window.removeEventListener('storage', this._onStorage);
+    window.removeEventListener('message', this._onMsg);
+  }
+
+  glass() {
+    const dark = this.state.theme === 'dark';
+    return {
+      glassBg: dark
+        ? 'linear-gradient(120deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 35%, rgba(255,255,255,0.02) 60%, rgba(255,255,255,0.10) 100%)'
+        : 'linear-gradient(120deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.40) 40%, rgba(255,255,255,0.30) 65%, rgba(255,255,255,0.60) 100%)',
+      glassBorder: dark ? 'rgba(255,255,255,0.30)' : 'rgba(255,255,255,0.95)',
+      glassShadow: dark
+        ? 'inset 0 1.5px 1px rgba(255,255,255,0.40), inset 0 -1px 1px rgba(255,255,255,0.14), inset 1.5px 0 1px rgba(255,255,255,0.18), inset -1.5px 0 1px rgba(255,255,255,0.12), inset 0 18px 30px -18px rgba(255,255,255,0.18), 0 30px 70px rgba(0,0,0,0.55)'
+        : 'inset 0 1.5px 1px rgba(255,255,255,1), inset 0 -1px 1px rgba(255,255,255,0.65), inset 1.5px 0 1px rgba(255,255,255,0.85), inset -1.5px 0 1px rgba(255,255,255,0.6), 0 30px 70px rgba(17,24,39,0.18)',
+      glassSheen: dark
+        ? 'radial-gradient(140% 70% at 12% -8%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 55%), radial-gradient(120% 55% at 88% 112%, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 55%)'
+        : 'radial-gradient(140% 70% at 12% -8%, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0) 55%), radial-gradient(120% 55% at 88% 112%, rgba(255,255,255,0.40) 0%, rgba(255,255,255,0) 55%)',
+    };
+  }
+
+  palette() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? { text: '#E8EDF2', mist: '#93A1AD', cardBg: 'rgba(10,12,16,0.55)', cardBorder: 'rgba(255,255,255,0.09)', signal: '#2FC0BC', alert: '#FF5C5C' }
+      : { text: '#111827', mist: '#6b7280', cardBg: 'rgba(255,255,255,0.72)', cardBorder: 'rgba(17,24,39,0.1)', signal: '#008080', alert: '#E5484D' };
+  }
+
+  members() {
+    return [
+      { name: 'Sena Martey', photo: 'assets/team/sena-martey.jpeg', role: 'Data & Analytics Lead',
+        desc: 'Sena turns encrypted national totals into insight. She designed the disease surveillance analytics that let health authorities spot outbreaks early - without ever seeing an individual patient record.' },
+      { name: 'Eshun Kelvin', photo: 'assets/team/eshun-kelvin.jpeg', role: 'Machine Learning Engineer',
+        desc: 'Kelvin builds the brain of the network. He engineered the federated training pipeline and the trust-weighted aggregation that lets hospitals teach one shared model together, each earning its say.' },
+      { name: 'Bright Ferka', photo: 'assets/team/bright-ferka.jpg', role: 'Systems & Security Lead',
+        desc: 'Bright runs the central server and guards its gates. From the CTI threat checks to the homomorphic encryption pipeline, he makes sure every submission is authentic and every number stays private.' },
+      { name: 'Huda Saaka', photo: 'assets/team/huda-saaka.jpeg', role: 'Privacy & Compliance',
+        desc: 'Huda keeps the promise in "privacy-first". She oversees the differential-privacy budget and data governance, making sure the network can learn from patients without ever exposing them.' },
+      { name: 'Ekem Joel', photo: 'assets/team/ekem-joel.jpeg', role: 'Frontend & Experience',
+        desc: 'Joel shapes what you are looking at right now. He crafts the portals and dashboards that make a complex federated system feel simple for admins, hospitals and researchers alike.' },
+    ];
+  }
+
+  get EMAIL() { return this.props.contactEmail ?? 'group14.finalproject.2.0@gmail.com'; }
+
+  submit() {
+    const s = this.state;
+    if (!s.fFirst.trim() || !s.fLast.trim() || !s.fEmail.trim() || !s.fMsg.trim() || !s.fType) {
+      this.setState({ formStatus: 'Please fill in all required fields (name, email, inquiry type and message).', formOk: false });
+      return;
+    }
+    const subject = '[MEDIGATE] ' + s.fType + ' - ' + s.fFirst + ' ' + s.fLast;
+    const body = 'Name: ' + s.fFirst + ' ' + s.fLast
+      + '\nEmail: ' + s.fEmail
+      + (s.fOrg ? '\nOrganization: ' + s.fOrg : '')
+      + '\nInquiry type: ' + s.fType
+      + (s.hear ? '\nHeard about us via: ' + s.hear : '')
+      + '\n\n' + s.fMsg;
+    window.location.href = 'mailto:' + this.EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    this.setState({ formStatus: 'Opening your email app... we look forward to hearing from you.', formOk: true });
+  }
+
+  brandTokens() {
+    const dark = this.state.theme === 'dark';
+    return dark
+      ? { brand: '#2FC0BC', brandSoft: 'rgba(47,192,188,0.12)', brandBorder: 'rgba(47,192,188,0.34)', brandRing: 'rgba(47,192,188,0.30)',
+          brandGlow: 'rgba(47,192,188,0.22)', liftShadow: 'rgba(0,0,0,0.45)', progressTrack: 'rgba(255,255,255,0.08)',
+          panelBg: 'linear-gradient(135deg,#004C4F 0%,#00696B 55%,#008080 100%)', panelBorder: 'rgba(95,211,208,0.34)' }
+      : { brand: '#008080', brandSoft: 'rgba(0,128,128,0.08)', brandBorder: 'rgba(0,128,128,0.28)', brandRing: 'rgba(0,128,128,0.32)',
+          brandGlow: 'rgba(0,128,128,0.18)', liftShadow: 'rgba(17,24,39,0.16)', progressTrack: 'rgba(17,24,39,0.07)',
+          panelBg: 'linear-gradient(135deg,#00595C 0%,#007377 52%,#008D8A 100%)', panelBorder: 'rgba(0,128,128,0.4)' };
+  }
+
+  renderVals() {
+    try { document.body.style.background = this.state.theme === 'dark' ? '#0a0a0f' : '#eef1f5'; } catch (err) {}
+    const P = this.palette();
+    const theme = this.state.theme;
+    const set = (k) => (e) => this.setState({ [k]: e.target.value, formStatus: '' });
+    const step = this.props.memberStagger ?? 1;
+    const members = this.members().map((m, i) => ({
+      name: m.name, role: m.role, desc: m.desc,
+      bgImg: m.photo ? "url('" + m.photo + "')" : 'none', initials: m.initials || '',
+      hasPhoto: !!m.photo, noPhoto: !m.photo,
+      delay: (i * step).toFixed(2) + 's',
+      wipeDelay: (i * step + 0.08).toFixed(2) + 's',
+      textDelay: (i * step + 0.26).toFixed(2) + 's',
+      ruleDelay: (i * step + 0.4).toFixed(2) + 's',
+      sheenDelay: (i * step + 0.32).toFixed(2) + 's',
+    }));
+    const hearChips = ['AI', 'Events', 'Search Engine', 'Social Media', 'Other'].map((h) => {
+      const on = this.state.hear === h;
+      return {
+        label: h,
+        pick: () => this.setState({ hear: on ? '' : h }),
+        border: on ? P.signal : P.cardBorder,
+        bg: on ? (theme === 'dark' ? 'rgba(47,192,188,0.14)' : 'rgba(0,128,128,0.10)') : 'transparent',
+        color: on ? P.signal : P.mist,
+      };
+    });
+    return {
+      ...this.glass(),
+      ...this.brandTokens(),
+      toTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+      isDark: theme === 'dark', isLight: theme === 'light',
+      text: P.text, mist: P.mist, cardBg: P.cardBg, cardBorder: P.cardBorder, signal: P.signal,
+      signalBg: theme === 'dark' ? 'rgba(47,192,188,0.12)' : 'rgba(0,128,128,0.10)',
+      bgSrc: 'assets/tp-globe-background.html?theme=' + theme,
+      menuSrc: 'assets/tp-menu.html?theme=' + theme + '&active=3',
+      toggleTheme: () => {
+        const nt = theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('fltp_theme', nt); } catch (err) {}
+        this.setState({ theme: nt });
+      },
+      members: members,
+      hearChips: hearChips,
+      contactEmailShown: this.EMAIL,
+      mailHref: 'mailto:' + this.EMAIL,
+      fFirst: this.state.fFirst, onFirst: set('fFirst'),
+      fLast: this.state.fLast, onLast: set('fLast'),
+      fEmail: this.state.fEmail, onEmail: set('fEmail'),
+      fType: this.state.fType, onType: set('fType'),
+      fOrg: this.state.fOrg, onOrg: set('fOrg'),
+      fMsg: this.state.fMsg, onMsg: set('fMsg'),
+      formStatus: this.state.formStatus,
+      formStatusColor: this.state.formOk ? P.signal : P.alert,
+      submit: () => this.submit(),
+    };
+  }
+}
+</script>
+</body>
+</html>
