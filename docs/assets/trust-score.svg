@@ -1,24 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 320" width="1080" height="320" role="img" aria-label="Trust score">
 <title>Trust score</title>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#101c33"/></linearGradient>
-<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>
-<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8ba0bd"/></marker>
-<marker id="aht" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6573"/></marker>
+<marker id="aht" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111827"/></marker>
 </defs>
 <style>
-text{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#e6edf7}
-.m{fill:#8ba0bd} .t{fill:#2dd4bf} .a{fill:#fbbf24} .r{fill:#f87171} .g{fill:#4ade80} .b{fill:#60a5fa} .v{fill:#a78bfa}
-.h{font-weight:700}
-.flow{stroke-dasharray:6 8;animation:dash 1.1s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-14}}
-.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
-.blink{animation:blink 1.6s steps(2,end) infinite}
-@keyframes blink{50%{opacity:.25}}
+text{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#111827}
+.m{fill:#5b6573} .t{fill:#0f766e} .a{fill:#b45309} .r{fill:#b91c1c} .g{fill:#15803d} .b{fill:#1d4ed8} .v{fill:#475569}
+.h{font-weight:600}
+.flow{stroke-dasharray:5 6;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-11}}
 
 </style>
-<rect width="1080" height="320" rx="14" fill="url(#bg)"/>
-<text x="40" y="46" font-size="22" class="h">Trust score: how much to believe each hospital</text><text x="40" y="70" font-size="13" class="m">Scored from 0 to 1. A flagged submission scores 0. Weights are from the trust engine in the code.</text><rect x="60" y="120" width="380.0" height="70" rx="8" fill="#60a5fa" fill-opacity=".85"><animate attributeName="width" from="0" to="380.0" dur="1.1s" fill="freeze" begin="0.0s"/></rect><text x="250.0" y="150" text-anchor="middle" font-size="16" class="h" style="fill:#06101f">Data quality</text><text x="250.0" y="174" text-anchor="middle" font-size="15" style="fill:#06101f" class="h">max 0.40</text><text x="250.0" y="216" text-anchor="middle" font-size="12" class="m">Record count (0.25, log scale)</text><text x="250.0" y="232" text-anchor="middle" font-size="12" class="m">+ class balance (0.15)</text><rect x="444.0" y="120" width="380.0" height="70" rx="8" fill="#2dd4bf" fill-opacity=".85"><animate attributeName="width" from="0" to="380.0" dur="1.1s" fill="freeze" begin="0.25s"/></rect><text x="634.0" y="150" text-anchor="middle" font-size="16" class="h" style="fill:#06101f">Model contribution</text><text x="634.0" y="174" text-anchor="middle" font-size="15" style="fill:#06101f" class="h">max 0.40</text><text x="634.0" y="216" text-anchor="middle" font-size="12" class="m">From the training loss</text><rect x="828.0" y="120" width="188.0" height="70" rx="8" fill="#a78bfa" fill-opacity=".85"><animate attributeName="width" from="0" to="188.0" dur="1.1s" fill="freeze" begin="0.5s"/></rect><text x="922.0" y="150" text-anchor="middle" font-size="16" class="h" style="fill:#06101f">Privacy compliance</text><text x="922.0" y="174" text-anchor="middle" font-size="15" style="fill:#06101f" class="h">max 0.20</text><text x="922.0" y="216" text-anchor="middle" font-size="12" class="m">Did the update pass the</text><text x="922.0" y="232" text-anchor="middle" font-size="12" class="m">confidentiality check</text><text x="60" y="290" font-size="13" class="m">Total maximum: 0.40 + 0.40 + 0.20 = 1.00</text>
+<rect x="0.5" y="0.5" width="1079" height="319" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+<text x="40" y="46" font-size="22" class="h">Trust score: how much to believe each hospital</text><text x="40" y="70" font-size="13" class="m">Scored from 0 to 1. A flagged submission scores 0. Weights are from the trust engine in the code.</text><rect x="60" y="120" width="380.0" height="70" rx="2" fill="#1d4ed8" fill-opacity=".85"><animate attributeName="width" from="0" to="380.0" dur="1.1s" fill="freeze" begin="0.0s"/></rect><text x="250.0" y="150" text-anchor="middle" font-size="16" class="h" style="fill:#ffffff">Data quality</text><text x="250.0" y="174" text-anchor="middle" font-size="15" style="fill:#ffffff" class="h">max 0.40</text><text x="250.0" y="216" text-anchor="middle" font-size="12" class="m">Record count (0.25, log scale)</text><text x="250.0" y="232" text-anchor="middle" font-size="12" class="m">+ class balance (0.15)</text><rect x="444.0" y="120" width="380.0" height="70" rx="2" fill="#0f766e" fill-opacity=".85"><animate attributeName="width" from="0" to="380.0" dur="1.1s" fill="freeze" begin="0.25s"/></rect><text x="634.0" y="150" text-anchor="middle" font-size="16" class="h" style="fill:#ffffff">Model contribution</text><text x="634.0" y="174" text-anchor="middle" font-size="15" style="fill:#ffffff" class="h">max 0.40</text><text x="634.0" y="216" text-anchor="middle" font-size="12" class="m">From the training loss</text><rect x="828.0" y="120" width="188.0" height="70" rx="2" fill="#475569" fill-opacity=".85"><animate attributeName="width" from="0" to="188.0" dur="1.1s" fill="freeze" begin="0.5s"/></rect><text x="922.0" y="150" text-anchor="middle" font-size="16" class="h" style="fill:#ffffff">Privacy compliance</text><text x="922.0" y="174" text-anchor="middle" font-size="15" style="fill:#ffffff" class="h">max 0.20</text><text x="922.0" y="216" text-anchor="middle" font-size="12" class="m">Did the update pass the</text><text x="922.0" y="232" text-anchor="middle" font-size="12" class="m">confidentiality check</text><text x="60" y="290" font-size="13" class="m">Total maximum: 0.40 + 0.40 + 0.20 = 1.00</text>
 </svg>
